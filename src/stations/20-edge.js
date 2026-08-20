@@ -40,7 +40,7 @@ export default function create() {
   /* --- the request -------------------------------------------------------- */
   const req = new THREE.Group(); req.position.set(-1.4, 5.05, 0); g.add(req);
   req.add(plate(6.4, 1.7, { color: 0x1e1a14, border: P.signal, opacity: .95 }));
-  req.add(caps('petición', [0, 1.05, .02], { size: .16, color: P.faint }));
+  req.add(caps('petición', [0, 1.05, .02], { size: .185, color: P.faint }));
   const reqTxt = new Readout('', { size: .23, color: P.paper, align: 'center' });
   reqTxt.at(0, .22, .02); req.add(reqTxt.sprite);
   const idTxt = new Readout('identity: api-key-7f2a', { size: .18, color: P.faint, align: 'center' });
@@ -65,7 +65,7 @@ export default function create() {
     gw.add(num(name, [1.9, y, .04], { size: .175, color: col }));
     return r;
   });
-  gw.add(caps('tres fallos distintos, tres acciones distintas', [0, -1.95, .02], { size: .16, color: P.faint }));
+  gw.add(caps('tres fallos distintos, tres acciones distintas', [0, -1.95, .02], { size: .185, color: P.faint }));
 
   const tok = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 14), mEmis(P.signal, 1.0));
   g.add(tok);
@@ -78,7 +78,7 @@ export default function create() {
     const c = plate(4.6, 1.1, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(0, 1.5 - i * 1.5, 0); ups.add(c);
     c.add(num(k, [-1.15, .16, .02], { size: .21, color: col }));
-    c.add(caps(note, [1.1, .16, .02], { size: .15, color: P.faint }));
+    c.add(caps(note, [1.1, .16, .02], { size: .185, color: P.faint }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.1), mEmis(col, .55, { opacity: 0 }));
     glow.material.transparent = true; glow.position.z = .014; c.add(glow);
     return { k, c, glow, col };
@@ -97,8 +97,8 @@ export default function create() {
   rl.add(dashed([V(-4.4, -.5, .02), V(4.4, -.5, .02)], P.rule, { dash: .12, gap: .1, opacity: .6 }));
   rl.add(num('enforce_rate_limit() — el adaptador traduce a 429', [0, -.92, .02], { size: .18, color: P.brassHi }));
   rl.add(caps('el reloj es un argumento: los tests le pasan uno falso y aseveran sobre valores',
-    [0, -1.38, .02], { size: .16, color: P.faint }));
-  rl.add(caps('sin cliente HTTP, sin fixture de app', [0, -1.74, .02], { size: .155, color: P.faint }));
+    [0, -1.38, .02], { size: .185, color: P.faint }));
+  rl.add(caps('sin cliente HTTP, sin fixture de app', [0, -1.74, .02], { size: .185, color: P.faint }));
 
   /* --- the response ------------------------------------------------------- */
   const res = new THREE.Group(); res.position.set(5.0, -4.4, 0); g.add(res);
@@ -112,7 +112,7 @@ export default function create() {
   whoTxt.at(0, -.78, .02); res.add(whoTxt.sprite);
   res.add(dashed([V(-4.2, -1.12, .02), V(4.2, -1.12, .02)], P.rule, { dash: .12, gap: .1, opacity: .6 }));
   res.add(num('[REDACTED] ≠ [OMITTED]', [0, -1.5, .02], { size: .19, color: P.violet }));
-  res.add(caps('un valor que existía y se ocultó no es un campo que nunca vino', [0, -1.86, .02], { size: .15, color: P.faint }));
+  res.add(caps('un valor que existía y se ocultó no es un campo que nunca vino', [0, -1.86, .02], { size: .185, color: P.faint }));
 
   const head = new Readout('', { size: .28, color: P.paper, align: 'center' });
   head.at(-1.4, 6.55, 0); g.add(head.sprite);
@@ -135,7 +135,7 @@ export default function create() {
       retTxt.color('#' + c.col.toString(16).padStart(6, '0'));
 
       // the packet: client → gateway → (upstream) → back
-      const a = V(-1.4, 4.1, .3), b = V(-1.4, 1.6, .3), d = V(4.3, 1.6, .3);
+      const a = V(-1.4, 4.1, .3), b = V(-1.4, 1.6, .3), d = V(6.6, 3.1, .3);
       const legs = c.up === 'up' && !c.limited ? [a, b, d, b] : [a, b, b, b];
       const seg = clamp(Math.floor(sub * 3), 0, 2);
       const f = clamp(sub * 3 - seg, 0, 1);
@@ -146,7 +146,7 @@ export default function create() {
       triRows.forEach((r, i) => {
         const on = (i === 0 && c.code === '404') || (i === 1 && c.code === '503') || (i === 2 && c.code === '502');
         r.userData.face.material.opacity += ((on ? .5 : 0) - r.userData.face.material.opacity) * .18;
-        r.userData.edge.material.opacity = on ? 1 : 0;
+        r.userData.edge.material.opacity = on ? 1 : .25;
         r.userData.edge.material.color.setHex(TRI[i][3]);
       });
 

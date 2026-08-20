@@ -105,7 +105,7 @@ export default function create() {
   card.add(caps('1', [sx(1.02), sy(well(1.02)) - .34, .02], { size: .2, color: P.faint }));
   card.add(caps('metaestable', [0, sy(0) + .38, .02], { size: .16, color: P.red }));
   card.add(dashed([V(0, sy(0) + .22, .02), V(0, sy(0) - 1.0, .02)], P.red, { dash: .07, gap: .06, opacity: .55 }));
-  card.add(caps('el paisaje de energía de un lazo de dos inversores', [0, CH / 2 - .28, .02], { size: .15, color: P.faint }));
+  card.add(caps('el paisaje de energía de un lazo de dos inversores', [0, CH / 2 - .28, .02], { size: .185, color: P.faint }));
 
   const ball = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 14), mEmis(P.brassHi, 3));
   ball.position.z = .06; card.add(ball);

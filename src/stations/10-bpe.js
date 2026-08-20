@@ -53,7 +53,7 @@ export default function create() {
       line_.push({ card, glow, cx, w, isNew });
     });
     chips.push(line_);
-    g.add(num(String(r), [-total / 2 - .75, TOP - r * RY, 0], { size: .17, color: P.faint }));
+    g.add(num(String(r), [-total / 2 - .75, TOP - r * RY, 0], { size: .185, color: P.faint }));
   });
 
   // vertical guides from a fused pair down to the piece it became
@@ -72,22 +72,22 @@ export default function create() {
   g.add(caps(`«generación» — ${WORD.length} bytes  →  ${rows[rows.length - 1].pieces.length} tokens`,
     [0, TOP - rows.length * RY - .18, 0], { size: .2, color: P.paper }));
   g.add(caps('traza ilustrativa: la tabla real es estadística de un corpus, congelada',
-    [0, TOP - rows.length * RY - .64, 0], { size: .165, color: P.faint }));
+    [0, TOP - rows.length * RY - .64, 0], { size: .19, color: P.faint }));
 
   /* --- the vocabulary ----------------------------------------------------- */
   const voc = new THREE.Group(); voc.position.set(-7.4, 1.5, 0); g.add(voc);
   voc.add(plate(4.4, 2.5, { color: 0x1e1a14, border: P.rule, opacity: .92 }));
-  voc.add(caps('vocabulario', [0, .95, .02], { size: .17, color: P.brass }));
+  voc.add(caps('vocabulario', [0, .95, .02], { size: .19, color: P.brass }));
   voc.add(num('cl100k_base', [-1.05, .38, .02], { size: .19, color: P.soft }));
   voc.add(num('100 277', [1.25, .38, .02], { size: .21, color: P.brassHi }));
   voc.add(num('o200k_base', [-1.05, -.12, .02], { size: .19, color: P.soft }));
   voc.add(num('≈ 200 000', [1.25, -.12, .02], { size: .21, color: P.brassHi }));
-  voc.add(caps('reversible, sin pérdida', [0, -.68, .02], { size: .155, color: P.faint }));
-  voc.add(caps('el espacio pertenece al token siguiente', [0, -1.02, .02], { size: .15, color: P.violet }));
+  voc.add(caps('reversible, sin pérdida', [0, -.68, .02], { size: .19, color: P.faint }));
+  voc.add(caps('el espacio pertenece al token siguiente', [0, -1.02, .02], { size: .19, color: P.violet }));
 
   /* --- characters per token ---------------------------------------------- */
   const bars = new THREE.Group(); bars.position.set(7.2, 1.1, 0); g.add(bars);
-  bars.add(caps('caracteres por token', [0, 2.05, 0], { size: .18, color: P.brass }));
+  bars.add(caps('caracteres por token', [0, 2.05, 0], { size: .19, color: P.brass }));
   const fills = RATIOS.map(([name, r, col], i) => {
     const y = 1.35 - i * .95;
     bars.add(sprite(name, [-2.05, y, 0], { size: .21, color: P.soft }));
@@ -102,7 +102,7 @@ export default function create() {
     return { f, r };
   });
   bars.add(caps('el mismo texto en español cuesta ≈ 15 % más tokens que en inglés',
-    [0, -1.62, 0], { size: .16, color: P.faint }));
+    [0, -1.62, 0], { size: .19, color: P.faint }));
 
   /* --- readout ------------------------------------------------------------ */
   const step = new Readout('', { size: .24, color: P.brassHi, align: 'center' });

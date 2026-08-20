@@ -53,7 +53,7 @@ export default function create() {
   code.add(caps('orchestrator.py', [0, SRC.length * LH / 2 + .34, .02], { size: .18, color: P.brass }));
   const rows = SRC.map((s, i) => {
     const y = SRC.length * LH / 2 - LH * (i + .8);
-    code.add(num(String(i + 1).padStart(2, ' '), [-3.9, y, .02], { size: .16, color: P.faint }));
+    code.add(num(String(i + 1).padStart(2, ' '), [-3.9, y, .02], { size: .185, color: P.faint }));
     const txt = s ? num(s, [0, y, .02], { size: .185, color: P.soft }) : null;
     if (txt) {
       // left-align by hand: sprites are centred on their own width
@@ -85,7 +85,7 @@ export default function create() {
       V(n.x, (p.y + n.y) / 2, 0), V(n.x, n.y + .29, 0)], P.ruleHi, .6));
   });
   tree.add(caps('ast.parse(source, filename=path)', [0, 4.3, 0], { size: .19, color: P.brass }));
-  tree.add(caps('el árbol que Python ya construye para compilar', [0, 3.9, 0], { size: .16, color: P.faint }));
+  tree.add(caps('el árbol que Python ya construye para compilar', [0, 3.9, 0], { size: .185, color: P.faint }));
   g.add(arrow(V(-5.2, 2.6, 0), V(-3.0, 4.4, 0), { color: P.brass, head: .22, width: .014 }));
 
   /* --- the parent stack --------------------------------------------------- */
@@ -94,7 +94,7 @@ export default function create() {
   stk.add(caps('pila de definiciones padre', [0, .48, .02], { size: .16, color: P.violet }));
   const stackTxt = new Readout('', { size: .24, color: P.paper, align: 'center' });
   stackTxt.at(0, -.12, .02); stk.add(stackTxt.sprite);
-  stk.add(num('qualname = ".".join((*parents, node.name))', [0, -.55, .02], { size: .155, color: P.faint }));
+  stk.add(num('qualname = ".".join((*parents, node.name))', [0, -.55, .02], { size: .185, color: P.faint }));
 
   /* --- the emitted chunk -------------------------------------------------- */
   const out = new THREE.Group(); out.position.set(8.9, 1.6, 0); g.add(out);
@@ -108,9 +108,9 @@ export default function create() {
   lineText.at(0, .18, .02); out.add(lineText.sprite);
   out.add(dashed([V(-3.7, -.24, .02), V(3.7, -.24, .02)], P.rule, { dash: .12, gap: .1, opacity: .6 }));
   out.add(num('identidad P4 · {path}::{qualname}', [0, -.72, .02], { size: .175, color: P.paper }));
-  out.add(caps('sobrevive a ediciones que no tocan la definición', [0, -1.1, .02], { size: .15, color: P.faint }));
+  out.add(caps('sobrevive a ediciones que no tocan la definición', [0, -1.1, .02], { size: .185, color: P.faint }));
   out.add(num('identidad P1 · uuid5(path, idx, sha256)', [0, -1.6, .02], { size: .175, color: P.violet }));
-  out.add(caps('cambia con cualquier edición — direccionada por contenido', [0, -1.98, .02], { size: .15, color: P.faint }));
+  out.add(caps('cambia con cualquier edición — direccionada por contenido', [0, -1.98, .02], { size: .185, color: P.faint }));
 
   /* --- the numbers -------------------------------------------------------- */
   const foot = new THREE.Group(); foot.position.set(0, -4.6, 0); g.add(foot);

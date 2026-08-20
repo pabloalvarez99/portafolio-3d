@@ -18,6 +18,13 @@ const PROGRAM = [
   'mul  r4,r3,r3', 'st   [r5],r4', 'sub  r6,r6,1', 'shl  r7,r7,2',
 ];
 const SLOT_X = (i) => -6.2 + i * 3.1;
+// El reloj y el panel de contadores flanqueaban la fila de escalones, y eso
+// dejaba la escena en 23.7 x 6.9 unidades -aspecto 3.4- contra un cuadro de
+// aspecto 1.65: la camara retrocedia hasta que cupiera el ancho y la mitad
+// vertical quedaba vacia, con el texto diminuto por lejano. Ahora la fila
+// ocupa una banda superior y los dos flancos bajan a una banda inferior.
+const SY = 2.1;   // eje de la fila de escalones
+const BY = -2.5;  // eje de la banda inferior
 
 export default function create() {
   const g = new THREE.Group();
@@ -25,11 +32,11 @@ export default function create() {
   /* --- the five stages --------------------------------------------------- */
   STAGES.forEach(([k, name], i) => {
     const s = plate(2.7, 3.4, { color: 0x1e1a14, border: P.rule, opacity: .55 });
-    s.position.set(SLOT_X(i), 0, -.15);
+    s.position.set(SLOT_X(i), SY, -.15);
     g.add(s);
-    g.add(caps(k, [SLOT_X(i), 2.05, 0], { size: .3, color: P.brass }));
-    g.add(caps(name, [SLOT_X(i), -2.05, 0], { size: .17, color: P.faint }));
-    if (i < 4) g.add(line([V(SLOT_X(i) + 1.42, 0, 0), V(SLOT_X(i) + 1.66, 0, 0)], P.ruleHi, .8));
+    g.add(caps(k, [SLOT_X(i), SY + 2.05, 0], { size: .3, color: P.brass }));
+    g.add(caps(name, [SLOT_X(i), SY - 2.05, 0], { size: .185, color: P.faint }));
+    if (i < 4) g.add(line([V(SLOT_X(i) + 1.42, SY, 0), V(SLOT_X(i) + 1.66, SY, 0)], P.ruleHi, .8));
   });
 
   /* --- instruction chips ------------------------------------------------- */
@@ -46,23 +53,25 @@ export default function create() {
   }
 
   /* --- clock ------------------------------------------------------------- */
-  const clk = new THREE.Group(); clk.position.set(-9.6, 0, 0); g.add(clk);
+  const clk = new THREE.Group(); clk.position.set(-6.0, BY, 0); g.add(clk);
   const r1 = ring(1.0, { color: P.ruleHi, opacity: .85 }); r1.rotation.x = Math.PI / 2; clk.add(r1);
   const hand = line([V(0, 0, 0), V(0, .92, 0)], P.brassHi, 1); clk.add(hand);
   const tickDot = new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 10), mEmis(P.brassHi, 2.2));
   clk.add(tickDot);
   clk.add(caps('reloj', [0, 1.42, 0], { size: .2, color: P.faint }));
   clk.add(num('0.25 ns', [0, -1.4, 0], { size: .2, color: P.brassHi }));
-  clk.add(caps('un ciclo', [0, -1.78, 0], { size: .15, color: P.faint }));
+  clk.add(caps('un ciclo', [0, -1.78, 0], { size: .185, color: P.faint }));
 
   /* --- counters ---------------------------------------------------------- */
-  const panel = plate(5.0, 3.2, { border: P.rule, opacity: .55 });
-  panel.position.set(10.6, .1, -.2); panel.rotation.y = -.4; g.add(panel);
+  // Sin rotation.y: un panel de texto girado 23 grados se lee con esfuerzo y no
+  // gana nada frente a una camara que ya lo mira casi de frente.
+  const panel = plate(9.4, 3.4, { border: P.rule, opacity: .55 });
+  panel.position.set(1.4, BY, -.2); g.add(panel);
   panel.add(caps('el contador honesto', [0, 1.28, .02], { size: .16, color: P.brass }));
   const mk = (y, lbl) => {
-    panel.add(caps(lbl, [-2.1, y, .02], { size: .16, color: P.faint }));
+    panel.add(caps(lbl, [-4.3, y, .02], { size: .185, color: P.faint }));
     const r = new Readout('0', { size: .28, color: P.paper, align: 'right', width: 512 });
-    r.at(1.05, y, .03); panel.add(r.sprite); return r;
+    r.at(3.4, y, .03); panel.add(r.sprite); return r;
   };
   const cCycles = mk(.72, 'ciclos');
   const cRetired = mk(.22, 'instrucciones retiradas');
@@ -73,10 +82,10 @@ export default function create() {
 
   /* --- annotation -------------------------------------------------------- */
   g.add(caps('en 0.25 ns la luz recorre 7.5 cm — la única forma de ir rápido es solapar',
-    [0, 3.35, 0], { size: .2, color: P.brass }));
+    [0, 5.3, 0], { size: .2, color: P.brass }));
   g.add(caps('la máquina especula: ejecuta por la rama que cree probable y descarta si erró',
-    [0, -3.35, 0], { size: .185, color: P.faint }));
-  g.add(dashed([V(-8, 2.7, 0), V(8, 2.7, 0)], P.rule, { dash: .16, gap: .12, opacity: .45 }));
+    [0, -5.0, 0], { size: .195, color: P.faint }));
+  g.add(dashed([V(-8, 4.75, 0), V(8, 4.75, 0)], P.rule, { dash: .16, gap: .12, opacity: .45 }));
 
   /* --- motion ------------------------------------------------------------ */
   const BEAT = .58;
@@ -85,7 +94,7 @@ export default function create() {
 
   return {
     group: g,
-    view: { pos: [1.5, 1.2, 19], target: [.5, 0, 0], min: 10, max: 32, fog: .006 },
+    view: { pos: [0, .3, 20], target: [0, .15, 0], min: 11, max: 34, fog: .006 },
     update(t, dt) {
       const b = Math.floor(t / BEAT);
       if (b !== beat) {
@@ -127,7 +136,7 @@ export default function create() {
       for (const c of chips) {
         if (c.slot < 0) continue;
         const from = SLOT_X(clamp(c.slot - 1, 0, 4)), to = SLOT_X(clamp(c.slot, 0, 4));
-        c.mesh.position.set(from + (to - from) * Math.min(1, u * 2.2), 0, .05);
+        c.mesh.position.set(from + (to - from) * Math.min(1, u * 2.2), SY, .05);
         const col = c.dead ? P.red : P.signal;
         c.glow.material.color.setHex(col);
         c.glow.material.emissive.setHex(col);

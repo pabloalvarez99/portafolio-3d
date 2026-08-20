@@ -120,7 +120,7 @@ export default function create() {
   g.add(tag('Si — 4 enlaces satisfechos', sites[60], V(2.0, 1.5, .6), { size: .21 }));
   g.add(tag('P donante — el 5.º electrón queda casi libre', donor.position, V(2.4, .9, 1.2), { size: .21, color: P.signalHi, lead: P.signal }));
   g.add(tag('B aceptor — deja un hueco móvil', acceptor.position, V(-2.6, -1.4, .8), { size: .21, color: P.red, lead: P.red }));
-  g.add(caps('velocidad térmica ≈ 10⁷ cm/s · deriva ≈ 10⁵ cm/s', [0, SPAN / 2 + 1.0, 0], { size: .175, color: P.faint }));
+  g.add(caps('velocidad térmica ≈ 10⁷ cm/s · deriva ≈ 10⁵ cm/s', [0, SPAN / 2 + 1.0, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------ */
   const half = SPAN / 2 + .3;

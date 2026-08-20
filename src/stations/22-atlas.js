@@ -40,7 +40,7 @@ export default function create({ stage } = {}) {
     c.position.set(x, y, 0); g.add(c);
     c.add(sprite(r.t, [0, .5, .02], { size: .215, color: r.c }));
     c.add(num(`${r.n} capítulos`, [0, .02, .02], { size: .19, color: P.paper }));
-    c.add(caps(r.note, [0, -.44, .02], { size: .15, color: P.faint }));
+    c.add(caps(r.note, [0, -.44, .02], { size: .185, color: P.faint }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.9), mEmis(r.c, .5, { opacity: 0 }));
     glow.material.transparent = true; glow.position.z = .014; c.add(glow);
     // the hit target: one invisible plane so a click never misses the card
@@ -70,7 +70,7 @@ export default function create({ stage } = {}) {
   ['P1 · embedder falso dim 32', 'P2 · corpus falso, no contacta nada', 'P3 · billed_usd: 0.0 en la traza',
     'P4 · repo de fixtures mínimo', 'P5 · cero upstreams configurados']
     .forEach((t, i) => F.add(num(t, [-8.8 + i * 4.4, -.02, .02], { size: .16, color: P.soft })));
-  F.add(caps(`las siete hebras: ${HEBRAS.join(' · ')}`, [0, -.98, .02], { size: .165, color: P.faint }));
+  F.add(caps(`las siete hebras: ${HEBRAS.join(' · ')}`, [0, -.98, .02], { size: .185, color: P.faint }));
 
   const hint = new Readout('haz clic en un repositorio para abrir el capítulo real', { size: .24, color: P.faint, align: 'center' });
   hint.at(0, 8.0, 0); g.add(hint.sprite);

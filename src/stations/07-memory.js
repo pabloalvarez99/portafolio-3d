@@ -35,7 +35,7 @@ export default function create() {
     const fill = new THREE.Mesh(new THREE.PlaneGeometry(L.w, L.h), mEmis(L.col, .5, { opacity: 0 }));
     fill.material.transparent = true; fill.position.z = .006; s.add(fill);
     s.add(caps(L.k, [0, L.h * .75 + .34, .02], { size: .24, color: L.col }));
-    s.add(num(L.size, [0, -L.h * .75 - .3, .02], { size: .17, color: P.faint }));
+    s.add(num(L.size, [0, -L.h * .75 - .3, .02], { size: .185, color: P.faint }));
     s.add(num(L.ns >= 1000 ? `${(L.ns / 1000).toFixed(0)} µs` : `${L.ns} ns`, [0, 0, .02], { size: .2, color: P.paper }));
     s.add(caps(L.cy, [0, -.38, .02], { size: .145, color: P.faint }));
     if (i > 0) g.add(dashed([V(px(i - 1) + LEVELS[i - 1].w * .78, 0, 0), V(px(i) - L.w * .78, 0, 0)],
@@ -67,7 +67,7 @@ export default function create() {
   /* --- annotation -------------------------------------------------------- */
   g.add(caps('un vector de 1536 dims en float32 = 6.1 KB = 96 líneas de caché', [0, -6.1, 0], { size: .2, color: P.brass }));
   g.add(caps('comparar contra un millón de vectores mueve 6 GB — el costo está en el tránsito, no en la aritmética',
-    [0, -6.62, 0], { size: .175, color: P.faint }));
+    [0, -6.62, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------ */
   // Two patterns, alternating. depth 0 = hits L1; depth 3 = all the way to DRAM.

@@ -34,7 +34,7 @@ export default function create() {
     cells.push({ one, zero, lit, body });
   }
   g.add(dashed([V(-6.2, 1.62, 0), V(6.2, 1.62, 0)], P.rule, { dash: .16, gap: .12, opacity: .5 }));
-  g.add(caps('peso posicional', [0, 1.95, 0], { size: .17, color: P.faint }));
+  g.add(caps('peso posicional', [0, 1.95, 0], { size: .185, color: P.faint }));
   g.add(boxEdges(12.4, 2.0, .2, P.ruleHi, .5));
 
   /* --- three readings of the same eight bits ----------------------------- */
@@ -59,13 +59,13 @@ export default function create() {
   g.add(caps('el tipo no está en los bits — está en el contrato de quien los lee',
     [0, -5.35, 0], { size: .21, color: P.brass }));
   g.add(caps('P1 exige source_path · title · heading · chunk_index desde la ingesta,',
-    [0, -5.95, 0], { size: .175, color: P.faint }));
+    [0, -5.95, 0], { size: .185, color: P.faint }));
   g.add(caps('antes de que exista un consumidor que los pida',
-    [0, -6.35, 0], { size: .175, color: P.faint }));
+    [0, -6.35, 0], { size: .185, color: P.faint }));
 
   const streamed = new Readout('', { size: .72, color: P.brassHi, align: 'center', width: 512 });
   streamed.at(0, 3.35, 0); g.add(streamed.sprite);
-  g.add(caps('el flujo', [0, 4.15, 0], { size: .17, color: P.faint }));
+  g.add(caps('el flujo', [0, 4.15, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------ */
   let idx = -1;

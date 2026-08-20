@@ -111,7 +111,7 @@ export default function create() {
   const bit0 = sprite('0', [4.6, 2.5, 0], { size: .95, color: P.faint });
   const bit1 = sprite('1', [4.6, 2.5, 0], { size: .95, color: P.signalHi, halo: P.signal });
   g.add(bit0, bit1);
-  g.add(caps('la salida', [4.6, 1.75, 0], { size: .15, color: P.faint }));
+  g.add(caps('la salida', [4.6, 1.75, 0], { size: .185, color: P.faint }));
 
   /* --- annotation -------------------------------------------------------- */
   g.add(caliper(V(-LG / 2, -.35, 1.45), V(LG / 2, -.35, 1.45), 'L ≈ 20 nm', { up: V(0, 0, 1), size: .19 }));

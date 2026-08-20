@@ -102,7 +102,7 @@ export default function create() {
   g.add(caps('autosincronizante: caes en cualquier byte, retrocedes hasta uno que no empiece con 10, y estás alineado',
     [0, -5.68, 0], { size: .19, color: P.brass }));
   g.add(caps('cortar por bytes parte caracteres — P4 abre con tokenize.open, no con open(encoding="utf-8")',
-    [0, -6.16, 0], { size: .175, color: P.faint }));
+    [0, -6.16, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------- */
   const BEAT = 1.55;

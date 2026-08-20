@@ -29,7 +29,7 @@ export default function create() {
     const G = new THREE.Group(); G.position.set(x, 0, 0); g.add(G);
     G.add(plate(5.4, 8.0, { color: 0x1e1a14, border: P.rule, opacity: .93 }));
     G.add(caps(title, [0, 3.55, .02], { size: .2, color: col }));
-    G.add(caps(sub, [0, 3.16, .02], { size: .15, color: P.faint }));
+    G.add(caps(sub, [0, 3.16, .02], { size: .185, color: P.faint }));
     const rows = list.map((d, i) => {
       const y = ROWY(i);
       const r = plate(4.7, RH * .82, { color: 0x1e1a14, border: P.rule, opacity: .9 });
@@ -73,7 +73,7 @@ export default function create() {
   [['rango 1 aporta', '1/61 = 0.0164'], ['rango 10 aporta', '1/70 = 0.0143'], ['rango 40 aporta', '1/100 = 0.0100']]
     .forEach(([a, b], i) => {
       const x = -6.6 + i * 6.6;
-      F.add(caps(a, [x, .16, .02], { size: .155, color: P.faint }));
+      F.add(caps(a, [x, .16, .02], { size: .185, color: P.faint }));
       F.add(num(b, [x, -.22, .02], { size: .2, color: P.brassHi }));
     });
   F.add(caps('k amortigua la cabeza de la lista: un primer lugar entusiasta de una sola rama no puede dominar',

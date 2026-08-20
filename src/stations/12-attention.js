@@ -43,7 +43,7 @@ export default function create() {
     c.add(sprite(tk, [0, 0, .02], { size: .2, color: P.paper }));
     return c;
   });
-  top.add(caps('X — la secuencia', [0, .62, 0], { size: .165, color: P.faint }));
+  top.add(caps('X — la secuencia', [0, .62, 0], { size: .185, color: P.faint }));
 
   /* --- the three projections --------------------------------------------- */
   const proj = new THREE.Group(); proj.position.set(0, 3.15, 0); g.add(proj);
@@ -78,7 +78,7 @@ export default function create() {
   M.add(caps('clave  →', [0, N * MS / 2 + .82, .02], { size: .16, color: P.brassHi }));
   M.add(caps('consulta  ↓', [-N * MS / 2 - .72, N * MS / 2 + .38, .02], { size: .16, color: P.signal }));
   M.add(num('softmax( QKᵀ / √d_k )', [0, -N * MS / 2 - .48, .02], { size: .21, color: P.paper }));
-  M.add(caps('máscara causal — el futuro todavía no ocurre', [0, -N * MS / 2 - .92, .02], { size: .165, color: P.faint }));
+  M.add(caps('máscara causal — el futuro todavía no ocurre', [0, -N * MS / 2 - .92, .02], { size: .185, color: P.faint }));
 
   // the row cursor
   const cursor = new THREE.Mesh(new THREE.PlaneGeometry(N * MS + .3, MS * .98), mEmis(P.paper, 1.1, { opacity: .07 }));
@@ -102,7 +102,7 @@ export default function create() {
   }
   out.add(num('Σ wⱼ · Vⱼ', [1.05, -N * MS / 2 - .5, 0], { size: .22, color: P.violet }));
   out.add(caps('ningún peso es cero exacto — la atención es blanda por construcción',
-    [.9, -N * MS / 2 - .95, 0], { size: .16, color: P.faint }));
+    [.9, -N * MS / 2 - .95, 0], { size: .185, color: P.faint }));
 
   /* --- the reading -------------------------------------------------------- */
   const head = new Readout('', { size: .28, color: P.paper, align: 'center' });

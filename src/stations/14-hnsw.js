@@ -113,7 +113,12 @@ export default function create() {
 
   /* --- the parameters ----------------------------------------------------- */
   const par = new THREE.Group(); par.position.set(10.6, 2.4, 0); g.add(par);
-  par.add(plate(7.0, 5.4, { color: 0x1e1a14, border: P.rule, opacity: .93 }));
+  // the plate is a rigid plane fixed to world orientation — unlike the sprites
+  // below it cannot billboard, so autoRotate swings it into foreshortening.
+  // Legibility already comes from num()/caps() (real THREE.Sprite, always
+  // camera-facing); the plate stays only as a faint frame so foreshortening
+  // never reads as broken rendering.
+  par.add(plate(7.0, 5.4, { color: 0x1e1a14, border: P.rule, opacity: .3, borderOpacity: .5 }));
   par.add(caps('los mandos', [0, 2.32, .02], { size: .19, color: P.brass }));
   [['m', '16', 'grado del grafo'],
   ['ef_construct', '128', 'calidad del índice'],
@@ -135,7 +140,7 @@ export default function create() {
   g.add(caps('hnsw_ef es el mando de recall contra latencia — la forma honesta de calibrarlo es medir recall contra fuerza bruta',
     [0, -8.0, 0], { size: .19, color: P.brass }));
   g.add(caps('con ≈ 3 000 documentos el corpus del portafolio corre búsqueda exacta: los parámetros HNSW son ensayo para la escala',
-    [0, -8.5, 0], { size: .175, color: P.faint }));
+    [0, -8.5, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------- */
   const HOP = .62;

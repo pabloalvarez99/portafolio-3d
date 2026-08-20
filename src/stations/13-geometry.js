@@ -23,8 +23,8 @@ export default function create() {
   const g = new THREE.Group();
 
   /* --- the sphere, and the cone the model actually uses ------------------ */
-  const S = new THREE.Group(); S.position.set(-6.6, .6, 0); g.add(S);
-  const R = 3.0;
+  const S = new THREE.Group(); S.position.set(-5.2, .6, 0); g.add(S);
+  const R = 3.5;
   for (const rot of [[0, 0, 0], [Math.PI / 2, 0, 0], [0, 0, Math.PI / 2]]) {
     const c = [];
     for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; c.push(V(Math.cos(a) * R, Math.sin(a) * R, 0)); }
@@ -66,7 +66,7 @@ export default function create() {
   S.add(line([V(0, 0, 0), mean.clone().multiplyScalar(R * 1.18)], P.brassHi, .95));
   S.add(sprite('dirección media', mean.clone().multiplyScalar(R * 1.35).toArray(), { size: .21, color: P.brassHi }));
   S.add(caps('anisotropía — un cono, no la esfera', [0, -R - .62, 0], { size: .2, color: P.brass }));
-  S.add(caps('por eso dos textos sin relación ya empiezan en 0.55', [0, -R - 1.05, 0], { size: .165, color: P.faint }));
+  S.add(caps('por eso dos textos sin relación ya empiezan en 0.55', [0, -R - 1.05, 0], { size: .185, color: P.faint }));
 
   // the pair whose angle the readout tracks
   const va = new THREE.Group(), vb = new THREE.Group();
@@ -85,7 +85,7 @@ export default function create() {
     c.add(caps(`trampa ${i + 1} · ${name}`, [-4.1, .92, .02], { size: .17, color: P.red }));
     c.add(sprite(s1, [-.55, .34, .02], { size: .205, color: P.paper }));
     c.add(sprite(s2, [-.55, -.14, .02], { size: .205, color: P.paper }));
-    c.add(caps(note, [-.2, -.72, .02], { size: .16, color: P.faint }));
+    c.add(caps(note, [-.2, -.72, .02], { size: .185, color: P.faint }));
     const val = new Readout(cos.toFixed(2), { size: .34, color: P.red, align: 'center' });
     val.at(4.55, .18, .02); c.add(val.sprite);
     c.add(caps('cos θ', [4.55, -.36, .02], { size: .145, color: P.faint }));
@@ -102,7 +102,7 @@ export default function create() {
   for (let s = LO; s <= HI + 1e-6; s += .05) {
     const x = sx(s), major = Math.abs(s * 10 - Math.round(s * 10)) < 1e-6;
     RU.add(line([V(x, 0, 0), V(x, major ? -.22 : -.12, 0)], P.ruleHi, major ? .9 : .5));
-    if (major) RU.add(num(s.toFixed(1), [x, -.46, 0], { size: .16, color: P.faint }));
+    if (major) RU.add(num(s.toFixed(1), [x, -.46, 0], { size: .185, color: P.faint }));
   }
   const band = (a, b, col, txt, y) => {
     const w = sx(b) - sx(a);

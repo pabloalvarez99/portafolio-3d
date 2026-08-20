@@ -74,7 +74,7 @@ export default function create() {
   }
   const stepTxt = new Readout('', { size: .26, color: P.paper, align: 'center' });
   stepTxt.at(0, -.05, .02); B1.add(stepTxt.sprite);
-  B1.add(num('se aplica en ResearchState, no en el while', [0, -.62, .02], { size: .165, color: P.faint }));
+  B1.add(num('se aplica en ResearchState, no en el while', [0, -.62, .02], { size: .185, color: P.faint }));
   const exTxt = new Readout('', { size: .22, color: P.red, align: 'center' });
   exTxt.at(0, -1.18, .02); B1.add(exTxt.sprite);
 
@@ -90,7 +90,7 @@ export default function create() {
     txt.at(0, 0, .02); r.add(txt.sprite);
     reqRows.push({ r, txt });
   }
-  B2.add(num('requested: set[str] — casefolded', [0, -1.62, .02], { size: .17, color: P.faint }));
+  B2.add(num('requested: set[str] — casefolded', [0, -1.62, .02], { size: .185, color: P.faint }));
 
   /* --- cota 3: herramientas ---------------------------------------------- */
   const B3 = new THREE.Group(); B3.position.set(-9.6, -2.6, 0); g.add(B3);
@@ -110,7 +110,7 @@ export default function create() {
     lab.at(1.6, y, .02); B3.add(lab.sprite);
     return { name, max, cells, lab };
   });
-  B3.add(num('consume_tool_budget()', [0, -1.02, .02], { size: .17, color: P.faint }));
+  B3.add(num('consume_tool_budget()', [0, -1.02, .02], { size: .185, color: P.faint }));
 
   /* --- the trace ---------------------------------------------------------- */
   const TR = new THREE.Group(); TR.position.set(9.9, -3.1, 0); g.add(TR);
@@ -118,7 +118,7 @@ export default function create() {
   TR.add(caps('la traza se niega a cargar un reloj', [0, .82, .02], { size: .175, color: P.violet }));
   TR.add(num('sin timestamps → trazas byte-idénticas', [0, .28, .02], { size: .175, color: P.soft }));
   TR.add(num('billed_usd: 0.0 en la ruta libre', [0, -.2, .02], { size: .175, color: P.soft }));
-  TR.add(caps('un test puede aseverar sobre la traza misma', [0, -.72, .02], { size: .16, color: P.faint }));
+  TR.add(caps('un test puede aseverar sobre la traza misma', [0, -.72, .02], { size: .185, color: P.faint }));
 
   /* --- the reading -------------------------------------------------------- */
   const head = new Readout('', { size: .28, color: P.paper, align: 'center' });

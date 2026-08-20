@@ -72,8 +72,8 @@ export default function create() {
     cards[k] = { c, glow, s };
   }
   g.add(caps('un handler por especialista — verificado al registrar, no al usar', [-5.6, 5.45, 0], { size: .19, color: P.brass }));
-  g.add(caps('un despacho desconocido falla ruidosamente', [-5.6, .38, 0], { size: .175, color: P.faint }));
-  g.add(caps('handoffs síncronos · grafo de rutas en un frozenset', [-5.6, -.02, 0], { size: .165, color: P.faint }));
+  g.add(caps('un despacho desconocido falla ruidosamente', [-5.6, .38, 0], { size: .185, color: P.faint }));
+  g.add(caps('handoffs síncronos · grafo de rutas en un frozenset', [-5.6, -.02, 0], { size: .185, color: P.faint }));
 
   const tok = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 14), mEmis(P.paper, 1.0));
   g.add(tok);
@@ -83,7 +83,7 @@ export default function create() {
   const NROW = 7;
   LED.add(plate(8.4, NROW * .78 + 1.9, { color: 0x1e1a14, border: P.rule, opacity: .95 }));
   LED.add(caps('el libro mayor', [0, NROW * .39 + .62, .02], { size: .19, color: P.brass }));
-  LED.add(num('sequence = len(trace)', [0, NROW * .39 + .24, .02], { size: .17, color: P.faint }));
+  LED.add(num('sequence = len(trace)', [0, NROW * .39 + .24, .02], { size: .185, color: P.faint }));
   const ledRows = [];
   for (let i = 0; i < NROW; i++) {
     const y = NROW * .39 - .35 - i * .78;
@@ -115,9 +115,9 @@ export default function create() {
   runTxt.at(0, .45, .02); B.add(runTxt.sprite);
   const statusTxt = new Readout('', { size: .26, color: P.green, align: 'center' });
   statusTxt.at(0, -.15, .02); B.add(statusTxt.sprite);
-  B.add(caps('cuando se agota, la corrida no devuelve un 200 vacío', [0, -.78, .02], { size: .155, color: P.faint }));
+  B.add(caps('cuando se agota, la corrida no devuelve un 200 vacío', [0, -.78, .02], { size: .185, color: P.faint }));
   B.add(caps('devuelve un final con nombre', [0, -1.12, .02], { size: .175, color: P.brassHi }));
-  B.add(num('el presupuesto de P2, un nivel más arriba:', [0, -1.62, .02], { size: .155, color: P.faint }));
+  B.add(num('el presupuesto de P2, un nivel más arriba:', [0, -1.62, .02], { size: .185, color: P.faint }));
   B.add(num('ya no se acotan herramientas — se acota la coordinación', [0, -1.94, .02], { size: .15, color: P.violet }));
 
   /* --- the reading -------------------------------------------------------- */
@@ -127,7 +127,7 @@ export default function create() {
   g.add(caps('un crash se contiene en el límite que el protocolo ya había dibujado — el resultado registra qué agente estaba activo',
     [0, -6.55, 0], { size: .19, color: P.brass }));
   g.add(caps('ningún evento se inserta sin renumerar, ninguno se pierde sin dejar hueco',
-    [0, -7.05, 0], { size: .175, color: P.faint }));
+    [0, -7.05, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------- */
   const BEAT = 1.35;

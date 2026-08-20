@@ -94,12 +94,12 @@ export default function create() {
     r.add(num(m, [-4.4, 0, .02], { size: .21, color: ok ? P.green : P.red }));
     r.add(num(path, [-1.9, .16, .02], { size: .155, color: P.soft }));
     r.add(sprite(head, [-1.9, -.2, .02], { size: .165, color: ok ? P.paper : P.red }));
-    r.add(num(idx, [2.9, 0, .02], { size: .165, color: P.faint }));
+    r.add(num(idx, [2.9, 0, .02], { size: .185, color: P.faint }));
     r.add(caps(ok ? 'Citation' : 'invalid_markers += 1', [4.0, 0, .02], { size: .14, color: ok ? P.green : P.red }));
     return { r, ok };
   });
   ci.add(caps('source_path · title · heading · chunk_index — los campos que el capítulo uno exigió en la ingesta',
-    [0, -1.85, .02], { size: .16, color: P.faint }));
+    [0, -1.85, .02], { size: .185, color: P.faint }));
 
   /* --- the reading -------------------------------------------------------- */
   const head = new Readout('', { size: .3, color: P.paper, align: 'center' });

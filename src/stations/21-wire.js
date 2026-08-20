@@ -98,7 +98,7 @@ export default function create() {
     A.add(num(b, [2.35, y, .02], { size: .2, color: P.brassHi }));
   });
   A.add(caps('ninguna optimización de servidor recorta los 82 ms que la luz tarda en ir y volver',
-    [0, -2.62, .02], { size: .165, color: P.faint }));
+    [0, -2.62, .02], { size: .185, color: P.faint }));
 
   /* --- the packets -------------------------------------------------------- */
   const PK = new THREE.Group(); PK.position.set(8.6, -3.9, 0); g.add(PK);
@@ -107,7 +107,7 @@ export default function create() {
   for (let i = 0; i < 9; i++) {
     const c = plate(.86, .62, { color: 0x1e1a14, border: P.rule, opacity: .9 });
     c.position.set(-3.6 + i * .92, .45, 0); PK.add(c);
-    c.add(num(String(i + 1), [0, 0, .02], { size: .17, color: P.faint }));
+    c.add(num(String(i + 1), [0, 0, .02], { size: .185, color: P.faint }));
     chips.push(c);
   }
   const clock = new Readout('', { size: .3, color: P.brassHi, align: 'center' });
@@ -121,7 +121,7 @@ export default function create() {
   g.add(caps('cada byte empezó como el sesgo de una nube de electrones en un canal de veinte nanómetros, veinte escalas más atrás',
     [0, -7.55, 0], { size: .185, color: P.brass }));
   g.add(caps('voltaje · lógica · un lazo estable · un byte · un token · un vector · una cita verificable — y ahora, fotones en vidrio bajo el mar',
-    [0, -8.05, 0], { size: .175, color: P.faint }));
+    [0, -8.05, 0], { size: .185, color: P.faint }));
 
   /* --- motion ------------------------------------------------------------- */
   const RTT = (KM.iad * 2) / C_FIBER * 1000;   // ms, the floor

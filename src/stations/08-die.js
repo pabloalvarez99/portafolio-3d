@@ -40,8 +40,8 @@ export default function create() {
     const hb = plate(.42, 1.3, { color: 0x241d12, border: P.ruleHi, opacity: .9 });
     hb.position.set(sx * (dw / 2 - .27), -1.55 + i * 1.55, .01); die.add(hb);
   }
-  die.add(caps('HBM3e · 4.8 TB/s', [0, -dh / 2 - .38, .02], { size: .16, color: P.faint }));
-  die.add(caps('132 SM · 528 tensor cores', [0, -dh / 2 - .74, .02], { size: .16, color: P.faint }));
+  die.add(caps('HBM3e · 4.8 TB/s', [0, -dh / 2 - .38, .02], { size: .185, color: P.faint }));
+  die.add(caps('132 SM · 528 tensor cores', [0, -dh / 2 - .74, .02], { size: .185, color: P.faint }));
 
   /* --- callout: one SM --------------------------------------------------- */
   const sm = new THREE.Group(); sm.position.set(-.35, 3.35, 0); g.add(sm);
@@ -52,7 +52,7 @@ export default function create() {
     const p = plate(1.0, .58, { color: 0x1b2a33, border: P.ruleHi, opacity: .95 });
     p.position.set(-.55 + (i % 2) * 1.1, .2 - Math.floor(i / 2) * .68, .02);
     sm.add(p);
-    const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .58), mEmis(P.signal, 1.4, { opacity: .1 }));
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .58), mEmis(P.signal, .5, { opacity: .1 }));
     gl.material.transparent = true; gl.position.copy(p.position); gl.position.z += .01;
     sm.add(gl); tcs.push(gl);
   }
@@ -88,7 +88,7 @@ export default function create() {
   /* --- readouts ---------------------------------------------------------- */
   const flops = new Readout('', { size: .26, color: P.brassHi, align: 'center', width: 512 });
   flops.at(4.6, -5.0, 0); g.add(flops.sprite);
-  g.add(caps('un MAC = 2 FLOP · FP16 denso ≈ 990 TFLOPS', [4.6, -5.5, 0], { size: .17, color: P.faint }));
+  g.add(caps('un MAC = 2 FLOP · FP16 denso ≈ 990 TFLOPS', [4.6, -5.5, 0], { size: .185, color: P.faint }));
   g.add(caps('mover datos cuesta más que calcular — el arreglo amortiza cada byte leído sobre decenas de operaciones',
     [0, -6.6, 0], { size: .185, color: P.brass }));
 

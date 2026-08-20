@@ -31,7 +31,7 @@ export default function create() {
   tokText.at(0, .32, .02); inp.add(tokText.sprite);
   const idText = new Readout('', { size: .26, color: P.violet, align: 'center' });
   idText.at(0, -.28, .02); inp.add(idText.sprite);
-  inp.add(caps('un entero', [0, .95, .02], { size: .15, color: P.faint }));
+  inp.add(caps('un entero', [0, .95, .02], { size: .185, color: P.faint }));
 
   /* --- the matrix --------------------------------------------------------- */
   const mat = new THREE.Group(); mat.position.set(-1.6, 0, 0); g.add(mat);
@@ -56,7 +56,7 @@ export default function create() {
   mat.add(num('d = 1536 columnas', [0, -MH / 2 - .52, .02], { size: .19, color: P.soft }));
   mat.add(num('154 M parámetros', [0, -MH / 2 - .95, .02], { size: .2, color: P.brassHi }));
   g.add(arrow(V(-7.2, 0, 0), V(-1.6 - MW / 2 - .4, 0, 0), { color: P.violet, head: .26, width: .017 }));
-  g.add(caps('E[token_id] — un salto de puntero', [-5.0, .48, 0], { size: .17, color: P.faint }));
+  g.add(caps('E[token_id] — un salto de puntero', [-5.0, .48, 0], { size: .185, color: P.faint }));
 
   /* --- the vector out ----------------------------------------------------- */
   const vec = new THREE.Group(); vec.position.set(6.9, 1.5, 0); g.add(vec);
@@ -73,8 +73,8 @@ export default function create() {
   }
   vec.add(dashed([V(-VW / 2, 1.5, 0), V(VW / 2, 1.5, 0)], P.rule, { dash: .1, gap: .09, opacity: .45 }));
   vec.add(dashed([V(-VW / 2, -1.5, 0), V(VW / 2, -1.5, 0)], P.rule, { dash: .1, gap: .09, opacity: .45 }));
-  vec.add(num('+1', [VW / 2 + .42, 1.5, 0], { size: .16, color: P.faint }));
-  vec.add(num('−1', [VW / 2 + .42, -1.5, 0], { size: .16, color: P.faint }));
+  vec.add(num('+1', [VW / 2 + .42, 1.5, 0], { size: .185, color: P.faint }));
+  vec.add(num('−1', [VW / 2 + .42, -1.5, 0], { size: .185, color: P.faint }));
   g.add(arrow(V(-1.6 + MW / 2 + .4, .6, 0), V(6.9 - VW / 2 - .35, 1.5, 0), { color: P.signal, head: .26, width: .017 }));
 
   /* --- what a row costs --------------------------------------------------- */
@@ -94,7 +94,7 @@ export default function create() {
     b.scale.x = w; b.position.set(-3.2 + w / 2, y, 0);
     cost.add(b);
     cost.add(num(size, [-3.2 + w + .75, y, 0], { size: .2, color: col }));
-    cost.add(caps(note, [4.5, y, 0], { size: .155, color: P.faint }));
+    cost.add(caps(note, [4.5, y, 0], { size: .185, color: P.faint }));
     return b;
   });
   cost.add(caps('la dimensión es capacidad, y la capacidad cuesta RAM', [0, -1.62, 0], { size: .185, color: P.brass }));
