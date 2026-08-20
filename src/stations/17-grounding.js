@@ -31,7 +31,7 @@ export default function create() {
   /* --- the graph ---------------------------------------------------------- */
   const cards = {};
   for (const [k, n] of Object.entries(N)) {
-    const c = plate(n.w, .92, { color: 0x14120c, border: P.rule, opacity: .95 });
+    const c = plate(n.w, .92, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(n.x, n.y, 0); g.add(c);
     c.add(num(n.t, [0, 0, .02], { size: .23, color: n.c }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(n.w, .92), mEmis(n.c, .55, { opacity: 0 }));
@@ -65,7 +65,7 @@ export default function create() {
 
   /* --- the state ---------------------------------------------------------- */
   const st = new THREE.Group(); st.position.set(-5.4, -6.0, 0); g.add(st);
-  st.add(plate(8.0, 4.4, { color: 0x0d0b07, border: P.violet, opacity: .94 }));
+  st.add(plate(8.0, 4.4, { color: 0x1e1a14, border: P.violet, opacity: .94 }));
   st.add(caps('QueryState  (pydantic)', [0, 1.85, .02], { size: .19, color: P.violet }));
   const FIELDS = ['question: str', 'chunks: list[Chunk]', 'answer: str | None', 'citations: list[Citation]', 'invalid_markers: int', 'refused: bool'];
   const fieldTxt = FIELDS.map((f, i) => {
@@ -80,7 +80,7 @@ export default function create() {
 
   /* --- citations ---------------------------------------------------------- */
   const ci = new THREE.Group(); ci.position.set(5.2, -6.0, 0); g.add(ci);
-  ci.add(plate(10.4, 4.4, { color: 0x0d0b07, border: P.green, opacity: .94 }));
+  ci.add(plate(10.4, 4.4, { color: 0x1e1a14, border: P.green, opacity: .94 }));
   ci.add(caps('cite — los marcadores se resuelven contra los bloques', [0, 1.85, .02], { size: .18, color: P.green }));
   const MARKS = [
     ['[1]', 'production-rag/class03.html', 'Generación anclada', 'chunk 4', true],
@@ -89,7 +89,7 @@ export default function create() {
   ];
   const markRows = MARKS.map(([m, path, head, idx, ok], i) => {
     const y = 1.1 - i * .92;
-    const r = plate(9.8, .78, { color: 0x14120c, border: ok ? P.rule : P.red, opacity: .92 });
+    const r = plate(9.8, .78, { color: 0x1e1a14, border: ok ? P.rule : P.red, opacity: .92 });
     r.position.set(0, y, .02); ci.add(r);
     r.add(num(m, [-4.4, 0, .02], { size: .21, color: ok ? P.green : P.red }));
     r.add(num(path, [-1.9, .16, .02], { size: .155, color: P.soft }));

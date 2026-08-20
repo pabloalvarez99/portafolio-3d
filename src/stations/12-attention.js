@@ -38,7 +38,7 @@ export default function create() {
   const cx = (j) => (j - (N - 1) / 2) * CS;
   const top = new THREE.Group(); top.position.set(0, 4.35, 0); g.add(top);
   const tokCards = TOK.map((tk, j) => {
-    const c = plate(CS * .88, .6, { color: 0x15130d, border: P.rule, opacity: .95 });
+    const c = plate(CS * .88, .6, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(cx(j), 0, 0); top.add(c);
     c.add(sprite(tk, [0, 0, .02], { size: .2, color: P.paper }));
     return c;
@@ -49,7 +49,7 @@ export default function create() {
   const proj = new THREE.Group(); proj.position.set(0, 3.15, 0); g.add(proj);
   [['Q = X·W_Q', -3.1, P.signal], ['K = X·W_K', 0, P.brassHi], ['V = X·W_V', 3.1, P.violet]]
     .forEach(([txt, x, col]) => {
-      const p = plate(2.5, .52, { color: 0x100e0a, border: col, opacity: .92 });
+      const p = plate(2.5, .52, { color: 0x1e1a14, border: col, opacity: .92 });
       p.position.set(x, 0, 0); proj.add(p);
       p.add(num(txt, [0, 0, .02], { size: .19, color: col }));
     });
@@ -59,7 +59,7 @@ export default function create() {
   const MS = .92;
   const mx = (j) => (j - (N - 1) / 2) * MS;
   const my = (i) => ((N - 1) / 2 - i) * MS;
-  M.add(plate(N * MS + .4, N * MS + .4, { color: 0x0d0b07, border: P.rule, opacity: .95 }));
+  M.add(plate(N * MS + .4, N * MS + .4, { color: 0x1e1a14, border: P.rule, opacity: .95 }));
   const cellsM = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const masked = j > i;
@@ -91,7 +91,7 @@ export default function create() {
   for (let j = 0; j < N; j++) {
     const y = my(j);
     out.add(sprite(TOK[j], [-1.35, y, 0], { size: .17, color: P.soft }));
-    const track = plate(3.3, .4, { color: 0x14120c, border: P.rule, opacity: .75 });
+    const track = plate(3.3, .4, { color: 0x1e1a14, border: P.rule, opacity: .75 });
     track.position.set(1.05, y, 0); out.add(track);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(1, .3), mEmis(P.violet, 1.2, { opacity: .85 }));
     f.material.transparent = true; f.position.set(-1.63, 0, .02); f.scale.x = .001;
@@ -110,7 +110,7 @@ export default function create() {
 
   /* --- the cost ----------------------------------------------------------- */
   const costs = new THREE.Group(); costs.position.set(0, -6.4, 0); g.add(costs);
-  costs.add(plate(15.4, 1.5, { color: 0x100e0a, border: P.rule, opacity: .92 }));
+  costs.add(plate(15.4, 1.5, { color: 0x1e1a14, border: P.rule, opacity: .92 }));
   [['32 cabezas', -5.9], ['d por cabeza = 128', -2.4], ['costo O(n²·d)', 1.3], ['forward 7B @ 2k ≈ 2.9 × 10¹³ FLOP', 5.3]]
     .forEach(([txt, x]) => costs.add(num(txt, [x, .32, .02], { size: .195, color: P.brassHi })));
   costs.add(caps('duplicar el contexto cuadruplica el trabajo — el presupuesto de contexto es física, no política de producto',

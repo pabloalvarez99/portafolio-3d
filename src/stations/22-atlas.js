@@ -27,7 +27,7 @@ export default function create({ stage } = {}) {
   const RAD = 7.4;
 
   /* --- the centre --------------------------------------------------------- */
-  const hub = plate(6.4, 2.0, { color: 0x15130d, border: P.brassHi, opacity: .96 });
+  const hub = plate(6.4, 2.0, { color: 0x1e1a14, border: P.brassHi, opacity: .96 });
   g.add(hub);
   hub.add(sprite('The Portfolio Series', [0, .38, .02], { size: .34, color: P.paper }));
   hub.add(num('5 repos · 26 capítulos · 1 disciplina', [0, -.28, .02], { size: .2, color: P.brassHi }));
@@ -36,7 +36,7 @@ export default function create({ stage } = {}) {
   const nodes = REPOS.map((r, i) => {
     const a = -Math.PI / 2 + i / REPOS.length * Math.PI * 2;
     const x = Math.cos(a) * RAD * 1.42, y = Math.sin(a) * RAD * .82;
-    const c = plate(5.6, 1.9, { color: 0x100e0a, border: P.rule, opacity: .95 });
+    const c = plate(5.6, 1.9, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(x, y, 0); g.add(c);
     c.add(sprite(r.t, [0, .5, .02], { size: .215, color: r.c }));
     c.add(num(`${r.n} capítulos`, [0, .02, .02], { size: .19, color: P.paper }));
@@ -63,7 +63,7 @@ export default function create({ stage } = {}) {
 
   /* --- the free path ------------------------------------------------------ */
   const F = new THREE.Group(); F.position.set(0, -8.4, 0); g.add(F);
-  F.add(plate(20.4, 2.9, { color: 0x0d0b07, border: P.brass, opacity: .95 }));
+  F.add(plate(20.4, 2.9, { color: 0x1e1a14, border: P.brass, opacity: .95 }));
   F.add(caps('la regla de la ruta libre', [0, 1.06, .02], { size: .2, color: P.brass }));
   F.add(sprite('cada proyecto corre de punta a punta en un laptop sin API keys, sin red y sin cuentas — no como respaldo, por defecto',
     [0, .58, .02], { size: .205, color: P.paper }));

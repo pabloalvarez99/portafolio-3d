@@ -18,8 +18,12 @@ export const P = {
   ink2:     0x12100b,
   paper:    0xf3ede1,
   soft:     0xa89e8d,
-  faint:    0x6b6257,
-  rule:     0x2b251b,
+  // 0x6b6257 daba 3.3:1 contra el fondo 0x0b0a08 — por debajo de AA para
+  // texto pequeno, y las anotaciones de caps() se dibujan a .15-.19 con
+  // letterspacing de 7px, que adelgaza aun mas el trazo. 0x8c8272 da 5.2:1
+  // y sigue claramente por debajo de soft (7.5:1) en la jerarquia.
+  faint:    0x8c8272,
+  rule:     0x352d20,
   ruleHi:   0x453a29,
   brass:    0xc8873f,
   brassHi:  0xffb765,

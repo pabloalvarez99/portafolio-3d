@@ -26,7 +26,7 @@ export default function create() {
 
   /* --- the incoming id ---------------------------------------------------- */
   const inp = new THREE.Group(); inp.position.set(-8.9, 0, 0); g.add(inp);
-  inp.add(plate(3.1, 1.5, { color: 0x14120c, border: P.violet, opacity: .95 }));
+  inp.add(plate(3.1, 1.5, { color: 0x1e1a14, border: P.violet, opacity: .95 }));
   const tokText = new Readout('', { size: .28, color: P.paper, align: 'center' });
   tokText.at(0, .32, .02); inp.add(tokText.sprite);
   const idText = new Readout('', { size: .26, color: P.violet, align: 'center' });
@@ -37,7 +37,7 @@ export default function create() {
   const mat = new THREE.Group(); mat.position.set(-1.6, 0, 0); g.add(mat);
   const CW = .26, CH = .26;
   const MW = COLS * CW, MH = ROWS * CH;
-  mat.add(plate(MW + .5, MH + .5, { color: 0x100e0a, border: P.brass, opacity: .95 }));
+  mat.add(plate(MW + .5, MH + .5, { color: 0x1e1a14, border: P.brass, opacity: .95 }));
   const rowGlows = [];
   for (let r = 0; r < ROWS; r++) {
     const y = MH / 2 - CH * (r + .5);

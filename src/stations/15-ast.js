@@ -49,7 +49,7 @@ export default function create() {
   /* --- the source --------------------------------------------------------- */
   const code = new THREE.Group(); code.position.set(-9.6, 1.2, 0); g.add(code);
   const LH = .5;
-  code.add(plate(8.6, SRC.length * LH + 1.1, { color: 0x0d0b07, border: P.rule, opacity: .95 }));
+  code.add(plate(8.6, SRC.length * LH + 1.1, { color: 0x1e1a14, border: P.rule, opacity: .95 }));
   code.add(caps('orchestrator.py', [0, SRC.length * LH / 2 + .34, .02], { size: .18, color: P.brass }));
   const rows = SRC.map((s, i) => {
     const y = SRC.length * LH / 2 - LH * (i + .8);
@@ -71,7 +71,7 @@ export default function create() {
   const byId = new Map();
   NODES.forEach((n) => {
     const w = Math.max(1.5, n.txt.length * .155);
-    const c = plate(w, .58, { color: 0x14120c, border: n.def < 0 ? P.rule : P.ruleHi, opacity: .95 });
+    const c = plate(w, .58, { color: 0x1e1a14, border: n.def < 0 ? P.rule : P.ruleHi, opacity: .95 });
     c.position.set(n.x, n.y, 0); tree.add(c);
     c.add(num(n.txt, [0, 0, .02], { size: .175, color: n.def < 0 ? P.faint : P.paper }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(w, .58), mEmis(P.brassHi, .5, { opacity: 0 }));
@@ -90,7 +90,7 @@ export default function create() {
 
   /* --- the parent stack --------------------------------------------------- */
   const stk = new THREE.Group(); stk.position.set(-.4, -1.9, 0); g.add(stk);
-  stk.add(plate(6.4, 1.5, { color: 0x100e0a, border: P.violet, opacity: .93 }));
+  stk.add(plate(6.4, 1.5, { color: 0x1e1a14, border: P.violet, opacity: .93 }));
   stk.add(caps('pila de definiciones padre', [0, .48, .02], { size: .16, color: P.violet }));
   const stackTxt = new Readout('', { size: .24, color: P.paper, align: 'center' });
   stackTxt.at(0, -.12, .02); stk.add(stackTxt.sprite);
@@ -98,7 +98,7 @@ export default function create() {
 
   /* --- the emitted chunk -------------------------------------------------- */
   const out = new THREE.Group(); out.position.set(8.9, 1.6, 0); g.add(out);
-  out.add(plate(8.2, 4.6, { color: 0x0d0b07, border: P.brassHi, opacity: .95 }));
+  out.add(plate(8.2, 4.6, { color: 0x1e1a14, border: P.brassHi, opacity: .95 }));
   out.add(caps('el bloque que sale', [0, 1.95, .02], { size: .18, color: P.brassHi }));
   const idText = new Readout('', { size: .23, color: P.brassHi, align: 'center' });
   idText.at(0, 1.28, .02); out.add(idText.sprite);
@@ -114,7 +114,7 @@ export default function create() {
 
   /* --- the numbers -------------------------------------------------------- */
   const foot = new THREE.Group(); foot.position.set(0, -4.6, 0); g.add(foot);
-  foot.add(plate(20.4, 1.4, { color: 0x100e0a, border: P.rule, opacity: .92 }));
+  foot.add(plate(20.4, 1.4, { color: 0x1e1a14, border: P.rule, opacity: .92 }));
   [['chunk_python.py · 107 líneas', -7.6], ['heurísticas · 0', -2.4],
   ['apertura · tokenize.open (PEP 263)', 2.6], ['líneas · start_line / end_line del AST', 8.0]]
     .forEach(([txt, x]) => foot.add(num(txt, [x, .3, .02], { size: .185, color: P.brassHi })));

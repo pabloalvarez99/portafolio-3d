@@ -27,12 +27,12 @@ export default function create() {
 
   function column(x, title, sub, list, col, showScore) {
     const G = new THREE.Group(); G.position.set(x, 0, 0); g.add(G);
-    G.add(plate(5.4, 8.0, { color: 0x0d0b07, border: P.rule, opacity: .93 }));
+    G.add(plate(5.4, 8.0, { color: 0x1e1a14, border: P.rule, opacity: .93 }));
     G.add(caps(title, [0, 3.55, .02], { size: .2, color: col }));
     G.add(caps(sub, [0, 3.16, .02], { size: .15, color: P.faint }));
     const rows = list.map((d, i) => {
       const y = ROWY(i);
-      const r = plate(4.7, RH * .82, { color: 0x14120c, border: P.rule, opacity: .9 });
+      const r = plate(4.7, RH * .82, { color: 0x1e1a14, border: P.rule, opacity: .9 });
       r.position.set(0, y, .02); G.add(r);
       r.add(num(String(i + 1), [-2.0, 0, .02], { size: .18, color: P.faint }));
       r.add(sprite(`doc ${d}`, [-1.0, 0, .02], { size: .2, color: P.paper }));
@@ -68,7 +68,7 @@ export default function create() {
 
   /* --- the formula -------------------------------------------------------- */
   const F = new THREE.Group(); F.position.set(0, -5.6, 0); g.add(F);
-  F.add(plate(20.6, 2.5, { color: 0x100e0a, border: P.brass, opacity: .94 }));
+  F.add(plate(20.6, 2.5, { color: 0x1e1a14, border: P.brass, opacity: .94 }));
   F.add(num('score(d)  =  Σ_b   w_b / ( k + rank_b(d) )        k = 60', [0, .78, .02], { size: .25, color: P.paper }));
   [['rango 1 aporta', '1/61 = 0.0164'], ['rango 10 aporta', '1/70 = 0.0143'], ['rango 40 aporta', '1/100 = 0.0100']]
     .forEach(([a, b], i) => {

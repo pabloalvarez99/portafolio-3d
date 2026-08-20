@@ -80,7 +80,7 @@ export default function create() {
   const T = new THREE.Group(); T.position.set(6.9, .4, 0); g.add(T);
   T.add(caps('tres trampas que el coseno no ve', [0, 4.62, 0], { size: .21, color: P.brass }));
   const cards = TRAPS.map(([name, s1, s2, cos, note], i) => {
-    const c = plate(11.2, 2.5, { color: 0x100e0a, border: P.rule, opacity: .93 });
+    const c = plate(11.2, 2.5, { color: 0x1e1a14, border: P.rule, opacity: .93 });
     c.position.set(0, 3.05 - i * 2.85, 0); T.add(c);
     c.add(caps(`trampa ${i + 1} · ${name}`, [-4.1, .92, .02], { size: .17, color: P.red }));
     c.add(sprite(s1, [-.55, .34, .02], { size: .205, color: P.paper }));

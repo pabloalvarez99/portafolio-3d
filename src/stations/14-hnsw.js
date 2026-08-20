@@ -56,7 +56,7 @@ export default function create() {
     // sign intact, so every world-space helper below can use pts[i] directly.
     plane.rotation.x = Math.PI / 2;
     g.add(plane);
-    plane.add(plate(SPAN * 2.5, SPAN * 2.5, { color: 0x0e0c08, border: P.rule, opacity: .5 }));
+    plane.add(plate(SPAN * 2.5, SPAN * 2.5, { color: 0x1e1a14, border: P.rule, opacity: .5 }));
 
     for (const i of member[li]) {
       for (const j of adj[li].get(i)) {
@@ -113,7 +113,7 @@ export default function create() {
 
   /* --- the parameters ----------------------------------------------------- */
   const par = new THREE.Group(); par.position.set(10.6, 2.4, 0); g.add(par);
-  par.add(plate(7.0, 5.4, { color: 0x100e0a, border: P.rule, opacity: .93 }));
+  par.add(plate(7.0, 5.4, { color: 0x1e1a14, border: P.rule, opacity: .93 }));
   par.add(caps('los mandos', [0, 2.32, .02], { size: .19, color: P.brass }));
   [['m', '16', 'grado del grafo'],
   ['ef_construct', '128', 'calidad del índice'],

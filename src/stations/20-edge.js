@@ -39,7 +39,7 @@ export default function create() {
 
   /* --- the request -------------------------------------------------------- */
   const req = new THREE.Group(); req.position.set(-1.4, 5.05, 0); g.add(req);
-  req.add(plate(6.4, 1.7, { color: 0x14120c, border: P.signal, opacity: .95 }));
+  req.add(plate(6.4, 1.7, { color: 0x1e1a14, border: P.signal, opacity: .95 }));
   req.add(caps('petición', [0, 1.05, .02], { size: .16, color: P.faint }));
   const reqTxt = new Readout('', { size: .23, color: P.paper, align: 'center' });
   reqTxt.at(0, .22, .02); req.add(reqTxt.sprite);
@@ -48,7 +48,7 @@ export default function create() {
 
   /* --- the gateway -------------------------------------------------------- */
   const gw = new THREE.Group(); gw.position.set(-1.4, 1.6, 0); g.add(gw);
-  gw.add(plate(8.2, 4.6, { color: 0x100e0a, border: P.brass, opacity: .95 }));
+  gw.add(plate(8.2, 4.6, { color: 0x1e1a14, border: P.brass, opacity: .95 }));
   gw.add(caps('gateway', [0, 2.0, .02], { size: .2, color: P.brass }));
   gw.add(num('upstream_url(route) → str | None', [0, 1.4, .02], { size: .2, color: P.paper }));
   const retTxt = new Readout('', { size: .21, color: P.brassHi, align: 'center' });
@@ -58,7 +58,7 @@ export default function create() {
   ['URL + fallo', '502', 'upstream_down', P.red]];
   const triRows = TRI.map(([a, code, name, col], i) => {
     const y = -.05 - i * .62;
-    const r = plate(7.6, .54, { color: 0x14120c, border: P.rule, opacity: 0 });
+    const r = plate(7.6, .54, { color: 0x1e1a14, border: P.rule, opacity: 0 });
     r.position.set(0, y, .03); gw.add(r);
     gw.add(num(a, [-2.85, y, .04], { size: .18, color: P.soft }));
     gw.add(num(code, [-.6, y, .04], { size: .19, color: col }));
@@ -75,7 +75,7 @@ export default function create() {
   ups.add(caps('upstreams', [0, 2.5, 0], { size: .19, color: P.brass }));
   const UP = [['up', P.green, 'responde'], ['down', P.red, 'no responde'], ['unconfigured', P.violet, 'no hay URL']];
   const upCards = UP.map(([k, col, note], i) => {
-    const c = plate(4.6, 1.1, { color: 0x14120c, border: P.rule, opacity: .95 });
+    const c = plate(4.6, 1.1, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(0, 1.5 - i * 1.5, 0); ups.add(c);
     c.add(num(k, [-1.15, .16, .02], { size: .21, color: col }));
     c.add(caps(note, [1.1, .16, .02], { size: .15, color: P.faint }));
@@ -86,7 +86,7 @@ export default function create() {
 
   /* --- the rate limiter --------------------------------------------------- */
   const rl = new THREE.Group(); rl.position.set(-5.6, -4.4, 0); g.add(rl);
-  rl.add(plate(9.6, 4.2, { color: 0x0d0b07, border: P.violet, opacity: .94 }));
+  rl.add(plate(9.6, 4.2, { color: 0x1e1a14, border: P.violet, opacity: .94 }));
   rl.add(caps('el limitador no sabe qué es HTTP', [0, 1.68, .02], { size: .19, color: P.violet }));
   rl.add(num('@dataclass(frozen=True)', [0, 1.16, .02], { size: .18, color: P.faint }));
   rl.add(num('class RateLimitDecision:', [0, .76, .02], { size: .21, color: P.paper }));
@@ -102,7 +102,7 @@ export default function create() {
 
   /* --- the response ------------------------------------------------------- */
   const res = new THREE.Group(); res.position.set(5.0, -4.4, 0); g.add(res);
-  res.add(plate(9.2, 4.2, { color: 0x0d0b07, border: P.rule, opacity: .94 }));
+  res.add(plate(9.2, 4.2, { color: 0x1e1a14, border: P.rule, opacity: .94 }));
   res.add(caps('respuesta', [0, 1.68, .02], { size: .19, color: P.brass }));
   const codeTxt = new Readout('', { size: .82, color: P.paper, align: 'center' });
   codeTxt.at(0, .62, .02); res.add(codeTxt.sprite);

@@ -44,7 +44,7 @@ export default function create() {
       const w = widths[i];
       const cx = x + w / 2; x += w + GAP;
       const isNew = i === row.made;
-      const card = plate(w, .58, { color: 0x15130d, border: isNew ? P.brassHi : P.rule, opacity: .95 });
+      const card = plate(w, .58, { color: 0x1e1a14, border: isNew ? P.brassHi : P.rule, opacity: .95 });
       card.position.set(cx, TOP - r * RY, 0);
       g.add(card);
       card.add(sprite(p, [0, 0, .02], { size: .26, color: isNew ? P.brassHi : P.paper }));
@@ -76,7 +76,7 @@ export default function create() {
 
   /* --- the vocabulary ----------------------------------------------------- */
   const voc = new THREE.Group(); voc.position.set(-7.4, 1.5, 0); g.add(voc);
-  voc.add(plate(4.4, 2.5, { color: 0x100e0a, border: P.rule, opacity: .92 }));
+  voc.add(plate(4.4, 2.5, { color: 0x1e1a14, border: P.rule, opacity: .92 }));
   voc.add(caps('vocabulario', [0, .95, .02], { size: .17, color: P.brass }));
   voc.add(num('cl100k_base', [-1.05, .38, .02], { size: .19, color: P.soft }));
   voc.add(num('100 277', [1.25, .38, .02], { size: .21, color: P.brassHi }));
@@ -91,7 +91,7 @@ export default function create() {
   const fills = RATIOS.map(([name, r, col], i) => {
     const y = 1.35 - i * .95;
     bars.add(sprite(name, [-2.05, y, 0], { size: .21, color: P.soft }));
-    const track = plate(3.4, .38, { color: 0x14120c, border: P.rule, opacity: .8 });
+    const track = plate(3.4, .38, { color: 0x1e1a14, border: P.rule, opacity: .8 });
     track.position.set(.55, y, 0);
     bars.add(track);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(1, .3), mEmis(col, 1.1, { opacity: .8 }));

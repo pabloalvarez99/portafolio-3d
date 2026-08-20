@@ -11,7 +11,7 @@
   --ink-2:    #12100b;
   --paper:    #f3ede1;
   --soft:     #a89e8d;
-  --faint:    #6b6257;
+  --faint:    #8c8272;
   --rule:     #2b251b;
   --rule-hi:  #453a29;
   --brass:    #c8873f;
@@ -161,7 +161,10 @@ header, nav, section, aside, #controls, #hint, #boot { position: fixed; z-index:
 
 #panel {
   top: var(--pad); right: var(--pad); width: min(330px, 32vw);
-  max-height: calc(100vh - var(--pad) * 2);
+  /* Los controles viven en bottom-right y el hint 46px encima. Una ficha
+     que llega hasta el borde inferior los tapa: en la estacion 13 los
+     enlaces del capitulo quedaban debajo de la paginacion. */
+  max-height: calc(100vh - var(--pad) * 2 - 86px);
   overflow-y: auto; overscroll-behavior: contain;
   padding: 15px 17px 17px;
   background: linear-gradient(180deg, rgba(18,16,11,.93), rgba(11,10,8,.90));

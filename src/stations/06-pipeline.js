@@ -24,7 +24,7 @@ export default function create() {
 
   /* --- the five stages --------------------------------------------------- */
   STAGES.forEach(([k, name], i) => {
-    const s = plate(2.7, 3.4, { color: 0x14120c, border: P.rule, opacity: .55 });
+    const s = plate(2.7, 3.4, { color: 0x1e1a14, border: P.rule, opacity: .55 });
     s.position.set(SLOT_X(i), 0, -.15);
     g.add(s);
     g.add(caps(k, [SLOT_X(i), 2.05, 0], { size: .3, color: P.brass }));

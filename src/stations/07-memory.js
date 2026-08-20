@@ -30,7 +30,7 @@ export default function create() {
 
   /* --- the levels -------------------------------------------------------- */
   const slabs = LEVELS.map((L, i) => {
-    const s = plate(L.w * 1.5, L.h * 1.5, { color: 0x14120c, border: P.rule, opacity: .8 });
+    const s = plate(L.w * 1.5, L.h * 1.5, { color: 0x1e1a14, border: P.rule, opacity: .8 });
     s.position.set(px(i), 0, 0); g.add(s);
     const fill = new THREE.Mesh(new THREE.PlaneGeometry(L.w, L.h), mEmis(L.col, .5, { opacity: 0 }));
     fill.material.transparent = true; fill.position.z = .006; s.add(fill);

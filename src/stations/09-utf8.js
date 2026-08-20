@@ -42,7 +42,7 @@ export default function create() {
 
   const cells = tape.map((t, i) => {
     const col = t.lead ? P.brass : P.violet;
-    const p = plate(1.14, 1.42, { color: 0x14120c, border: col, opacity: .95 });
+    const p = plate(1.14, 1.42, { color: 0x1e1a14, border: col, opacity: .95 });
     p.position.set(px(i), 0, 0);
     g.add(p);
     p.add(num(hx(t.b), [0, .42, .02], { size: .27, color: P.paper }));
@@ -66,7 +66,7 @@ export default function create() {
     const a = cursor, b = cursor + c.bytes.length - 1;
     cursor = b + 1;
     const mid = (px(a) + px(b)) / 2, w = (px(b) - px(a)) + 1.14;
-    const card = plate(w, 1.24, { color: 0x100e0a, border: P.rule, opacity: .9 });
+    const card = plate(w, 1.24, { color: 0x1e1a14, border: P.rule, opacity: .9 });
     card.position.set(mid, 2.35, 0); g.add(card);
     card.add(sprite(c.ch, [0, .2, .02], { size: .46, color: P.paper }));
     card.add(num(c.cp, [0, -.34, .02], { size: .16, color: P.brassHi }));
@@ -91,7 +91,7 @@ export default function create() {
 
   /* --- the prefix table --------------------------------------------------- */
   const tbl = new THREE.Group(); tbl.position.set(0, -3.55, 0); g.add(tbl);
-  tbl.add(plate(9.6, 3.5, { color: 0x100e0a, border: P.rule, opacity: .92 }));
+  tbl.add(plate(9.6, 3.5, { color: 0x1e1a14, border: P.rule, opacity: .92 }));
   tbl.add(caps('el primer byte declara el largo', [0, 1.4, .02], { size: .18, color: P.brass }));
   PREFIX.forEach((r, i) => {
     const y = .9 - i * .52;

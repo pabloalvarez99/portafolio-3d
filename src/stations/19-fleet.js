@@ -57,13 +57,13 @@ export default function create() {
   const g = new THREE.Group();
 
   /* --- the fleet ---------------------------------------------------------- */
-  const orch = plate(4.6, 1.15, { color: 0x15130d, border: P.brassHi, opacity: .95 });
+  const orch = plate(4.6, 1.15, { color: 0x1e1a14, border: P.brassHi, opacity: .95 });
   orch.position.set(ORCH.x, ORCH.y, 0); g.add(orch);
   orch.add(num('orchestrator', [0, 0, .02], { size: .25, color: P.brassHi }));
 
   const cards = {};
   for (const [k, s] of Object.entries(SPEC)) {
-    const c = plate(3.9, 1.05, { color: 0x14120c, border: P.rule, opacity: .95 });
+    const c = plate(3.9, 1.05, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(s.x, s.y, 0); g.add(c);
     c.add(num(k, [0, 0, .02], { size: .23, color: s.c }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.05), mEmis(s.c, .55, { opacity: 0 }));
@@ -81,13 +81,13 @@ export default function create() {
   /* --- the ledger --------------------------------------------------------- */
   const LED = new THREE.Group(); LED.position.set(6.6, .5, 0); g.add(LED);
   const NROW = 7;
-  LED.add(plate(8.4, NROW * .78 + 1.9, { color: 0x0d0b07, border: P.rule, opacity: .95 }));
+  LED.add(plate(8.4, NROW * .78 + 1.9, { color: 0x1e1a14, border: P.rule, opacity: .95 }));
   LED.add(caps('el libro mayor', [0, NROW * .39 + .62, .02], { size: .19, color: P.brass }));
   LED.add(num('sequence = len(trace)', [0, NROW * .39 + .24, .02], { size: .17, color: P.faint }));
   const ledRows = [];
   for (let i = 0; i < NROW; i++) {
     const y = NROW * .39 - .35 - i * .78;
-    const r = plate(7.6, .64, { color: 0x14120c, border: P.rule, opacity: 0 });
+    const r = plate(7.6, .64, { color: 0x1e1a14, border: P.rule, opacity: 0 });
     r.position.set(0, y, .02); LED.add(r);
     const seq = new Readout('', { size: .19, color: P.faint, align: 'center' });
     seq.at(-3.2, 0, .02); r.add(seq.sprite);
@@ -102,7 +102,7 @@ export default function create() {
 
   /* --- the budget --------------------------------------------------------- */
   const B = new THREE.Group(); B.position.set(-5.6, -3.5, 0); g.add(B);
-  B.add(plate(8.2, 4.4, { color: 0x0d0b07, border: P.rule, opacity: .94 }));
+  B.add(plate(8.2, 4.4, { color: 0x1e1a14, border: P.rule, opacity: .94 }));
   B.add(caps('limits.max_handoffs', [0, 1.82, .02], { size: .18, color: P.brass }));
   const pips = [];
   for (let i = 0; i < MAX_HANDOFFS; i++) {

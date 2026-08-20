@@ -19,7 +19,7 @@ export default function create() {
   /* --- the floorplan ----------------------------------------------------- */
   const die = new THREE.Group(); die.position.set(-6.4, 0, 0); g.add(die);
   const dw = 6.6, dh = 6.0;
-  die.add(plate(dw, dh, { color: 0x100e0a, border: P.brass, opacity: .95 }));
+  die.add(plate(dw, dh, { color: 0x1e1a14, border: P.brass, opacity: .95 }));
   die.add(caps('die  ·  814 mm²  ·  80 × 10⁹ transistores', [0, dh / 2 + .42, .02], { size: .19, color: P.brass }));
 
   const sms = [];
@@ -45,7 +45,7 @@ export default function create() {
 
   /* --- callout: one SM --------------------------------------------------- */
   const sm = new THREE.Group(); sm.position.set(-.35, 3.35, 0); g.add(sm);
-  sm.add(plate(2.5, 1.9, { color: 0x14120c, border: P.signal, opacity: .95 }));
+  sm.add(plate(2.5, 1.9, { color: 0x1e1a14, border: P.signal, opacity: .95 }));
   sm.add(caps('un SM', [0, .78, .02], { size: .17, color: P.signal }));
   const tcs = [];
   for (let i = 0; i < 4; i++) {
@@ -65,7 +65,7 @@ export default function create() {
   const cells = [];
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     const x = (c - (N - 1) / 2) * step, y = ((N - 1) / 2 - r) * step;
-    const p = plate(.86, .86, { color: 0x16130d, border: P.rule, opacity: .95 });
+    const p = plate(.86, .86, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     p.position.set(x, y, 0); arr.add(p);
     const gl = new THREE.Mesh(new THREE.PlaneGeometry(.86, .86), mEmis(P.brassHi, .5, { opacity: 0 }));
     gl.material.transparent = true; gl.position.set(x, y, .012); arr.add(gl);

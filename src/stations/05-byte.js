@@ -21,7 +21,7 @@ export default function create() {
     const x = -5.25 + i * 1.5;
     const c = new THREE.Group();
     c.position.set(x, 0, 0);
-    const body = plate(1.24, 1.68, { color: 0x14120c, border: P.rule, opacity: .9 });
+    const body = plate(1.24, 1.68, { color: 0x1e1a14, border: P.rule, opacity: .9 });
     c.add(body);
     const lit = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.68), mEmis(P.signal, .5, { opacity: 0 }));
     lit.material.transparent = true; lit.position.z = .004; c.add(lit);

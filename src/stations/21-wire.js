@@ -42,7 +42,7 @@ export default function create() {
   /* --- the globe ---------------------------------------------------------- */
   const globe = new THREE.Group(); globe.position.set(-3.4, 0, 0); g.add(globe);
   const body = new THREE.Mesh(new THREE.SphereGeometry(R * .995, 48, 36),
-    new THREE.MeshStandardMaterial({ color: 0x0f0d09, roughness: .95, metalness: .05 }));
+    new THREE.MeshStandardMaterial({ color: 0x1e1a14, roughness: .95, metalness: .05 }));
   globe.add(body);
   for (let la = -60; la <= 60; la += 30) {
     const pts = [];
@@ -80,7 +80,7 @@ export default function create() {
 
   /* --- the arithmetic ----------------------------------------------------- */
   const A = new THREE.Group(); A.position.set(8.6, 2.2, 0); g.add(A);
-  A.add(plate(9.4, 6.4, { color: 0x0d0b07, border: P.rule, opacity: .95 }));
+  A.add(plate(9.4, 6.4, { color: 0x1e1a14, border: P.rule, opacity: .95 }));
   A.add(caps('la cuenta', [0, 2.72, .02], { size: .19, color: P.brass }));
   const LINES = [
     ['velocidad en fibra', '≈ 200 000 km/s   (⅔ c)'],
@@ -105,7 +105,7 @@ export default function create() {
   PK.add(caps('la respuesta, partida en paquetes de 1500 B', [0, 1.15, 0], { size: .175, color: P.brass }));
   const chips = [];
   for (let i = 0; i < 9; i++) {
-    const c = plate(.86, .62, { color: 0x14120c, border: P.rule, opacity: .9 });
+    const c = plate(.86, .62, { color: 0x1e1a14, border: P.rule, opacity: .9 });
     c.position.set(-3.6 + i * .92, .45, 0); PK.add(c);
     c.add(num(String(i + 1), [0, 0, .02], { size: .17, color: P.faint }));
     chips.push(c);

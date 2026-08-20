@@ -43,7 +43,7 @@ export default function create() {
   /* --- the ring ----------------------------------------------------------- */
   const cards = {};
   for (const [k, n] of Object.entries(NODES)) {
-    const c = plate(3.2, 1.0, { color: 0x14120c, border: P.rule, opacity: .95 });
+    const c = plate(3.2, 1.0, { color: 0x1e1a14, border: P.rule, opacity: .95 });
     c.position.set(n.x, n.y, 0); g.add(c);
     c.add(num(n.t, [0, 0, .02], { size: .24, color: n.c }));
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.0), mEmis(n.c, .55, { opacity: 0 }));
@@ -63,7 +63,7 @@ export default function create() {
 
   /* --- cota 1: pasos ------------------------------------------------------ */
   const B1 = new THREE.Group(); B1.position.set(-9.6, 2.4, 0); g.add(B1);
-  B1.add(plate(6.6, 3.4, { color: 0x0d0b07, border: P.rule, opacity: .94 }));
+  B1.add(plate(6.6, 3.4, { color: 0x1e1a14, border: P.rule, opacity: .94 }));
   B1.add(caps('cota 1 · presupuesto de pasos', [0, 1.32, .02], { size: .175, color: P.brass }));
   const pips = [];
   for (let i = 0; i < STEP_BUDGET; i++) {
@@ -80,11 +80,11 @@ export default function create() {
 
   /* --- cota 2: requested -------------------------------------------------- */
   const B2 = new THREE.Group(); B2.position.set(9.9, 2.2, 0); g.add(B2);
-  B2.add(plate(7.4, 4.0, { color: 0x0d0b07, border: P.rule, opacity: .94 }));
+  B2.add(plate(7.4, 4.0, { color: 0x1e1a14, border: P.rule, opacity: .94 }));
   B2.add(caps('cota 2 · ninguna sub-pregunta dos veces', [0, 1.62, .02], { size: .175, color: P.brass }));
   const reqRows = [];
   for (let i = 0; i < 4; i++) {
-    const r = plate(6.6, .58, { color: 0x14120c, border: P.rule, opacity: .0 });
+    const r = plate(6.6, .58, { color: 0x1e1a14, border: P.rule, opacity: .0 });
     r.position.set(0, 1.0 - i * .68, .02); B2.add(r);
     const txt = new Readout('', { size: .19, color: P.soft, align: 'center' });
     txt.at(0, 0, .02); r.add(txt.sprite);
@@ -94,7 +94,7 @@ export default function create() {
 
   /* --- cota 3: herramientas ---------------------------------------------- */
   const B3 = new THREE.Group(); B3.position.set(-9.6, -2.6, 0); g.add(B3);
-  B3.add(plate(6.6, 2.8, { color: 0x0d0b07, border: P.rule, opacity: .94 }));
+  B3.add(plate(6.6, 2.8, { color: 0x1e1a14, border: P.rule, opacity: .94 }));
   B3.add(caps('cota 3 · max_calls por herramienta', [0, 1.02, .02], { size: .175, color: P.brass }));
   const toolRows = TOOLS.map(([name, max], i) => {
     const y = .34 - i * .78;
@@ -114,7 +114,7 @@ export default function create() {
 
   /* --- the trace ---------------------------------------------------------- */
   const TR = new THREE.Group(); TR.position.set(9.9, -3.1, 0); g.add(TR);
-  TR.add(plate(7.4, 2.4, { color: 0x0d0b07, border: P.violet, opacity: .94 }));
+  TR.add(plate(7.4, 2.4, { color: 0x1e1a14, border: P.violet, opacity: .94 }));
   TR.add(caps('la traza se niega a cargar un reloj', [0, .82, .02], { size: .175, color: P.violet }));
   TR.add(num('sin timestamps → trazas byte-idénticas', [0, .28, .02], { size: .175, color: P.soft }));
   TR.add(num('billed_usd: 0.0 en la ruta libre', [0, -.2, .02], { size: .175, color: P.soft }));
