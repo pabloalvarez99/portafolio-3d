@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 — The Loop That Must Stop — Agentic RAG Research — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:44px;line-height:1.12;font-weight:500;margin:0 0 22px;letter-spacing:-.01em}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:52px 0;padding-left:1.2em}
+  h2{font-size:25px;font-weight:500;margin:64px 0 14px;line-height:1.3}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:17px;margin-right:10px;vertical-align:2px}
+  h3{font-size:19px;font-weight:500;font-variant:small-caps;letter-spacing:.06em;margin:44px 0 8px;color:var(--ink-soft)}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:58px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:44px 0;text-align:center;font-style:italic;font-size:21.5px;line-height:1.6;color:var(--ink)}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:22px auto}
+  code,kbd{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:26px 0}
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{float:right;clear:right;width:190px;margin:6px -216px 18px 28px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:8px}
+  .margin-note .mn-tag{display:block;font-variant:small-caps;letter-spacing:.14em;font-size:11px;color:var(--accent);margin-bottom:4px}
+  @media (max-width:980px){.margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:22px 24px 14px;margin:22px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{font-size:13px;color:var(--ink-faint);font-variant:small-caps;letter-spacing:.08em;margin-top:10px;padding-top:8px;border-top:1px dotted var(--rule)}
+  .colophon{margin:80px 0 60px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class03.html">&larr;&nbsp;iii&ensp;The state is the machine</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;agentic-rag-research
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project II&ensp;&middot;&ensp;Chapter iv</div>
+  <h1>The Loop That Must Stop</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">Termination as a design property — <code>agentic_rag/agent/graph.py</code></p>
+  <div class="epigraph">
+    An agent loop without a termination argument is not a system. It is a hope with a token budget.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>An ordinary loop, on purpose</h2>
+
+  <p class="lede">Open <code>graph.py</code> expecting a framework — nodes, edges, a compiled state machine, LangGraph — and find instead a <code>while</code> loop over a <code>deque</code>, two hundred and fifty-six lines total, with module-level functions called <code>plan_node</code>, <code>retrieve_node</code>, <code>critique_node</code>, <code>finish_node</code>. The docstring names the choice: <em>"The state machine is written as an ordinary bounded loop over thin nodes."</em> The nodes are named like a graph framework's nodes because the <em>concept</em> is a graph; the implementation is a loop because the concept is all the framework would give you here — and a framework would cost you the ability to read the whole control flow in one window.</p>
+
+  <p>Thin is a technical term in this chapter. Look at <code>retrieve_node</code>: build a request, record the call, run the tool, record the result, write a note per passage. Five statements, each one delegating to something with its own contract — the state's <code>record_*</code> verbs from Chapter iii, the tool's <code>run</code>. The node contains no logic of its own because <strong>logic has been pushed to the two places it can be verified: the state (which enforces law) and the tools (which do work).</strong> The loop in the middle is just choreography, and choreography should be boring enough to audit.</p>
+
+  <aside class="margin-note"><span class="mn-tag">review note</span>
+  The signature to memorize: <code>run_research(question, *, tool=None, ..., listener=None) -&gt; ResearchState</code>. Returns the <em>state</em>, not a report string. "The state, always with a terminal status, a report, and a trace ending in <code>stop</code>" — the whole postcondition in one sentence. Callers get the machine, not just its output.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>Three bounds, one termination argument</h2>
+
+  <p>The docstring says the loop is guaranteed to terminate, and unusually, it says <em>why</em> — three independent bounds, each load-bearing, each defending against a different infinite loop:</p>
+
+  <table>
+    <caption>The three bounds and the infinite loop each one kills</caption>
+    <thead><tr><th>Bound</th><th>Where enforced</th><th>The loop it prevents</th></tr></thead>
+    <tbody>
+      <tr><td><b>Step budget</b></td><td>Inside <code>ResearchState</code>, not the loop condition</td><td>Work continues forever because nothing external stops it</td></tr>
+      <tr><td><b>No sub-question retrieved twice</b></td><td>The <code>requested</code> set in <code>run_research</code>, casefolded</td><td>The critic keeps proposing a follow-up that was already tried — retrieval Groundhog Day</td></tr>
+      <tr><td><b>Per-tool max_calls</b></td><td><code>consume_tool_budget</code> raising <code>ToolBudgetExceeded</code></td><td>One tool — the lexicon, the notes search — is called in a cycle while global steps remain</td></tr>
+    </tbody>
+  </table>
+
+  <p>Two of these deserve closer reading, because each hides a real design decision.</p>
+
+  <h3>The budget is enforced by the state, not the loop</h3>
+
+  <p>The loop condition is <code>while pending and not state.budget_spent</code> — but the docstring insists the step budget is "enforced inside <code>ResearchState</code> rather than by this loop's condition." Both are true, and the difference matters. The loop's condition is a <em>schedule</em>; the state's <code>StepBudgetExceeded</code> is the <em>law</em>. If the loop's condition were the only defense, a future refactor — a second call site, a branch that retrieves without checking — would silently break termination. With the law inside the state, any code path that records an eleventh step under a ten-step budget raises, no matter what the loop around it believed. The schedule can be wrong; the law cannot be bypassed. Belt and suspenders again, the same posture as P3's <code>validate_final</code>.</p>
+
+  <h3>Casefolding is a termination detail</h3>
+
+  <p>The no-twice rule lives in three lines: <code>folded = sub_question.casefold(); if folded in requested: continue; requested.add(folded)</code>. Without <code>casefold()</code>, the critic proposing <em>"What is RAG?"</em> after <em>"what is rag?"</em> would dodge the set, and two near-identical retrievals would burn the budget. Termination arguments in agent systems die on exactly this kind of near-duplicate: the strings differ, the meaning doesn't. Casefolding is a cheap canonicalization and an honest one — it will not catch paraphrases (<em>"define RAG"</em> slips through), and the system does not pretend otherwise. The step budget is the backstop for everything the set cannot see. Layers, again: each bound catches what the previous one cannot.</p>
+
+  <p>And the same discipline guards the queue: a follow-up is appended to <code>pending</code> only if it is in neither <code>requested</code> nor <code>queued</code>. The critic may propose anything; the loop admits only novel work. <strong>The critic is the creative component; the loop is the editor.</strong></p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span><code>decide_outcome</code>: the order of the tests is the policy</h2>
+
+  <p>The file's most quoted function is eleven lines of <code>if</code>:</p>
+
+  <pre><code>if sufficient:          return DONE, "evidence_sufficient"
+if not has_evidence:    return REFUSED, "no_evidence"
+if tool_budget_spent:   return BUDGET_EXHAUSTED, "tool_budget_spent"
+if budget_spent:        return BUDGET_EXHAUSTED, "budget_spent"
+return REFUSED, "insufficient_evidence"</code></pre>
+
+  <p>Written as a pure function of four booleans, the docstring explains, "because the order of these tests <em>is</em> the policy." Read it top to bottom as a series of promises:</p>
+
+  <ul>
+    <li><strong>Sufficient evidence answers, whatever the budget did.</strong> A run that found enough on its last allowed step ends <code>DONE</code>, not <code>BUDGET_EXHAUSTED</code>. Success outranks accounting.</li>
+    <li><strong>A run that retrieved nothing refuses, even with steps left.</strong> Empty retrieval is not a budget problem; continuing would not help. Refusal outranks persistence.</li>
+    <li><strong>Tool ceilings are reported distinctly from the global budget.</strong> The trace reader must be able to tell "one tool starved" from "the run spent everything" — different incidents, different fixes.</li>
+    <li><strong>The fall-through is a refusal, not an answer.</strong> Evidence gathered, sufficiency never reached, steps remaining: <code>insufficient_evidence</code>, and the run refuses. The default at the bottom of the function is the honest outcome, not the optimistic one.</li>
+  </ul>
+
+  <aside class="margin-note"><span class="mn-tag">why pure</span>
+  Making this a pure function means the terminal-status policy — the thing the API contract, the eval harness, and the UI all branch on — can be unit-tested exhaustively: four booleans, sixteen inputs, five outputs, no fixtures. The most consequential decision in the run is also the cheapest to verify. That is not a coincidence; it is the design.
+  </aside>
+
+  <p>Notice too where <code>decide_outcome</code> sits in the flow: inside <code>finish_node</code>, which then calls <code>synthesize(..., partial=status is BUDGET_EXHAUSTED, refused=status is ResearchStatus.REFUSED)</code>. The report's <em>shape</em> is derived from the outcome — a budget-exhausted run gets a partial report, a refused run gets a refusal. There is no code path where a run that found nothing produces a confident-looking answer, because the composer is told, structurally, which register to write in. The honesty is not a prompt instruction. It is a parameter.</p>
+
+  <p>And one line in the module docstring governs all of it: <em>"Only <code>critique</code> can end the loop on success."</em> The planner cannot declare victory; the retriever cannot; the budget cannot. The only route to <code>DONE</code> runs through the component whose entire job is to say <em>not yet</em>. Skepticism is the gatekeeper of success — a structural choice, and the right default for any system whose outputs carry citations.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>The ugliest branch is the most honest one</h2>
+
+  <p>Buried in the middle of <code>run_research</code> is the file's most awkward code, and it deserves admiration. After a critique with uncovered terms, the loop checks whether it may call the lexicon. The happy path is an <code>if</code>. Then comes an <code>elif</code> with <em>five</em> conjuncts — lexicon enabled, its budget spent, an uncovered-terms gap present, the tool in the caps map, its cap exactly zero — guarding a comment:</p>
+
+  <pre><code># Explicit zero lexicon budget while a lookup would have been attempted.
+hit_tool_budget = True
+break</code></pre>
+
+  <p>What is this? It is the case where the operator configured the lexicon out of existence (<code>max_tool_calls = 0</code>) and the run <em>needed</em> it. The easy implementation treats a zero cap as "tool disabled" and lets the loop continue to the next sub-question — quietly, with the run never knowing its critic asked for a tool it could not have. This implementation refuses the easy thing: if a lookup <em>would have been attempted</em> and the budget forbids it, that is a typed stop, <code>tool_budget_spent</code>, visible in the outcome and the trace. The five-conjunct <code>elif</code> exists so that a configuration choice cannot masquerade as a research finding. Nobody writes this branch by accident. It is written by someone who has been paged by the silent version.</p>
+
+  <div class="aphorism">
+    The loop condition is a schedule; the state is the law.<br>
+    Termination you cannot prove is termination you do not have.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the loop that must stop</h2>
+
+  <div class="exercise">
+    <div class="ex-title">2.21 &ensp;Thin nodes</div>
+    <p>Take any node function and show, line by line, which collaborator owns each responsibility it touches. Then state the audit argument: why does a reviewer need to read only the node (not the state, not the tool) to verify the <em>choreography</em>, and what class of bug does that leave for the state's own tests to catch?</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.22 &ensp;Schedule versus law</div>
+    <p>The loop checks <code>not state.budget_spent</code>; the state raises <code>StepBudgetExceeded</code>. Construct the concrete refactor that would break termination if the loop condition were the only defense, and explain why the state's raise survives it. What does the state pay — in API surface, in complexity — for being the law?</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.23 &ensp;Reading the policy</div>
+    <p>Using only <code>decide_outcome</code>, answer: a run spent its entire global step budget and, on the final step, the critic declared sufficiency. Status and reason? A run retrieved one passage on step one, the critic never reached sufficiency, and the lexicon cap was zero with an uncovered-terms gap. Status and reason? Justify each from the order of the tests.</p>
+    <div class="ex-dim">comprehension &mdash; section iii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.24 &ensp;Casefold and its limits</div>
+    <p>Casefolding stops exact-but-for-case duplicates; paraphrases slip through. Design the next canonicalization up — normalization, embedding-similarity dedup, a critic-side contract — and for each, state what it catches, what it costs on the free path (no network, deterministic), and whether it belongs in the loop, the critic, or the state. The free-path constraint is binding: your design may not introduce nondeterminism.</p>
+    <div class="ex-dim">design &mdash; the determinism constraint is the exercise</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.25 &ensp;Only critique succeeds</div>
+    <p>A product manager proposes a fast path: "if the first retrieval returns five passages with high scores, skip the critique and answer." Write the objection. It must name: the invariant the proposal breaks (quote the docstring), one concrete failure it invites that the current structure makes unrepresentable, and the weakest form of the proposal you would accept (is there a shape of fast path that survives?).</p>
+    <div class="ex-dim">design &mdash; the concession is required, not optional</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.26 &ensp;The zero-cap branch</div>
+    <p>The five-conjunct <code>elif</code> converts an explicit zero lexicon budget into <code>tool_budget_spent</code>. Argue the counter-position first: is "configured out" really different from "disabled," and should a run halt because of an operator's config? Then defend the branch as written. Your verdict must address the difference between <em>a tool that was never wanted</em> and <em>a tool the critic asked for</em>.</p>
+    <div class="ex-dim">design &mdash; both sides, then a verdict</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.27 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) On the hosted path, the critic is an LLM and nondeterministic: it proposes a follow-up, retrieval returns nothing new, and next iteration it proposes the same follow-up again, phrased identically. Which bound fires, in which order, and what does the trace show? Now the LLM rephrases slightly each time — which bound is the last line of defense, and what status does the run end with? (b) A caller passes <code>max_steps=1</code> and a five-question plan. Walk the run: what executes, what never does, and what does <code>decide_outcome</code> see? Is the plan "wasted," and should the planner be told the budget — where would that coupling live without breaking the thin-node rule?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Loop That Must Stop was set from a complete read of <code>agentic_rag/agent/graph.py</code> — 256 lines, one <code>while</code>, three bounds, five outcomes. Read alongside Chapter iii, the pair is the whole agent: the state is the machine; this is the choreography that walks it, always, to a terminal status.</p>
+  <p>Three bounds, each load-bearing. Success only through the skeptic. And when in doubt at the bottom of the function — refuse.</p>
+</footer>
+
+</div>
+</body>
+</html>

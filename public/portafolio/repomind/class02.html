@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 — The Index and the Answer — RepoMind — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class01.html">&larr;&nbsp;i&ensp;Why a code assistant is not a chatbot</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;repomind
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project IV&ensp;&middot;&ensp;Chapter ii</div>
+  <h1>The Index and the Answer</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">Lexical retrieval over symbols — <code>repomind/index/memory.py</code>, <code>repomind/answer/service.py</code>, <code>repomind/evals/run.py</code></p>
+  <div class="epigraph">
+    The fanciest retrieval that finds nothing is beaten by the simplest retrieval that finds the thing.
+    <span class="attrib">— every engineer who has compared BM25 to a demo embedding model</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The unfashionable choice, defended</h2>
+
+  <p class="lede">RepoMind answers questions about code. The industry reflex for "answer questions about a corpus" is embeddings: encode everything, store vectors, search by cosine. Project I does exactly that, for prose, and it is right to. RepoMind does the opposite: its index in <code>index/memory.py</code> is <em>lexical</em> — built from <code>terms()</code> and <code>identifiers()</code>, which return <code>frozenset</code>s of tokens, and queried by <code>search(question, limit=5)</code> with set overlap. No vectors anywhere. This chapter is about why that is not a shortcut. It is the sharper tool for this corpus.</p>
+
+  <p>Code is not prose. The things a user asks about — <code>locate_symbol</code>, <code>InMemoryCodeIndex</code>, <code>content_sha256</code> — are <em>identifiers</em>: rare, exact, character-sensitive strings whose meaning lives in their spelling. Dense embeddings are engineered to blur small spelling differences into semantic neighborhoods; that is their virtue on prose and their failure on code. An embedding model that has never seen your function name will map it to a neighborhood of vaguely similar tokens and return the file that <em>talks about</em> similar things, not the file that <em>defines the symbol</em>. Lexical matching has the opposite profile: it cannot paraphrase, but the exact identifier is a perfect query, and code questions very often contain one.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the rule of thumb</span>
+  Retrieval method follows corpus statistics. Prose: synonyms everywhere, embeddings win. Code: the rarest token is usually the most informative, and it must match exactly — lexical wins, or at minimum anchors the hybrid. Project I's payload-first design anticipated exactly this: <code>source_path</code> and <code>doc_id</code> exist so that exact-match filtering can coexist with dense search.
+  </aside>
+
+  <p>The honest limitation is symmetric, and the course will not hide it: ask RepoMind "where do we handle authentication?" and, if no identifier in the repo contains the token <em>authentication</em>, the lexical index shrugs where an embedding index might have found <code>verify_credentials</code>. The answer to that weakness is hybrid retrieval — which is why this limitation is stated in the README as roadmap, not denial. A portfolio that names its own blind spot is worth more than one that pretends not to have one.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>What the index actually stores</h2>
+
+  <p>Read <code>index/memory.py</code> as three capabilities, not one class:</p>
+
+  <ul>
+    <li><strong><code>terms()</code> and <code>identifiers()</code></strong> — the tokenization seams. Both return <code>frozenset</code>: an immutable, deduplicated vocabulary. Immutability is doing quiet work here — a frozenset cannot be mutated by a caller who received it, so the index's view of a file's vocabulary can't be corrupted downstream. It is P3's types-as-policy instinct applied to a data structure.</li>
+    <li><strong><code>locate_symbol(...)</code></strong> — the exact lookup. Given a symbol name, find where it lives: path and line. This is the capability that makes citations <em>verifiable</em> rather than decorative — a citation with a line number can be checked by a program, and <code>evals/run.py</code> checks it.</li>
+    <li><strong><code>search(question, limit=5)</code></strong> — the fuzzy lookup. Tokenize the question, overlap against the index, rank, cap at five. The <code>limit=5</code> default is a production instinct in miniature: retrieval returns a bounded candidate set, and downstream stages are designed around that bound rather than around "whatever comes back."</li>
+  </ul>
+
+  <p>Notice what the index is <em>for</em>, by looking at what its results feed. The answer service doesn't want documents; it wants <strong>snippets with markers</strong> — short spans of code, each labeled <code>[1]</code>, <code>[2]</code>, … so the composed answer can cite them inline. Retrieval here is not the product. Retrieval is the supply line for <em>citation</em>. That is the same lesson P1 teaches with its payload-first design — "store what generation will need to cite" — re-derived from the code side: the index returns exactly the material an answer can point at, and nothing it can't.</p>
+
+  <div class="aphorism">
+    Retrieval is not the search for documents.<br>
+    It is the search for things you are allowed to cite.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>The service is a mapping, and that is the whole architecture</h2>
+
+  <p>Open <code>answer/service.py</code>. The <code>CodeAskService</code> is constructed over a <code>Mapping[repo_id, InMemoryCodeIndex]</code> — a dictionary from repository identifiers to indexes. Everything about the multi-repo story falls out of that one type:</p>
+
+  <ul>
+    <li><strong>Per-repo isolation is structural.</strong> A question is asked <em>against a repo</em>; the service selects that repo's index and searches only it. There is no global index in which two repositories' symbols could collide, no cross-talk, no namespace problem. Two repos defining <code>User</code> never confuse each other, because they never share an index.</li>
+    <li><strong>Unknown repos fail as a typed error.</strong> Asking about an unindexed repository raises <code>UnknownRepository</code> — which subclasses <code>LookupError</code>, the built-in Python signal for "this key isn't in this mapping." The failure mode is a language-level concept, not a bespoke string. Callers that already know how to handle a missing dict key know how to handle a missing repo.</li>
+    <li><strong>The index implementation is swappable.</strong> The service depends on the <code>InMemoryCodeIndex</code> type, but the dependency flows through a mapping, not through construction details. Replacing the in-memory index with a persisted one is a change to what the mapping <em>contains</em>, not to the service's logic. The seam is exactly where a staff engineer would want it.</li>
+  </ul>
+
+  <aside class="margin-note"><span class="mn-tag">review note</span>
+  Subclassing <code>LookupError</code> instead of <code>Exception</code> is the kind of decision that never appears in a demo and always appears in a good review. It says: the error taxonomy of this system extends the language's own taxonomy. Readers bring their Python intuition and it works.
+  </aside>
+
+  <p>The <code>symbols()</code> surface rounds out the service: a way to enumerate what a repo's index knows. It exists for the same reason P1's scroll-capability exists — <em>inspection</em>. A system you cannot list the contents of is a system you cannot debug. One method, and the black box gets a window.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>Evaluation that checks the pin, not the vibe</h2>
+
+  <p><code>evals/run.py</code> is the smallest eval harness in the portfolio, and in some ways the most instructive. An <code>EvaluationCase</code> is loaded (<code>load_cases</code>), and <code>evaluate(repo_id=MINI_REPO_ID)</code> runs the service over the cases and checks the answers against expectations — where the expectation is a <strong><code>path:line</code> citation</strong>.</p>
+
+  <p>Compare this with P2's citation check, which verifies that cited text appears as a substring of a retrieved chunk. RepoMind's check is stricter and cheaper at once: not "does this evidence contain these words" but "does the answer point at the exact place." Code makes this possible — a symbol has a definition site, a path, a line; the ground truth is a pin on a map, not a region. The eval harness in this project measures whether the assistant <em>puts the pin in the right place</em>.</p>
+
+  <p>And notice the corpus the eval runs against: <code>MINI_REPO_ID</code>. The evaluation does not need the world; it needs a small, known repository whose correct answers are stable and human-verifiable. That is the golden-set philosophy from P1 (<code>data/eval/golden.jsonl</code>) and P2 (<code>golden.json</code>) in its purest form: <strong>a tiny corpus you understand completely, against which a wrong answer is unambiguous.</strong> The three projects arrived at the same design independently because the design is correct: evaluation quality is bounded by how well you know the ground truth, and you know a mini-repo completely.</p>
+
+  <table>
+    <caption>One question, three answers, across the portfolio</caption>
+    <thead><tr><th>Question</th><th>P1 — production-rag</th><th>P2 — agentic-rag-research</th><th>P4 — repomind</th></tr></thead>
+    <tbody>
+      <tr><td>What is ground truth?</td><td><code>expected_source_paths</code> per question</td><td>expected answer + expected citation text</td><td>expected <code>path:line</code> per case</td></tr>
+      <tr><td>What does the eval check?</td><td>retrieval recall against the golden set</td><td>answer/citation comparison, plus control metrics</td><td>the citation pin is correct</td></tr>
+      <tr><td>What corpus does it need?</td><td>~9 docs it ships with</td><td>a tiny golden set</td><td>one mini-repo</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the index and the answer</h2>
+
+  <div class="exercise">
+    <div class="ex-title">4.7 &ensp;Lexical versus dense, precisely</div>
+    <p>Give one code question for which RepoMind's lexical index will beat a generic embedding index, and one for which it will lose. For each, name the property of the question (not the corpus) that decides the outcome. Then state the rule of thumb from section i in your own words, in one sentence.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.8 &ensp;Frozensets</div>
+    <p><code>terms()</code> and <code>identifiers()</code> return <code>frozenset</code>, not <code>set</code> or <code>list</code>. List the three properties this buys (immutability, deduplication, and one more you must identify from how sets are <em>used</em> in search), and explain which of the three a caller could most painfully live without.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.9 &ensp;The bounded candidate set</div>
+    <p><code>search(question, limit=5)</code> caps results at five. Who consumes that bound, and what breaks downstream if the default quietly becomes fifty? Connect your answer to at least one other project in the portfolio where a bounded candidate set appears and matters.</p>
+    <div class="ex-dim">comprehension &mdash; sections ii and iv</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.10 &ensp;The mapping as architecture</div>
+    <p>The service holds <code>Mapping[repo_id, InMemoryCodeIndex]</code>. A product requirement arrives: "answers should be able to draw on two repos at once — e.g., a service and its client library." Sketch two designs: (a) merge the two indexes into one mapping value at query time; (b) keep indexes separate, query both, merge the snippet lists. Which preserves the isolation property from section iii? Which citation marker scheme (<code>[1]</code>, <code>[2]</code>…) survives each design, and what breaks in the eval harness under each?</p>
+    <div class="ex-dim">design &mdash; no single right answer; both designs must be sketched concretely</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.11 &ensp;The swap seam</div>
+    <p>Suppose the in-memory index is replaced by a SQLite-backed one for repos too large for RAM. The chapter claims the service logic is untouched. Play skeptic: find two things that <em>could</em> leak through the seam anyway (think: latency, staleness, transactionality), and for each say whether the mapping abstraction hides it, exposes it, or makes it worse.</p>
+    <div class="ex-dim">design &mdash; section iii, adversarially</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.12 &ensp;Stricter ground truth</div>
+    <p>RepoMind's eval checks <code>path:line</code> pins. Design the eval metric for a question whose honest answer is "this symbol does not exist in the repo." What does the golden case contain? What does the harness check — that the service refuses, that it returns empty, that it says so in prose? What failure mode does each choice invite from a gaming-the-metric assistant?</p>
+    <div class="ex-dim">design &mdash; connects to the refusal problem in P2 chapter ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.13 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A repo is re-indexed after a large refactor; line numbers shift; the golden cases don't. Walk what the next <code>evaluate()</code> run reports and what the on-call engineer concludes — is the system worse, or is the ground truth stale? How would you make the harness <em>distinguish</em> the two? (b) Two repos in the mapping both define a symbol named <code>parse</code>. Explain why RepoMind's architecture is indifferent to this, and name one design from section iii that would have made it a bug.</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Index and the Answer was set from <code>repomind/index/memory.py</code>, <code>repomind/answer/service.py</code>, and <code>repomind/evals/run.py</code>. Its argument — match the retrieval method to the corpus, and point at things a program can verify — closes the loop the series opened: P1 stored citable payloads, P2 checked citations, and P4 made the citation a pin a machine can judge.</p>
+  <p>The simplest retrieval that finds the thing wins. Everything else is fashion.</p>
+</footer>
+
+</div>
+</body>
+</html>

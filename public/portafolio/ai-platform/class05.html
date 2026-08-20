@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 5 — The Free Path Goes Live — AI Platform — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  header.chapter{padding:64px 0 26px}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:42px;line-height:1.12;font-weight:500;margin:0 0 22px}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:48px 0;padding-left:1.2em}
+  h2{font-size:24px;font-weight:500;margin:56px 0 14px}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:16px;margin-right:10px;vertical-align:2px}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:56px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:40px 0;text-align:center;font-style:italic;font-size:21px;line-height:1.6}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:20px auto}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:24px 0}
+  pre code{background:none;border:none;padding:0}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:20px 22px 12px;margin:20px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .colophon{margin:72px 0 56px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class04.html">&larr;&nbsp;iv&ensp;The typed edge</a>&ensp;&middot;&ensp;<a href="index.html">Project index</a>&ensp;&middot;&ensp;ai-platform
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project V&ensp;&middot;&ensp;Chapter v</div>
+  <h1>The Free Path Goes Live</h1>
+  <p style="font-style:italic;color:var(--ink-soft);font-size:17px">An editor's-note chapter on the newest growth — <code>api/index.py</code>, 14 lines, and the Vercel deploy</p>
+  <div class="epigraph">
+    The deploy story of this project had a confessed ending: blocked on billing. The repository just wrote a different one — and the earlier chapters are why it could.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>Fourteen lines of adapter</h2>
+
+  <p class="lede">Chapter i of this project recorded an honest block: the deploy history admitted the Fly.io attempt stopped at a billing wall, and the confession was left in git for reviewers to find. Since then, the repository shipped the ending it had earned: the free-path gateway is hosted on Vercel. The entire adapter between "the FastAPI app the course has been reading" and "a serverless function on someone else's platform" is this:</p>
+
+  <pre><code>_SRC = Path(__file__).resolve().parents[1] / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+from gateway.main import app</code></pre>
+
+  <p>A path shim and an import. No fork, no "serverless version," no rewrite of a single route. The same <code>app</code> object — same auth chain, same rate limiter, same proxy, same status endpoint — is served by <code>uvicorn</code> locally, by Docker in the compose fleet, and by Vercel's Python runtime in production. Three entry points (<code>main.py</code>, <code>src/main.py</code>, <code>api/index.py</code>), one application. That is what an entry point is supposed to be: a place where the platform's expectations meet the artifact, and nothing else.</p>
+
+  <p>The rest of the deploy is declarative: a <code>vercel.json</code> routing rule, a <code>requirements.txt</code>, a <code>.python-version</code>. Every operational fact about the hosting lives in files a reviewer can diff. There is no console clicking to reconstruct, no undocumented dashboard state — the SHIP doc and the config files are the whole story.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>Why the free path made this trivial</h2>
+
+  <p>Now the payoff argument, and the reason this chapter belongs to the whole series rather than to one project. A serverless function on a free tier is a hostile environment for a normal AI service: no persistent disk, no background processes, cold starts, no room for a database, no secrets you haven't arranged. The gateway fits it <em>without modification</em> because of decisions made chapters ago:</p>
+
+  <ul>
+    <li><strong>No upstreams required.</strong> The gateway boots with zero configured services and reports them <code>unconfigured</code> (Ch 4) instead of crashing — so a deploy with no fleet behind it is a valid, honest deployment, not a broken one.</li>
+    <li><strong>No database.</strong> State is per-process: the rate limiter's windows, and nothing else (Ch 3). Serverless punishes hidden state; there is none to punish.</li>
+    <li><strong>Data-minimized logging.</strong> The guardrails never needed a log sink to be safe, because the safety was decided at the moment of writing (Ch 2).</li>
+    <li><strong>The free path is the product.</strong> The demo a reviewer hits on the public URL is the same free path that runs in CI with empty keys (Cross-cutting I). Hosting it costs nothing because running it costs nothing.</li>
+  </ul>
+
+  <p>The Fly attempt failed on billing; the Vercel attempt succeeded on <em>architecture</em>. The deploy didn't get easier because the platform changed — it got easier because the system was built so that its honest, credential-free form is also its shippable form. That is the free-path rule paying its second dividend: the first was a demo that never dies; the second is a deploy that fits in fourteen lines.</p>
+
+  <div class="aphorism">
+    Build the honest version so it needs nothing.<br>
+    Then hosting it is an import and a shim.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Exercises</h2>
+
+  <div class="exercise">
+    <div class="ex-title">5.28 &ensp;One app, three doors</div>
+    <p>Enumerate the three entry points and what each exists for. What invariant must all three preserve — name the specific failure if <code>api/index.py</code> imported a subtly different app — and how would you test that the doors open onto the same room without running three servers?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.29 &ensp;Stateless, honestly</div>
+    <p>The rate limiter's windows are per-process; a serverless platform may run several cold instances. What does rate limiting mean in that world — walk a client hitting two instances alternately — and is the honest answer "document the approximation," "move the windows to shared storage," or "meter at a different layer"? Defend your choice against the other two.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.30 &ensp;The confession, updated</div>
+    <p>The repo's deploy history kept the Fly billing block in git even after Vercel succeeded. Argue for keeping the record of the failed attempt in a world where the success is now one click away. What does a reviewer learn from the block that they cannot learn from the success?</p>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Free Path Goes Live is an editor's-note chapter: the repository grew after Chapters i–iv were set, and this reads the growth — the Vercel deploy, <code>api/index.py</code>, and the config files that carry it. With it, the project's arc closes where the series began: the honest, credential-free form of a system turned out to be the form that ships.</p>
+  <p>Three doors, one room. The free path was the deployable path all along.</p>
+</footer>
+
+</div>
+</body>
+</html>

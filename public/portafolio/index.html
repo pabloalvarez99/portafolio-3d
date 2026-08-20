@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Portfolio Series — Production AI Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:16vh 26px 20vh; }
+  .kicker { text-align:center; font-variant:small-caps; letter-spacing:4px; font-size:14px; color:var(--faint); margin-bottom:20px; }
+  h1 { font-size:36px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.2; }
+  .sub { text-align:center; font-style:italic; color:var(--soft); font-size:16.5px; margin-bottom:8vh; }
+  .sub .sep { display:block; margin:20px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:20px; }
+  .ladder { text-align:center; font-style:italic; color:var(--soft); font-size:16.5px; line-height:2.1; margin-bottom:12vh; }
+  .entry { text-align:center; margin:0 0 10vh; }
+  .entry .no { font-size:60px; color:var(--faint); line-height:1; font-variant-numeric:oldstyle-nums; }
+  .entry h2 { font-size:23px; font-weight:500; margin:10px 0 6px; }
+  .entry h2 a { color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .entry h2 a:hover { color:var(--accent); }
+  .entry .meta { font-variant:small-caps; letter-spacing:2.5px; font-size:13px; color:var(--faint); margin-bottom:10px; }
+  .entry p { font-size:16px; color:var(--soft); margin:0 0 12px; }
+  .entry .links a { font-variant:small-caps; letter-spacing:2px; font-size:14px; color:var(--accent);
+    text-decoration:none; margin:0 10px; border-bottom:1px dotted var(--rule); }
+  .ladder b { color:var(--ink); font-weight:500; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:15.5px; margin-top:8vh; }
+  code { font-family:Consolas,monospace; font-size:0.85em; color:#4a3f2e; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">A course read from five real repositories</div>
+  <h1>The Portfolio Series</h1>
+  <div class="sub">
+    Production-shaped AI systems: free-path demos, real architecture, measurable behavior, honest scope.<br>
+    Every chapter teaches from the code as it actually shipped.
+    <span class="sep"></span>
+  </div>
+
+  <div class="ladder">
+    <b>P1</b> retrieve &amp; answer honestly →
+    <b>P2</b> act with tools under budget →<br>
+    <b>P3</b> coordinate specialists →
+    <b>P4</b> understand codebases →
+    <b>P5</b> operate as a platform
+  </div>
+
+  <div class="entry">
+    <div class="no">P1</div>
+    <div class="meta">production-rag · v0.1.0 live · flagship</div>
+    <h2><a href="production-rag/index.html">Production-Grade RAG</a></h2>
+    <p>Hybrid retrieval with RRF, optional rerank, grounded generation with citations and refusal, two-tier evals with statistics. Three chapters: ingest, embedding geometry, and the grown system read as built.</p>
+    <div class="links">
+      <a href="production-rag/class01.html">Ch 1 · Ingest</a>
+      <a href="production-rag/class02.html">Ch 2 · Geometry</a>
+      <a href="production-rag/class03.html">Ch 3 · The system</a>
+      <a href="production-rag/class04.html">Ch 4 · Qdrant ops</a>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="no">P2</div>
+    <div class="meta">agentic-rag-research · v0.1.0 live</div>
+    <h2><a href="agentic-rag-research/index.html">Budgets and Traces</a></h2>
+    <p>The research agent that must stop: plan → retrieve → critique → synthesize, with the budget enforced by the state itself, terminal statuses as API contract, and the trace as a product feature.</p>
+    <div class="links">
+      <a href="agentic-rag-research/class01.html">Ch 1 · Budgets &amp; traces</a>
+      <a href="agentic-rag-research/class02.html">Ch 2 · Evaluating the loop</a>
+      <a href="agentic-rag-research/class03.html">Ch 3 · The state is the machine</a>
+      <a href="agentic-rag-research/class04.html">Ch 4 · The loop that must stop</a>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="no">P3</div>
+    <div class="meta">multi-agent-orchestration · v0.1.0 live</div>
+    <h2><a href="multi-agent-orchestration/index.html">Handoffs</a></h2>
+    <p>Coordination without cosplay: agents as protocol, policy as code, handoff budgets, failure isolation with named degradation, and a timeline you can audit.</p>
+    <div class="links">
+      <a href="multi-agent-orchestration/class01.html">Ch 1 · The shape of the fleet</a>
+      <a href="multi-agent-orchestration/class02.html">Ch 2 · Types as policy</a>
+      <a href="multi-agent-orchestration/class03.html">Ch 3 · Policy as code</a>
+      <a href="multi-agent-orchestration/class04.html">Ch 4 · The loop &amp; the ledger</a>
+      <a href="multi-agent-orchestration/class05.html">Ch 5 · The process reports itself</a>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="no">P4</div>
+    <div class="meta">repomind · v0.1.0 live</div>
+    <h2><a href="repomind/index.html">Code Is Not Prose</a></h2>
+    <p>AST-aware chunking where the grammar draws the boundaries, <code>path::qualname</code> identity, line-true citations, hierarchical .gitignore walks, fixtures then dogfood.</p>
+    <div class="links">
+      <a href="repomind/class01.html">Ch 1 · Code is not prose</a>
+      <a href="repomind/class02.html">Ch 2 · The index &amp; the answer</a>
+      <a href="repomind/class03.html">Ch 3 · The grammar draws the boundaries</a>
+      <a href="repomind/class04.html">Ch 4 · The walk before the index</a>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="no">P5</div>
+    <div class="meta">ai-platform · v0.1.0 live · hosted</div>
+    <h2><a href="ai-platform/index.html">The Edge</a></h2>
+    <p>Operating AI services: dependency-chained auth, rate limiting as a decision object, three-valued status (<code>up / down / unconfigured</code>), typed proxy errors, and a deploy history that confesses its blocks.</p>
+    <div class="links">
+      <a href="ai-platform/class01.html">Ch 1 · The edge</a>
+      <a href="ai-platform/class02.html">Ch 2 · Redaction &amp; the fleet</a>
+      <a href="ai-platform/class03.html">Ch 3 · The decision object</a>
+      <a href="ai-platform/class04.html">Ch 4 · The typed edge</a>
+      <a href="ai-platform/class05.html">Ch 5 · The free path goes live</a>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="no">&#8258;</div>
+    <div class="meta">cross-cutting · one theme, five repos</div>
+    <h2><a href="cross/class01.html">The Closing Triptych</a></h2>
+    <p>Three short chapters, each reading a single discipline across all five repositories.</p>
+    <div class="links">
+      <a href="cross/class01.html">I · The free path</a>
+      <a href="cross/class02.html">II · The error vocabulary</a>
+      <a href="cross/class03.html">III · The test oracles</a>
+    </div>
+  </div>
+
+  <div class="colophon">
+    Five systems, one discipline: say what is true, in code.<br>
+    Shared DNA — protocols · fake-first · evals · observability seams · ADRs · CI with empty keys · honest READMEs.
+  </div>
+
+</div>
+</body>
+</html>

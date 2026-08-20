@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 — The Grammar Draws the Boundaries — RepoMind — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class02.html">&larr;&nbsp;ii&ensp;The index and the answer</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;repomind
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project IV&ensp;&middot;&ensp;Chapter iii</div>
+  <h1>The Grammar Draws the Boundaries</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">AST-aware chunking, read line by line — <code>repomind/ingest/chunk_python.py</code></p>
+  <div class="epigraph">
+    Prose must be cut where the knife fits. Code tells you where its joints are.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>One hundred and seven lines, no heuristics</h2>
+
+  <p class="lede">P1's chunker is a negotiation: token budgets, overlap, heading carry-over, the constant risk of a mid-sentence cut. It has to be — prose has no load-bearing structure, so the chunker invents one. RepoMind's chunker is one hundred and seven lines and contains <em>no heuristics at all</em>, because it never invents a boundary: it asks Python's own parser where the definitions are, and cuts exactly there. <code>chunk_python.py</code> is the cleanest example in the whole portfolio of a principle this course keeps circling: <strong>when the corpus has a grammar, the grammar is the chunking strategy.</strong></p>
+
+  <p>The pipeline inside the file is four steps, each one line of consequence:</p>
+
+  <pre><code>with tokenize.open(file) as source_file:
+    source = source_file.read()
+tree = ast.parse(source, filename=path)
+visitor = _DefinitionVisitor(path=path, lines=source.splitlines(keepends=True))
+visitor.visit(tree)</code></pre>
+
+  <p>Every choice here is deliberate, and each repays attention.</p>
+
+  <h3><code>tokenize.open</code>, not <code>open</code></h3>
+
+  <p>The file is opened with <code>tokenize.open</code> — the stdlib function that reads the PEP 263 coding cookie (<code># -*- coding: latin-1 -*-</code>) and decodes accordingly. A plain <code>open(file, encoding="utf-8")</code> would crash on the first legacy file in a real repository. This is the kind of line that separates "works on my corpus" from "works on a corpus": the encoding of source files is not uniform in the wild, and the tokenizer already solved the detection problem. Use its solution.</p>
+
+  <h3><code>ast.parse(source, filename=path)</code></h3>
+
+  <p>The parse receives <code>filename=path</code> — the repo-relative POSIX path — so that a <code>SyntaxError</code> names the file in the repository's own coordinate system. And the <code>SyntaxError</code> is declared in the docstring as the function's one raise: <em>"The source is not valid Python."</em> A repository in the middle of a broken refactor — the state codebases are actually in, half the time — contains files that do not parse, and the chunker's contract says so plainly rather than pretending otherwise. What the <em>caller</em> does with that (skip the file, mark the index stale) is a policy decision the chunker correctly refuses to make.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the seam, again</span>
+  "Raise the typed failure; let the caller decide the policy" — this is P5's <code>UnknownRepository(LookupError)</code>, P3's <code>PolicyError</code>, P2's <code>StepBudgetExceeded</code>. Five projects, one instinct: the low layer reports precisely; the high layer decides.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The visitor and the stack</h2>
+
+  <p>The heart of the file is <code>_DefinitionVisitor</code>, an <code>ast.NodeVisitor</code> that overrides three methods — <code>visit_ClassDef</code>, <code>visit_FunctionDef</code>, <code>visit_AsyncFunctionDef</code> — all delegating to one <code>_record</code>. The interesting machinery is the <code>_parents</code> stack:</p>
+
+  <pre><code>qualname = ".".join((*self._parents, node.name))
+self.chunks.append(CodeChunk(chunk_id=f"{self._path}::{qualname}", ...))
+self._parents.append(node.name)
+self.generic_visit(node)          # descend into the body
+self._parents.pop()</code></pre>
+
+  <p>Record the definition, push its name, descend, pop. The consequence: a method inside a class gets the qualified name <code>Parser.feed</code>, a nested function gets <code>build.outer.inner</code>, and each is its own chunk — <em>in addition to</em> the enclosing definition, which was already recorded with its full text. The design deliberately double-records: the class chunk contains the method's source, and the method chunk contains it again. That is not waste; it is two retrieval granularities. A question about the class retrieves the class; a question about the method retrieves the method; the index never has to choose one resolution and regret it.</p>
+
+  <p>The <code>chunk_id</code> that falls out — <code>path::qualname</code> — is the identity scheme Chapter i of this project contrasted with P1's content hash. Look at the trade-off in its mature form:</p>
+
+  <table>
+    <caption>Two identity schemes, two philosophies</caption>
+    <thead><tr><th></th><th>P1 — <code>uuid5(source_path, chunk_index, content_sha256)</code></th><th>P4 — <code>path::qualname</code></th></tr></thead>
+    <tbody>
+      <tr><td><b>Edit the body</b></td><td>New id; old point orphaned until purge</td><td>Same id; point updated in place</td></tr>
+      <tr><td><b>Rename the function</b></td><td>N/A (name is not identity)</td><td>New id; old chunk orphaned</td></tr>
+      <tr><td><b>Idempotent re-ingest</b></td><td>Exact — hash detects "unchanged"</td><td>Exact — name detects "same definition"</td></tr>
+      <tr><td><b>Human-readable id</b></td><td>No — a uuid</td><td>Yes — the id <em>is</em> the citation</td></tr>
+      <tr><td><b>Works for prose</b></td><td>Yes</td><td>No — prose has no qualnames</td></tr>
+    </tbody>
+  </table>
+
+  <p>Neither scheme is better. Each is the correct identity for its corpus's unit of meaning: for prose the unit is <em>the text</em>, so identity is the content hash; for code the unit is <em>the definition</em>, so identity is the name. And P4's scheme has a property money cannot buy downstream: the chunk id is itself a human-legible citation. When the answer service cites <code>src/auth.py::verify_credentials</code>, the citation needs no lookup table.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Verbatim text, or nothing</h2>
+
+  <p>One line in <code>_record</code> carries the whole citation-integrity story:</p>
+
+  <pre><code>text="".join(self._lines[node.lineno - 1 : end_line])</code></pre>
+
+  <p>The chunk's text is a slice of the <em>original source lines</em>, read with <code>keepends=True</code> — not a regeneration from the AST, not a reformatting, not a normalization. The AST is used only to <em>locate</em> the definition; the text that gets stored is the file's own bytes, line-endings included. This is the difference between an index that <em>quotes</em> the repository and one that <em>paraphrases</em> it. <code>ast.unparse</code> would have been one line shorter and would have quietly destroyed the property that matters: that a citation's line numbers and content match what a human sees when they open the file.</p>
+
+  <p>The line numbers, likewise, come straight from the parser: <code>node.lineno</code> and <code>node.end_lineno</code>. And there is a small defensive jewel here:</p>
+
+  <pre><code>end_line = node.end_lineno
+if end_line is None:  # pragma: no cover - guaranteed by Python 3.12's parser
+    raise ValueError(f"definition has no end line: {self._path}:{node.lineno}")</code></pre>
+
+  <p>Python 3.12 guarantees <code>end_lineno</code> is always set. The check is unreachable — marked <code>pragma: no cover</code> — and it is there anyway. Read it as a posture: the code refuses to silently propagate a <code>None</code> into a line slice even when the language promises it cannot happen, because the day that promise breaks (a different parser, a future version, a generated AST), the failure will be a named error with a path and a line, not a corrupt index. This is the same insurance instinct as <code>validate_final</code>'s redundant conjunct in P3 — and the same test-honesty instinct as P2's unreachable <code>DEGRADED</code>: the comment <em>says</em> it is unreachable, and says why.</p>
+
+  <div class="aphorism">
+    Quote the source; never paraphrase it.<br>
+    A citation is a promise that the bytes are there.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>What the grammar cannot see</h2>
+
+  <p>An honest chapter ends with the blind spot. The visitor records three node kinds. Everything else in a Python file is invisible to the index:</p>
+
+  <ul>
+    <li><strong>Module-level code</strong> — constants, configuration dicts, the <code>ALLOWED_HANDOFFS</code> frozenset from P3. No definition node, no chunk. A question like "what handoffs are allowed?" cannot retrieve the very table that answers it, because the table is a module-level assignment, not a <code>def</code>.</li>
+    <li><strong>Decorated semantics</strong> — the decorator lines are part of the definition's source slice (they sit between <code>lineno</code> and the body in 3.12's line accounting for decorated defs — worth verifying against the parser, which is exactly the kind of check the exercises will ask for), but decorators applied <em>to behavior</em> rather than attached to a name — registries, plugin hooks — leave no qualname.</li>
+    <li><strong>Everything that is not Python</strong> — the YAML configs, the Dockerfiles, the markdown docs that explain <em>why</em>. <code>chunk_repository</code> filters on <code>.py</code> and the rest of the repository is dark. The honest README names this as roadmap; a hybrid with P1-style prose chunking is the obvious mate, and the two projects' chunkers are already shaped to be combined — one keyed by qualname, one by content hash, both emitting citable chunks.</li>
+  </ul>
+
+  <p>None of this is a flaw to apologize for. It is a boundary to <em>know</em>. The chunker's contract is written in its <code>ChunkKind</code> literal — <code>"class" | "function" | "async_function"</code> — and a system whose retrieval blind spots can be enumerated from a three-value type is a system you can reason about. The dangerous indexes are the ones whose blind spots you discover from user complaints.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the series rhyme</span>
+  P1 chunks prose by budget because prose has no joints. P4 chunks code by grammar because code is nothing but joints. Same pipeline shape — load, chunk, identify, store — opposite boundary strategy, each correct for its corpus. When you build your own ingest, the first question is not "which chunker" but "does my corpus have a grammar, and am I using it?"
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the grammar draws the boundaries</h2>
+
+  <div class="exercise">
+    <div class="ex-title">4.14 &ensp;The double record</div>
+    <p>A method is stored twice: inside its class chunk and as its own chunk. State the retrieval benefit precisely (who asks which granularity, and when), then state the cost — what happens to <code>search(question, limit=5)</code>'s candidate budget when a class and its method both match, and how Chapter ii's <em>bounded candidate set</em> argument applies.</p>
+    <div class="ex-dim">comprehension &mdash; sections ii and iv</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.15 &ensp;Verbatim or regenerate</div>
+    <p>The chunk text is a slice of original source lines, not <code>ast.unparse</code> output. List three concrete ways a regenerated chunk would break the citation contract — think about comments, formatting, and line numbers — and explain which one a downstream eval checking <code>path:line</code> pins would catch first.</p>
+    <div class="ex-dim">comprehension &mdash; section iii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.16 &ensp;The unreachable check</div>
+    <p>The <code>end_lineno is None</code> raise is marked <code>pragma: no cover</code> — unreachable by the language's own guarantee. Defend or attack keeping it, in terms a staff reviewer would accept. If you defend it, name the general principle and one other place in the portfolio where the same posture appears. If you attack it, state what signal an uncovered line sends to the reader and how else you would handle the future-parser risk.</p>
+    <div class="ex-dim">comprehension &mdash; section iii; judgment either way</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.17 &ensp;Module-level darkness</div>
+    <p><code>ALLOWED_HANDOFFS</code> from P3 is a module-level frozenset — invisible to this chunker. Design the smallest extension that makes top-level assignments retrievable without breaking the <code>path::qualname</code> identity scheme. What is the qualname of a constant? What is its <code>ChunkKind</code> — does the <code>Literal</code> grow a fourth value, and what does P2's <code>DEGRADED</code> lesson say about when to extend an enum versus work around it?</p>
+    <div class="ex-dim">design &mdash; identity scheme integrity is the constraint</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.18 &ensp;The unparseable file</div>
+    <p><code>chunk_python_file</code> raises <code>SyntaxError</code> on invalid Python; <code>chunk_repository</code> calls it in a loop over every <code>.py</code> file. A real repository mid-refactor contains broken files. As written, what happens to the whole-repo index when file 40 of 66 fails to parse? Design the policy the <em>caller</em> should implement — skip, quarantine, or fail the run — and state what the index should record about skipped files so the gap is auditable rather than silent.</p>
+    <div class="ex-dim">design &mdash; the auditability requirement is the point</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.19 &ensp;Two chunkers, one store</div>
+    <p>The chapter claims P1's prose chunker and P4's grammar chunker are "shaped to be combined." Sketch the hybrid: one repository containing <code>.py</code> and <code>.md</code>, one Qdrant collection. Which fields unify the two chunk shapes in one payload schema, which stay per-kind, and how does <code>chunk_id</code> namespacing keep <code>docs/guide.md#chunk-3</code> from colliding with <code>src/guide.py::chunk</code>? Connect to P1's named-vector and payload-first decisions.</p>
+    <div class="ex-dim">design &mdash; synthesis across projects</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.20 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A refactor renames <code>verify_credentials</code> to <code>authenticate</code> across the repo. Under the <code>path::qualname</code> identity scheme, walk what the next ingest produces: which points are new, which are orphaned, what the golden set's <code>path:line</code> expectations now say, and what the eval harness reports. Compare with how P1's content-hash scheme would behave on the same edit. (b) A file declares <code># -*- coding: latin-1 -*-</code> and contains a high-bytes docstring. What does <code>tokenize.open</code> do that <code>open(..., encoding="utf-8")</code> would not, and what does the failure look like in each world — at ingest time and at citation time?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Grammar Draws the Boundaries was set from a complete read of <code>repomind/ingest/chunk_python.py</code> — one hundred seven lines, no heuristics, one defensive raise for a case the language guarantees away. It pairs with Project I's Chapter One: read them together and the whole theory of chunking is the difference between them.</p>
+  <p>Cut at the joints. Quote the bytes. Let the type of the chunk tell you what the index cannot see.</p>
+</footer>
+
+</div>
+</body>
+</html>

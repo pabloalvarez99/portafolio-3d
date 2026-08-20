@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter Two — Embedding Geometry · Production RAG Engineering</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #211d16; --soft: #6b6257;
+    --faint: #a89e8d; --rule: #d9d0bf; --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 15vh 26px 20vh; }
+  .chapter-no {
+    font-size: 130px; line-height: 1; text-align: center;
+    color: var(--faint); font-weight: 400; letter-spacing: -2px;
+    margin-bottom: 12px; font-variant-numeric: oldstyle-nums;
+  }
+  h1.chapter { font-size: 34px; font-weight: 500; text-align: center; margin: 0 0 14px; letter-spacing: 0.5px; line-height: 1.25; }
+  .epigraph-line { text-align: center; font-style: italic; color: var(--soft); font-size: 16px; margin-bottom: 6vh; }
+  .epigraph-line .sep { display: block; margin: 18px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 18px; }
+  .toc { text-align: center; margin: 6vh 0 12vh; font-size: 16px; }
+  .toc .toc-head { font-variant: small-caps; letter-spacing: 3px; font-size: 14px; color: var(--faint); margin-bottom: 22px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 7px 0; }
+  .toc a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); transition: color .2s; }
+  .toc a:hover { color: var(--accent); }
+  h2 { font-size: 23px; font-weight: 500; text-align: center; margin: 14vh 0 6px; letter-spacing: 0.3px; line-height: 1.35; }
+  h2 .secnum { display: block; font-size: 13px; color: var(--faint); font-variant: small-caps; letter-spacing: 4px; margin-bottom: 14px; font-weight: 400; }
+  h3 { font-size: 19px; font-weight: 500; text-align: center; margin: 8vh 0 4px; font-style: italic; color: var(--soft); }
+  .fleuron { text-align: center; color: var(--faint); font-size: 18px; margin: 9vh 0 -6vh; letter-spacing: 12px; }
+  p { margin: 0 0 26px; }
+  p:first-of-type { margin-top: 34px; }
+  .aphorism {
+    text-align: center; font-style: italic; font-size: 23px; line-height: 1.6;
+    color: var(--ink); margin: 11vh 8px; padding: 0 6px;
+  }
+  .aphorism::before, .aphorism::after { content: ""; display: block; width: 42px; margin: 0 auto; border-bottom: 1px solid var(--rule); }
+  .aphorism::before { margin-bottom: 34px; }
+  .aphorism::after { margin-top: 34px; }
+  .margin-note {
+    font-size: 16px; line-height: 1.75; color: var(--soft);
+    border-left: 1px solid var(--rule); padding: 4px 0 4px 22px;
+    margin: 7vh 0 7vh 12px; font-style: italic;
+  }
+  .margin-note .mn-tag { display: block; font-style: normal; font-variant: small-caps; letter-spacing: 3px; font-size: 12.5px; color: var(--faint); margin-bottom: 10px; }
+  .margin-note p { margin: 0 0 12px; font-size: 16px; }
+  .margin-note p:last-child { margin-bottom: 0; }
+  code { font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace; font-size: 0.82em; color: #4a3f2e; }
+  pre {
+    margin: 7vh 0; padding: 26px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: none; overflow-x: auto;
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.7; color: #4a3f2e;
+  }
+  pre code { color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 7vh 0; font-size: 14.5px; line-height: 1.6; }
+  caption { caption-side: top; text-align: center; font-style: italic; color: var(--soft); font-size: 15px; padding-bottom: 16px; }
+  th {
+    text-align: left; font-weight: 500; font-variant: small-caps; letter-spacing: 1.5px;
+    font-size: 12.5px; color: var(--soft);
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0;
+  }
+  td { border-bottom: 1px solid var(--rule); padding: 11px 10px 11px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--ink); }
+  .exercise { margin: 34px 0; padding-left: 22px; border-left: 1px solid var(--rule); }
+  .exercise p { margin: 0; font-size: 17.5px; }
+  .ex-title { font-variant: small-caps; letter-spacing: 2px; font-size: 15px; color: var(--accent); }
+  .ex-dim { font-style: italic; color: var(--soft); font-size: 15.5px; }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .colophon { text-align: center; font-style: italic; color: var(--soft); font-size: 17px; margin-top: 16vh; }
+  .nav { display: flex; justify-content: space-between; margin-top: 8vh; font-size: 14px; font-variant: small-caps; letter-spacing: 2px; }
+  .nav a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .nav a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">2</div>
+  <h1 class="chapter">Embedding Geometry</h1>
+  <div class="epigraph-line">
+    Production RAG Engineering · Lesson L3 · anchor: milestone M1 of <code>production-rag</code><br>
+    dense retrieval over the <code>dense</code> named vector, Cosine distance
+    <span class="sep"></span>
+  </div>
+
+  <div class="margin-note">
+    <span class="mn-tag">Editor's note</span>
+    <p>This chapter was written against milestone M1. The repository has since grown — hybrid BM25 + RRF retrieval, cross-encoder reranking, LangGraph generation with citations, <code>POST /v1/query</code>, observability, and a two-tier evaluation harness are now live. The chapter still teaches the geometry against the M1 baseline because the concepts are unchanged; Chapter Three reads the grown system as built.</p>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-head">Contents</div>
+    <ol>
+      <li><a href="#s21">Why geometry is the next lesson</a></li>
+      <li><a href="#s22">The concept: a space you can inspect</a></li>
+      <li><a href="#s23">Theory: what the model learns, cosine, three traps, anisotropy, dimension, asymmetry, migration, probes</a></li>
+      <li><a href="#s24">In this repo</a></li>
+      <li><a href="#s25">A tiny space, computed honestly</a></li>
+      <li><a href="#s26">Anti-patterns</a></li>
+      <li><a href="#exercises">Exercises</a> · <a href="#audit">The space audit</a> · <a href="#reading">Readings</a> · <a href="#appendices">Appendices</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s21"><span class="secnum">Section 2.1</span>Why geometry is the next lesson</h2>
+
+  <p>Chapter One gave you a pipeline that reliably turns documents into points. It said almost nothing about whether the <em>vectors on those points are any good</em> — because with the fake embedder, they are deliberately not. Dim 32, deterministic, semantically meaningless: the fake proves plumbing. The moment you point the CLI at the OpenAI path, retrieval quality stops being a plumbing question and becomes a geometry question: <strong>does the embedding space place the right chunks near the right queries?</strong></p>
+
+  <p>That question caps everything downstream. Ranking, thresholds, hybrid fusion, reranking, and generation all consume the output of one operation: nearest-neighbor search in this space. If the geometry is good, later stages mostly arrange its gifts; if it is bad, later stages are an expensive theater performed on top of noise. Recall@k — the first metric your golden set will compute — is, literally, a statement about geometry: <em>is at least one expected chunk among the k nearest neighbors of the query?</em></p>
+
+  <p>There is a second reason this lesson precedes database operations. Engineers who learn the database first tend to treat retrieval problems as database problems: tune HNSW parameters, add payload indexes, fiddle with score thresholds. Most retrieval problems in text RAG are not database problems. They are geometry problems — chunk content, model choice, query phrasing — and no index parameter fixes a chunk that was embedded into the wrong neighborhood. Learn to see the space first; learn to operate the store second.</p>
+
+  <div class="aphorism">Learn to see the space first; learn to operate the store second.</div>
+
+  <p>By the end of this chapter you should be able to compute cosine similarity by hand and interpret what normalization removes; explain why embedding spaces encode topic rather than truth; reason about anisotropy and score bands; defend the exact boundary between what the fake embedder validates and what it never can; design the two probes that tell you a space is healthy; and predict the geometric consequences of Chapter One's decisions.</p>
+
+  <h2 id="s22"><span class="secnum">Section 2.2</span>The concept: a space you can inspect</h2>
+
+  <p><strong>Embedding geometry</strong> is the learned metric structure of the vector space an embedding model produces: which texts are neighbors, which are far, how scores are distributed, and what "near" actually means for your corpus — treated as an <em>inspectable, testable property of your system</em>, not as magic inside an API.</p>
+
+  <p>The notebook stance — "the model returns 1536 floats; similar texts have similar floats; don't worry about it" — survives until the first production incident: a query that retrieves a contradictory policy (near-neighbor, wrong answer); a threshold that silently filters out everything after a model upgrade (score distributions shifted); a re-ingest that halves recall because chunk text changed shape (geometry moved). None of these are visible in the floats themselves. All of them are visible if you know how to look at the <em>space</em>. The engineer's stance: the embedding model is a component with a behavioral contract — stated in geometry, verified with probes — exactly as load-bearing as the idempotency contract from Chapter One, and exactly as testable.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s23"><span class="secnum">Section 2.3</span>Theory, in eight movements</h2>
+
+  <h3>2.3.1 — What an embedding model actually learns</h3>
+
+  <p>You do not need transformer internals for this lesson. You need the training <em>objective</em>, because the objective is the geometry. Text embedding models are trained contrastively: shown pairs of texts that belong together — question and answer, query and document, paraphrase and paraphrase — their vectors are pulled together; shown pairs that do not belong, pushed apart. After enough pairs, "belonging together" generalizes into a smooth space where topically and functionally related texts cluster.</p>
+
+  <p>Two consequences follow immediately. First, <strong>the space encodes the training distribution's notion of "related."</strong> A model trained heavily on question/answer pairs learns that questions and answers belong near each other — which is why a <em>question</em> can retrieve a <em>declarative chunk</em> at all, despite looking nothing alike as strings. Your retrieval works because of the training pairs, not because of any property of your corpus. Second, <strong>nothing in the objective rewards truth.</strong> "30 days" and "45 days" belong together — they are the same <em>kind</em> of statement about the same topic. Contradiction is a topic-level relationship. The geometry is doing exactly what it was trained to do when it places them side by side.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">In review</span>
+    <p>When a staff engineer hears "the embeddings are bad," the first question is "bad relative to which objective?" A general-purpose model may place legal boilerplate near legal boilerplate while being blind to the one clause that matters to your queries. The fix is rarely a different database; it is chunking, model selection, or domain fine-tuning — all geometry decisions.</p>
+  </div>
+
+  <h3>2.3.2 — Cosine similarity, done properly</h3>
+
+  <pre><code>cosine(u, v) = (u · v) / (‖u‖ · ‖v‖)
+
+u = [1, 2, 0, 1]      v = [2, 4, 0, 2]      w = [0, 1, 3, 0]
+
+u · v = 1·2 + 2·4 + 0·0 + 1·2 = 12
+‖u‖ = √6 ≈ 2.449     ‖v‖ = √24 ≈ 4.899
+cosine(u, v) = 12 / (2.449 × 4.899) = 1.0
+
+u · w = 2            ‖w‖ = √10 ≈ 3.162
+cosine(u, w) = 2 / (2.449 × 3.162) ≈ 0.258</code></pre>
+
+  <p>Observations worth more than the arithmetic. <code>v</code> is exactly <code>2u</code> — double the length, same direction — and the score is 1.0: <strong>cosine erases magnitude entirely.</strong> In text terms, a chunk that says something once and a chunk that says it at twice the length score as identical in direction; that is why Cosine is the right default when chunk length varies but should not dominate relevance. Normalization is the same operation done once: precompute <code>û = u/‖u‖</code> and cosine becomes a plain dot product — which is why Qdrant's Cosine distance costs nothing extra at query time. And what cosine throws away is sometimes signal: if chunk length correlates with information density in your corpus, cosine deliberately ignores that. The day you embed <em>documents</em> of wildly varying length, revisit the choice — Dot preserves magnitude; Euclid penalizes it.</p>
+
+  <h3>2.3.3 — Similarity is not truth: the three canonical traps</h3>
+
+  <p>This is the most important movement in the chapter. The geometry encodes <em>aboutness</em>; production failures happen when the system behaves as if it encoded <em>correctness</em>. Three traps, all reachable with the exact stack you have:</p>
+
+  <p><strong>Trap one — contradiction pairs.</strong> "The refund window is 30 days" and "The refund window is 45 days": same topic, same structure, opposite facts, near-neighbors. Even with perfect storage hygiene, both versions are equally retrievable; nothing in the score tells you which is current. Currency must come from payload metadata and hygiene discipline — never from the geometry.</p>
+
+  <p><strong>Trap two — negation blindness.</strong> "Refunds are not available for digital goods" embeds very near "Refunds are available for digital goods." Negation is a small lexical edit with a huge semantic consequence, and contrastive training underweights single-token differences. If your domain is policy-, compliance-, or medical-flavored, this is not an edge case; it is Tuesday.</p>
+
+  <p><strong>Trap three — number and entity swaps.</strong> "5 business days" versus "15 business days"; "Berlin" versus "Munich" in an otherwise identical sentence. Small edits, near-identical vectors, materially different facts.</p>
+
+  <div class="aphorism">Retrieval proposes, generation disposes.</div>
+
+  <p>The dense stage's job is recall — get the <em>topic</em> into the candidate set. Adjudicating which candidate is true, current, and non-contradicted is the job of stages that read the actual text. A system that asks its embeddings to arbitrate truth is asking geometry to do semantics' job, and it will fail politely, with plausible-looking scores.</p>
+
+  <h3>2.3.4 — Anisotropy: why your scores all look the same</h3>
+
+  <p>Run nearest-neighbor search over a real embedding space and you will notice something disturbing: the scores cluster. Random unrelated pairs do not score 0.0; they score 0.55, 0.62, 0.71. Genuinely related pairs score 0.78, 0.83. The whole usable signal lives in a narrow band near the top.</p>
+
+  <p>This is <strong>anisotropy</strong>: the model does not use the whole sphere. Embeddings occupy a narrow cone — a shared "average direction" carrying frequent, generic features — and the discriminative signal is the <em>residual</em> after that shared direction. The operational consequences: a fixed score threshold is superstition, because raw scales are model-, corpus-, and query-dependent; rank is more robust than score, which is why recall@k is the workhorse metric; and small score gaps can be meaningful, so you never round scores in logs or truncate them in evals.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">The classic junior bug</span>
+    <p>Ship a <code>score_threshold = 0.75</code> copied from a tutorial; a model upgrade shifts the whole distribution down by 0.05; retrieval silently returns nothing. No exception, no alert — just empty context windows and a generator that starts saying "I don't have information about that" for everything. Alert on the score <em>distribution</em>, not on individual scores.</p>
+  </div>
+
+  <h3>2.3.5 — Dimension as capacity, and the exact boundary of the fake</h3>
+
+  <p>Dimension is the space's expressive budget. 1536 dimensions give the model room to separate fine-grained distinctions; 32 do not. But "more is better" is not the lesson — the lesson is what each dimensionality in the repo is <em>for</em>: the OpenAI path at dim 1536 carries semantics; the fake path at dim 32 carries nothing but determinism. From that, derive the boundary precisely:</p>
+
+  <table>
+    <caption>What the fake embedder can and cannot prove</caption>
+    <tr><th>Claim</th><th>Fake can test it?</th><th>Why</th></tr>
+    <tr><td>Pipeline wires load→chunk→embed→upsert correctly</td><td>✓</td><td>Plumbing is semantics-agnostic</td></tr>
+    <tr><td>Idempotency: same input, same IDs, same vectors</td><td>✓</td><td>Determinism is exactly what the fake provides</td></tr>
+    <tr><td>Cosine math, store config, payload round-trip</td><td>✓</td><td>Algebra doesn't care about meaning</td></tr>
+    <tr><td>"The refund question retrieves the refund chunk"</td><td>✗</td><td>A semantic claim; the fake's geometry is noise</td></tr>
+    <tr><td>Recall@k on the golden set</td><td>✗</td><td>A metric over semantic neighborhoods</td></tr>
+    <tr><td>Chunk-size A/B (Exercise 1.5)</td><td>✗</td><td>The whole experiment is about embedding content</td></tr>
+  </table>
+
+  <p>The fake is a <strong>plumbing fixture</strong>. The day someone reports "retrieval looks random in the demo," the first question is which embedder the demo ran — because with the fake, random-looking retrieval is <em>correct behavior</em>, and with a real model it is a geometry incident.</p>
+
+  <h3>2.3.6 — Query–document asymmetry</h3>
+
+  <p>Your queries will be short questions; your points are declarative paragraphs. As strings they share almost no vocabulary with their answers. Yet same-space retrieval works — because of the training objective: the model was explicitly taught that questions live near their answers. Hold two nuances. "Works" is distributional, not guaranteed — the asymmetry is bridged on average, across the training distribution, and any individual phrasing can land badly; that is why evals measure recall over a <em>set</em>, never one lucky query. And you can help the geometry: chunk text that includes its heading gives the space the topic words a question is likely to contain; query-side rewrites, when they arrive, are geometry tools, not magic.</p>
+
+  <h3>2.3.7 — The geometry of Chapter One's decisions</h3>
+
+  <p>Chapter One's choices were presented as hygiene; they are also geometry. <strong>Chunk size</strong> — an oversized chunk's vector is the centroid of several topics: near many things, closest to nothing. <strong>Heading context</strong> — conditioning on the heading moves every chunk in a section toward its topic words, separating overlapping sections more cleanly. <strong>What you embed ≠ what you store</strong> — embedding "heading + body" while storing "body" for clean citations is legitimate and powerful, but it must be a documented decision, because it surprises everyone who later audits neighborhoods against payloads. And <strong>corpus language and format</strong> — a model trained mostly on English prose embeds code, tables, and mixed languages with varying fidelity; the moment real docs include those, you are in a different part of the space, and your baselines move.</p>
+
+  <h3>2.3.8 — Model identity, migration, and two probes</h3>
+
+  <p>Every embedding model produces <strong>its own incompatible space.</strong> A vector from one model and a vector from another — or from a different version of the same model — are points in different universes; cosine between them is a random number with extra steps. Hence three hard rules: <strong>one collection, one model</strong>; <strong>model change means full re-embed</strong> (there is no incremental path: new model, new geometry, recreate or version the collection); and <strong>provenance must be stored</strong> — the <code>embedded_model</code> payload field exists so that "which model embedded this point?" is a query, not an archaeology dig.</p>
+
+  <p>And geometry is inspectable. Two cheap probes, both runnable against the live path. <strong>The nearest-neighbor audit</strong>: pick five to ten chunks at random, retrieve each one's top five neighbors excluding itself, and read them — healthy spaces return topically adjacent neighbors; sick spaces return randomness, universal clustering around one boilerplate chunk, or duplicate-dominated neighborhoods. <strong>The golden-set probe</strong>: embed each golden question with the same model as the corpus, retrieve top-k, and check whether the expected sources appear — recall@k done by hand, with each golden question asserting "this region of the space is reachable by this kind of query." Record what you see; geometry intuition is built from looking at real neighborhoods, not from reading about them.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s24"><span class="secnum">Section 2.4</span>In this repo</h2>
+
+  <table>
+    <caption>Concept → location → note (M1 baseline)</caption>
+    <tr><th>Concept</th><th>Location</th><th>Note</th></tr>
+    <tr><td>Embedding interface + impls</td><td><code>src/production_rag/retrieval/embeddings.py</code></td><td>One seam, two universes: fake-32 (plumbing) and OpenAI-1536 (semantics)</td></tr>
+    <tr><td>Distance metric declaration</td><td><code>src/production_rag/retrieval/store.py</code></td><td><code>ensure_collection(..., distance=Cosine)</code> on the <code>dense</code> named vector</td></tr>
+    <tr><td>What gets embedded</td><td><code>src/production_rag/ingest/</code></td><td>Chunk text as produced by the chunker; check whether heading rides into the embedding input</td></tr>
+    <tr><td>Geometry provenance</td><td>payload <code>embedded_model</code></td><td>Written at ingest; your audit trail for model identity</td></tr>
+    <tr><td>Score/rank consumers</td><td>(later milestones)</td><td>Decide now: recall@k, not raw thresholds, as the primary metric</td></tr>
+    <tr><td>Geometry probe seed</td><td><code>data/eval/golden.jsonl</code></td><td><code>expected_source_paths</code> = labeled query→region assertions</td></tr>
+    <tr><td>Dimension/cost coupling</td><td>payload <code>token_count_est</code>; <code>configs/default.yaml</code></td><td>Embedding cost scales with tokens; chunk size moves geometry and price together</td></tr>
+  </table>
+
+  <p>Two discipline points carry over from Chapter One with geometric teeth. <strong>Path stability, again:</strong> the golden probe compares payload paths to expected paths as strings — geometry can be perfect and the probe still scores zero on drifted paths; geometry bugs and contract bugs produce identical symptoms, which is why path discipline is a prerequisite for trusting any geometric measurement. And <strong>shape is not semantics:</strong> Qdrant enforces vector dimension, so a 32-dim fake collection and a 1536-dim real one cannot mix silently — but two different 1536-dim <em>models</em> would pass the schema check while being geometrically incompatible. Schema validates shape, never semantics. That gap is exactly what <code>embedded_model</code> and the one-collection-one-model rule exist to close.</p>
+
+  <h2 id="s25"><span class="secnum">Section 2.5</span>A tiny space, computed honestly</h2>
+
+  <p>Three chunks and a query in a four-dimensional toy universe — the conclusions scale, the numbers are illustrative:</p>
+
+  <pre><code>A = "Refund window is 30 days"               a = [1.0, 0.9, 0.0, 0.1]
+B = "Refund window is 45 days"               b = [1.0, 0.9, 0.1, 0.0]
+C = "Shipping carriers and tracking"         c = [0.0, 0.1, 1.0, 0.9]
+Q = "how long is the refund window?"         q = [0.9, 1.0, 0.0, 0.0]
+
+cos(q, a) ≈ 0.992      cos(q, b) ≈ 0.992      cos(q, c) ≈ 0.055</code></pre>
+
+  <p>Read the results the way a staff engineer reads them. <strong>Topic separation works:</strong> the refund chunks score ≈0.99, the shipping chunk ≈0.05 — the query's neighborhood is the refund region. <strong>The contradiction is invisible:</strong> A and B are equally near the query, and at <code>cos(a, b) ≈ 0.997</code> they are each other's nearest neighbors; retrieval at k=1 returns whichever floats higher, and the score carries zero signal about which is current — currency is a payload and hygiene problem, never a score problem. <strong>Compress the band and you have anisotropy:</strong> add a shared direction like <code>[2, 2, 2, 2]</code> to every vector and recompute — every cosine rises, the unrelated pair lands mid-band, and the gap between related and unrelated shrinks toward a few hundredths; that compressed band is what real 1536-dim spaces feel like, and it is why universal thresholds are forbidden. And <strong>the fake-32 version is the control group:</strong> with hash-derived vectors, the cosines are effectively arbitrary and no conclusion about topic survives — if you ever "verify retrieval quality" on the fake path, you have run this example with noise and written down the noise.</p>
+
+  <h2 id="s26"><span class="secnum">Section 2.6</span>Anti-patterns</h2>
+
+  <table>
+    <caption>Ten geometric shortcuts and what they break</caption>
+    <tr><th>#</th><th>Tutorial-grade</th><th>Portfolio-grade</th><th>What the shortcut breaks</th></tr>
+    <tr><td>1</td><td>"Score above 0.7 means relevant" — universal threshold</td><td>Thresholds derived from your score distribution, re-derived per model; rank-based metrics first</td><td>Silent retrieval collapse after any model or corpus change</td></tr>
+    <tr><td>2</td><td>Mixing embedding models in one collection</td><td>One collection, one model; model change = full re-embed</td><td>Every query compares across universes; scores become noise</td></tr>
+    <tr><td>3</td><td>Testing retrieval quality with the fake embedder</td><td>Fake for plumbing; real path + golden probe for semantics</td><td>"Verified" noise; demo-day surprise</td></tr>
+    <tr><td>4</td><td>Judging the space by one lucky query</td><td>Nearest-neighbor audit + recall@k over the golden set</td><td>Distributional blind spots; overfitting to phrasing</td></tr>
+    <tr><td>5</td><td>Assuming contradiction/negation/numbers are handled</td><td>Payload hygiene + read-the-text stages adjudicate truth</td><td>Confidently wrong citations served with plausible scores</td></tr>
+    <tr><td>6</td><td>Rounding scores in logs and evals</td><td>Full-precision scores; alert on the distribution</td><td>In a compressed band, you deleted the signal</td></tr>
+    <tr><td>7</td><td>"Higher dimension = better"</td><td>Dimension matched to task; evaluate, don't assume</td><td>Cost and latency for zero measured gain</td></tr>
+    <tr><td>8</td><td>Embedding input silently differs from payload text</td><td>Documented decision: embed heading+body, store body — or not, knowingly</td><td>Unreproducible geometry; audits that can't explain neighborhoods</td></tr>
+    <tr><td>9</td><td>Ignoring query–document asymmetry</td><td>Trust the training objective; measure per-query recall</td><td>Premature query engineering; fixing the wrong layer</td></tr>
+    <tr><td>10</td><td>No model provenance on points</td><td><code>embedded_model</code> on every payload, checked during migrations</td><td>2 a.m. archaeology; unverifiable "the reindex completed" claims</td></tr>
+  </table>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Eight questions, answered in writing</h2>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.1</span> <span class="ex-dim">— the arithmetic.</span> Given <code>u = [3, 0, 4]</code>, <code>v = [6, 0, 8]</code>, <code>w = [0, 5, 0]</code>: compute <code>cosine(u, v)</code> and <code>cosine(u, w)</code> exactly. Then state, in one sentence each, what property of cosine each result demonstrates.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.2</span> <span class="ex-dim">— the boundary.</span> A teammate writes a CI test asserting "the golden refund question retrieves the refund chunk" using the <strong>fake</strong> embedder. The test passes on their machine. Explain what the test actually proves, why its pass/fail is fragile, and what it would mean if it <em>failed</em> tomorrow with no code changes.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.3</span> <span class="ex-dim">— provenance.</span> Why does schema validation (Qdrant enforcing vector dimension) <em>fail to protect</em> you from the most dangerous model-mixing bug? What does protect you, and where in the repo does that protection live?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.4</span> <span class="ex-dim">— thresholds.</span> Your PM asks for "a confidence cutoff so we never show low-quality results." Design the answer: what metric(s) you ship instead of a raw cutoff, how you would derive a threshold <em>if forced</em>, and what monitoring you attach so a future model upgrade can't silently empty your retrieval.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.5</span> <span class="ex-dim">— geometry of chunking.</span> Your corpus adds a 40-page policy PDF whose sections each run ~3,000 tokens. Propose two chunking strategies and argue their <em>geometric</em> consequences (centroid effects, neighborhood structure, citation granularity) — not their implementation difficulty. What probe settles the argument?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.6</span> <span class="ex-dim">— migration.</span> You must move the collection from one 1536-dim model to another to cut cost. Write the migration plan: ordering, coexistence (if any), verification, rollback. Which payload fields earn their keep, and what breaks if you skip the golden probe until after cutover?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.7</span> <span class="ex-dim">— production failure: the empty band.</span> After a routine dependency upgrade (embedding client 1.x → 2.x, same model name), support reports the assistant "knows nothing" — every query returns zero results. Ingest runs green; the collection has points. The only other change in the deploy: the retrieval service's <code>score_threshold = 0.75</code> is still there from a tutorial. Construct the most likely causal chain, name the one log or plot you'd look at first to confirm, and give the fix plus the guard that prevents recurrence.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 2.8</span> <span class="ex-dim">— production failure: the doppelgänger.</span> Evals show recall@5 dropped from 0.83 to 0.50 overnight. Ingest was re-run last night on an unchanged corpus and completed in <em>half the usual time</em>. <code>ensure_collection</code> did not error. Give two distinct hypotheses that fit all three facts, the payload fields you'd inspect to discriminate them, and the first command or query you'd run. (Hint: half the time, same doc count, no schema error — where can time go?)</p>
+  </div>
+
+  <h2 id="audit"><span class="secnum">Inspection</span>The fifteen-minute space audit</h2>
+
+  <p>On paper, then against the repo. First: from <code>data/raw/sample/</code>, pick any document and write down, in words, what its three nearest neighbors <em>should</em> be if the space is healthy. Second: open <code>data/eval/golden.jsonl</code> and restate two questions as geometric claims — "this query vector should land within the top-__ of chunks whose <code>source_path</code> is __" — noting anything in the phrasing that makes the claim hard: negation, numbers, cross-document answers. Third: write the exact checklist — fields, filters, counts — for a script that would run both probes against the live collection. Do not write the script; the checklist is the exercise. Include which embedder must be active for the audit to mean anything, and what result would tell you the audit itself is broken.</p>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>Sources worth your hour</h2>
+
+  <p>Within the repository: read <code>src/production_rag/retrieval/embeddings.py</code> until you can explain exactly why the fake's geometry is noise and why that noise is useful; read <code>store.py</code> for the Cosine declaration and what <code>ensure_collection</code> does on a schema mismatch; read <code>docs/data-model.md</code>, now legible as geometry provenance. Outside it: Reimers &amp; Gurevych, <em>Sentence-BERT</em> (2019) — the contrastive objective from the source; Ethayarajh, <em>How Contextual are Contextualized Word Representations?</em> (2019) — the anisotropy evidence, whose figures alone recalibrate your intuition about score bands; and the Qdrant documentation on distance metrics and filtering.</p>
+
+  <h2 id="appendices"><span class="secnum">Appendices</span>Reference matter</h2>
+
+  <h3>A — Glossary</h3>
+  <ul>
+    <li><strong>Embedding space</strong> — the ℝⁿ a model maps text into; "the space" = that set plus its learned metric structure.</li>
+    <li><strong>Cosine similarity</strong> — <code>(u·v)/(‖u‖‖v‖)</code>; direction agreement, magnitude-blind.</li>
+    <li><strong>Anisotropy</strong> — embeddings occupying a narrow cone instead of the sphere; compresses usable scores into a high, narrow band.</li>
+    <li><strong>Contrastive objective</strong> — training signal that pulls related pairs together and pushes unrelated pairs apart; the source of "questions near answers."</li>
+    <li><strong>Nearest-neighbor audit</strong> — manual inspection of top-k neighbors of sample chunks to judge space health.</li>
+    <li><strong>Golden probe</strong> — using the golden set as labeled query→region assertions; hand-rolled recall@k.</li>
+    <li><strong>Model migration</strong> — replacing the embedding model; always a full re-embed, because spaces are mutually incompatible.</li>
+    <li><strong>Plumbing vs semantics</strong> — what the fake can test (wiring, determinism, algebra) versus what only a real model can (neighborhoods, recall).</li>
+  </ul>
+
+  <h3>B — Self-check before the exercises</h3>
+  <ul>
+    <li>I can compute a cosine by hand and say what normalization removes.</li>
+    <li>I can explain why "45 days" and "30 days" are neighbors — and why that's correct behavior.</li>
+    <li>I can state the fake embedder's test boundary as a table, not a vibe.</li>
+    <li>I can explain anisotropy as "the band," and why thresholds are derived, never copied.</li>
+    <li>I can state the one-collection-one-model rule and the migration consequence.</li>
+    <li>I can describe both probes without looking.</li>
+  </ul>
+
+  <h3>C — Interview drills</h3>
+  <ul>
+    <li><strong>"Why cosine?"</strong> — Chunk length varies and shouldn't dominate relevance; cosine normalizes magnitude, keeps direction. Dot would let length leak in; Euclid would penalize it.</li>
+    <li><strong>"Your retrieval returns contradictory chunks side by side. Bug?"</strong> — Correct geometry. Embeddings encode aboutness, not truth; currency and contradiction are adjudicated by payload hygiene and read-the-text stages downstream.</li>
+    <li><strong>"How do you know your embedding space is healthy?"</strong> — Two probes: nearest-neighbor audit on random chunks, and recall@k over a golden set. Both cheap, both pre-metric.</li>
+    <li><strong>"Threshold for relevance?"</strong> — Derived from my score distribution per model and corpus, monitored as a distribution, never copied from a tutorial. Rank-based metrics are primary.</li>
+    <li><strong>"Swap embedding models to save money?"</strong> — Full re-embed; spaces are incompatible even at equal dimension. Plan, probe with the golden set pre-cutover, recreate the collection, audit via the <code>embedded_model</code> payload field.</li>
+  </ul>
+
+  <div class="colophon">
+    End of Chapter Two.<br>
+    Answers to the exercises earn you corrections — and Chapter Three.
+  </div>
+
+  <div class="nav">
+    <span><a href="class01.html">← Chapter One</a></span>
+    <span><a href="class03.html">Chapter Three — The System That Grew →</a></span>
+  </div>
+
+</div>
+</body>
+</html>

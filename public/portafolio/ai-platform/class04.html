@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 — The Typed Edge — AI Platform — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:44px;line-height:1.12;font-weight:500;margin:0 0 22px;letter-spacing:-.01em}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:52px 0;padding-left:1.2em}
+  h2{font-size:25px;font-weight:500;margin:64px 0 14px;line-height:1.3}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:17px;margin-right:10px;vertical-align:2px}
+  h3{font-size:19px;font-weight:500;font-variant:small-caps;letter-spacing:.06em;margin:44px 0 8px;color:var(--ink-soft)}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:58px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:44px 0;text-align:center;font-style:italic;font-size:21.5px;line-height:1.6;color:var(--ink)}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:22px auto}
+  code,kbd{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:26px 0}
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{float:right;clear:right;width:190px;margin:6px -216px 18px 28px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:8px}
+  .margin-note .mn-tag{display:block;font-variant:small-caps;letter-spacing:.14em;font-size:11px;color:var(--accent);margin-bottom:4px}
+  @media (max-width:980px){.margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:22px 24px 14px;margin:22px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{font-size:13px;color:var(--ink-faint);font-variant:small-caps;letter-spacing:.08em;margin-top:10px;padding-top:8px;border-top:1px dotted var(--rule)}
+  .colophon{margin:80px 0 60px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class03.html">&larr;&nbsp;iii&ensp;Rate limiting as a decision object</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;ai-platform
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project V&ensp;&middot;&ensp;Chapter iv</div>
+  <h1>The Typed Edge</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">Every failure with a name — <code>gateway/proxy.py</code> and <code>gateway/status.py</code></p>
+  <div class="epigraph">
+    A gateway's real product is its error taxonomy. The happy path belongs to the upstreams; the edge owns everything that can go wrong.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>Two sentinels, two errors</h2>
+
+  <p class="lede">The proxy's whole routing brain is one function with an unusual return type: <code>upstream_url(...) -&gt; str | None</code>. Unusual because it does not return a URL or raise — it returns one of <em>three</em> things, and each maps to a distinct, named failure or a forward:</p>
+
+  <ul>
+    <li><strong><code>None</code></strong> — the service prefix is not in <code>ROUTES</code> at all. The caller turns this into a <strong>404</strong> with <code>error_type="route_not_found"</code>. The gateway never heard of this service.</li>
+    <li><strong><code>""</code></strong> (empty string) — the prefix exists, but its settings field is blank: the environment does not define <code>PRODUCTION_RAG_URL</code> or its siblings. The caller turns this into a <strong>503</strong> with <code>error_type="upstream_unconfigured"</code>. The gateway knows the service; this deployment simply doesn't run it.</li>
+    <li><strong>a real URL</strong> — forward, and if <code>httpx</code> raises, the catch produces a <strong>502</strong> with <code>error_type="upstream_down"</code>. The service is configured; it is not answering.</li>
+  </ul>
+
+  <p>Three failures that every real gateway conflates — unknown route, unconfigured route, dead route — here have three different status codes and three different <code>error_type</code> strings. The difference is not pedantry; it is <em>operability</em>. A client getting 404 should fix its URL. A client getting 503-unconfigured should talk to whoever owns the deployment. A client getting 502 should wait or page someone. <strong>Three fixes, three owners, three statuses.</strong> A gateway that returns 502 for all three trains its users to retry things that will never succeed and to ignore things that need a human.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the smell worth defending</span>
+  Using <code>""</code> as a sentinel one step away from <code>None</code> would get flagged in a casual review — "return an Optional and a flag? just raise." But the alternative (raise two exception types from a pure URL builder) pushes HTTP semantics into a function that should not know HTTP exists. The sentinel pair keeps the taxonomy decision in the route handler, where the request lives. Awkward, local, and correct — the P2 zero-cap branch's cousin.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The envelope, and the id that ties it together</h2>
+
+  <p>Every error the edge produces — 404, 503, 502, the 429 from Chapter iii, the 401 from auth — goes through one function:</p>
+
+  <pre><code>def error_response(*, status_code, error, error_type, request_id) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={"error": error, "error_type": error_type, "request_id": request_id},
+    )</code></pre>
+
+  <p>One shape, stable across every project behind the gateway: a human sentence (<code>error</code>), a machine token (<code>error_type</code>), and a correlation id (<code>request_id</code>). The docstring calls it "the stable cross-project error envelope," and the word <em>stable</em> is the contract: clients — including the other four projects' own test suites, which assert on <code>error_type</code> when they call through the gateway — may branch on the token forever. You can add error types; you may not rename one. This is an API promise with the same standing as P2's status set, and it is why the fleet's contract tests can live in the <em>callers'</em> repos.</p>
+
+  <p>The <code>request_id</code> field closes the loop with the rest of the edge: the middleware mints it, the proxy injects it upstream as <code>X-Request-ID</code>, and every error envelope carries it back. A user reporting "I got rate_limited" hands support a string; support greps one id and sees the whole journey — authenticated as which key, limited at what count, or forwarded to which upstream and failed how. Correlation ids are the cheapest observability there is, and this edge never lets a request travel without one, in either direction.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>What the edge forwards — and what it keeps</h2>
+
+  <p>The proxy could pass the request's headers through wholesale. It passes exactly two:</p>
+
+  <pre><code>FORWARDED_REQUEST_HEADERS: Final = ("accept", "content-type")
+FORWARDED_RESPONSE_HEADERS: Final = ("content-type",)</code></pre>
+
+  <p>An allowlist, not a denylist — the mature pattern Chapter ii argued the guardrails will eventually adopt, already in force here where it matters most. Read the consequence: the client's <code>Authorization</code> header — the gateway API key — <strong>is not forwarded</strong>. The docstring says it in one clause: "keeping gateway credentials at the edge." The upstreams never see the credential that opened the gate, so a compromised or merely chatty upstream cannot leak it, log it, or forward it further. The gateway authenticates the caller for its own purposes (rate limiting, admission), vouches for the request by forwarding it, and adds <code>X-Request-ID</code> as the only identity the upstream receives.</p>
+
+  <p>This is the trust-boundary discipline of section i of Chapter ii, one layer deeper: redaction decided what the <em>logs</em> may keep; this allowlist decides what the <em>upstreams</em> may learn. Both are the same rule — <strong>every boundary is a chance to pass less</strong> — applied to the two things a request touches: the disk and the network.</p>
+
+  <aside class="margin-note"><span class="mn-tag">industry note</span>
+  Header-forwarding allowlists are where "internal" services stay internal. The default in every framework's proxy example is to forward everything, which is how gateway tokens end up in upstream access logs — and from there, per Chapter ii, into five systems you don't control. The allowlist is two lines. Write them.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>Three-valued truth for operators</h2>
+
+  <p><code>status.py</code> answers "is the fleet healthy?" and its answer type is the chapter's second taxonomy:</p>
+
+  <pre><code>ServiceCondition = Literal["up", "down", "unconfigured"]</code></pre>
+
+  <p>The third value is the whole story. A binary up/down forces an unconfigured service — one this deployment never intended to run — to report as <code>down</code>, and <code>down</code> pages people. An operator console that shows four red services on a deployment configured for two teaches its operator to ignore red, and an operator trained to ignore red will ignore it the day it matters. <code>unconfigured</code> separates <em>the fleet is broken</em> from <em>the fleet is smaller than the full menu</em>: alarm conditions stay rare enough to mean something. The probe itself is equally deliberate — <code>unconfigured</code> services are never even probed; configured ones are probed concurrently with <code>asyncio.gather</code> under the gateway's own timeout, so one hanging upstream cannot stretch the status endpoint past its own budget.</p>
+
+  <p>Then the final discipline, hidden in a docstring: <code>PlatformStatus</code> is the "public operational view <em>without upstream response details</em>." The probe learns the upstream's status code, maybe its body — and the status model keeps none of it. A failing upstream's error page could contain stack traces, internal hostnames, framework versions; the status endpoint reduces all of it to one of three words. The console at <code>/</code> is open and read-only; the JSON endpoint sits behind auth and rate limiting; both serve the same minimized snapshot. Even observability gets data-minimized at this edge — the guardrails philosophy, applied to the gateway's own introspection.</p>
+
+  <div class="aphorism">
+    Name every failure. Forward less than you receive.<br>
+    Report less than you know.<br>
+    And keep "down" rare enough to mean something.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the typed edge</h2>
+
+  <div class="exercise">
+    <div class="ex-title">5.21 &ensp;Three failures, three owners</div>
+    <p>From memory: the three non-happy outcomes of <code>upstream_url</code> + the httpx call, their status codes, and their <code>error_type</code> strings. For each, state who should act on it and what the wrong status code would train that person to do. Why is 503 (not 404, not 502) the honest code for <em>unconfigured</em>?</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.22 &ensp;The envelope contract</div>
+    <p>The envelope has three fields. For each, name its consumer (human, machine, or support workflow) and one concrete thing that breaks if the field is renamed. Then state the versioning rule the chapter implies — what may change, what may never change — and compare it with P2's <code>DEGRADED</code> reservation as two instances of one principle.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.23 &ensp;The third value</div>
+    <p>Why does <code>unconfigured</code> exist as a distinct <code>ServiceCondition</code>? Construct the incident that a binary up/down console causes — the deployment that runs two of four services, the operator, the learned behavior, the day it matters. Your answer should end at the phrase "alarm fatigue" only after earning it with specifics.</p>
+    <div class="ex-dim">comprehension &mdash; section iv</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.24 &ensp;Forwarding identity</div>
+    <p>Product wants the upstreams to know <em>which</em> API key called, for per-key analytics. The current design forwards no caller identity except <code>X-Request-ID</code>. Design the addition: do you forward the key (no — argue it), a hash of the key, a gateway-issued opaque subject id, or per-key signed claims? For each option, state what a compromised upstream learns and what the analytics team loses.</p>
+    <div class="ex-dim">design &mdash; the threat model is the exercise</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.25 &ensp;The sentinel pair</div>
+    <p><code>upstream_url</code> returns <code>str | None</code> where <code>""</code> is a second sentinel. A reviewer proposes replacing it with a <code>Result</code>-style union of three dataclasses (<code>Resolved(url)</code>, <code>UnknownService</code>, <code>Unconfigured</code>). Argue both sides: what does the typed version buy in mypy coverage and readability, what does it cost in ceremony, and does the calculus change as <code>ROUTES</code> grows from 4 to 40 services?</p>
+    <div class="ex-dim">design &mdash; both sides, scale-dependent verdict</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.26 &ensp;Status under attack</div>
+    <p>The open console at <code>/</code> calls the same <code>collect_status</code> as the protected JSON endpoint. An unauthenticated visitor can therefore learn the fleet's service names and conditions by watching the page. Is this a leak worth closing? Argue it: what does the three-word vocabulary reveal, what does it deliberately withhold (per the docstring), and where is the line between "operational transparency" and "reconnaissance"?</p>
+    <div class="ex-dim">design &mdash; no single right answer; the line must be drawn explicitly</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.27 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) An upstream starts responding to <code>/health</code> with 200 but its <code>/v1/query</code> hangs 30 seconds. What does the console show, what do proxied callers experience, and where would a deeper health contract (the upstream reporting its own dependency status, as P1's ready endpoint does) live in this design? (b) An operator sets <code>PRODUCTION_RAG_URL</code> with a trailing slash and a typo in the host. Trace both defects through <code>upstream_url</code>: which one is silently absorbed by <code>rstrip("/")</code>, which surfaces as <code>upstream_down</code>, and what would a startup-time settings validation catch that today waits for the first request?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Typed Edge was set from complete reads of <code>gateway/proxy.py</code> (116 lines) and <code>gateway/status.py</code> (92 lines). With it, Project V's four boundary files — guardrails, rate limiter, proxy, status — each have their chapter, and the fifth project's story is complete: the edge is a product, and its product is the taxonomy of everything that can go wrong.</p>
+  <p>Name every failure. Forward less than you receive. Report less than you know. Keep the alarms rare.</p>
+</footer>
+
+</div>
+</body>
+</html>

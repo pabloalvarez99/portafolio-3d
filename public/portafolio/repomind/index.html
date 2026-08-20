@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepoMind — Index</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #211d16; --soft: #6b6257;
+    --faint: #a89e8d; --rule: #d9d0bf; --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 16vh 26px 20vh; }
+  .kicker {
+    text-align: center; font-variant: small-caps; letter-spacing: 4px;
+    font-size: 14px; color: var(--faint); margin-bottom: 20px;
+  }
+  h1 { font-size: 38px; font-weight: 500; text-align: center; margin: 0 0 14px; line-height: 1.2; }
+  .sub { text-align: center; font-style: italic; color: var(--soft); font-size: 16.5px; margin-bottom: 12vh; }
+  .sub .sep { display: block; margin: 20px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 20px; }
+  .entry { text-align: center; margin: 0 0 11vh; }
+  .entry .no { font-size: 64px; color: var(--faint); line-height: 1; font-variant-numeric: oldstyle-nums; }
+  .entry h2 { font-size: 24px; font-weight: 500; margin: 10px 0 8px; }
+  .entry h2 a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .entry h2 a:hover { color: var(--accent); }
+  .entry .meta { font-variant: small-caps; letter-spacing: 2.5px; font-size: 13px; color: var(--faint); margin-bottom: 10px; }
+  .entry p { font-size: 16px; color: var(--soft); margin: 0 0 12px; }
+  .entry .links a {
+    font-variant: small-caps; letter-spacing: 2px; font-size: 14px;
+    color: var(--accent); text-decoration: none; margin: 0 10px;
+    border-bottom: 1px dotted var(--rule);
+  }
+  code { font-family: Consolas, monospace; font-size: 0.85em; color: #4a3f2e; }
+  .colophon { text-align: center; font-style: italic; color: var(--soft); font-size: 15.5px; margin-top: 8vh; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">A project-based course · portfolio project 4 of 5</div>
+  <h1>RepoMind</h1>
+  <div class="sub">
+    Built on the <code>repomind</code> repository — a code assistant that is not a chatbot<br>
+    AST-aware chunks, lexical retrieval, and citations a program can verify.
+    <span class="sep"></span>
+  </div>
+
+  <div class="entry">
+    <div class="no">1</div>
+    <div class="meta">Why code is a different corpus</div>
+    <h2><a href="class01.html">Code Is Not Prose</a></h2>
+    <p>AST-aware chunking where the grammar draws the boundaries, <code>path::qualname</code> identity, line-true citations, fixtures then dogfood.</p>
+    <div class="links"><a href="class01.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">2</div>
+    <div class="meta">Close reading · index/memory.py + answer/service.py + evals/run.py</div>
+    <h2><a href="class02.html">The Index and the Answer</a></h2>
+    <p>Lexical retrieval defended for code; the service as a <code>Mapping[repo_id, index]</code>; snippets with markers; evaluation that checks the pin, not the vibe.</p>
+    <div class="links"><a href="class02.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">3</div>
+    <div class="meta">Close reading · ingest/chunk_python.py</div>
+    <h2><a href="class03.html">The Grammar Draws the Boundaries</a></h2>
+    <p>One hundred seven lines, no heuristics: the visitor and its parent stack, verbatim source slices, the identity trade-off against P1's content hash, and the blind spots the <code>ChunkKind</code> literal enumerates.</p>
+    <div class="links"><a href="class03.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">4</div>
+    <div class="meta">Close reading · ingest/walk.py</div>
+    <h2><a href="class04.html">The Walk Before the Index</a></h2>
+    <p>Hierarchical gitignore with the deepest rule winning; the always-ignored floor; symlinks refused three times; three sorts that make the index reproducible byte for byte.</p>
+    <div class="links"><a href="class04.html">Read</a></div>
+  </div>
+
+  <div class="colophon">Cut at the joints. Quote the bytes. Pin the answer.</div>
+
+</div>
+</body>
+</html>

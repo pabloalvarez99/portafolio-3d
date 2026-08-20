@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 — Rate Limiting as a Decision Object — AI Platform — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class02.html">&larr;&nbsp;ii&ensp;Redaction, boundaries, and the composed fleet</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;ai-platform
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project V&ensp;&middot;&ensp;Chapter iii</div>
+  <h1>Rate Limiting as a Decision Object</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">One hundred four lines of boundary, no infrastructure — <code>gateway/ratelimit.py</code></p>
+  <div class="epigraph">
+    A limiter that raises is a limiter you cannot test. A limiter that decides is a limiter you can.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The decision, separated from the enforcement</h2>
+
+  <p class="lede">Most rate limiters you will meet in tutorials are middleware: a closure that checks a counter and either calls the next handler or raises a 429. Decision and enforcement fused into one opaque act. This codebase splits them, and the split is the lesson. The limiter itself — <code>FixedWindowRateLimiter</code> — knows nothing about HTTP. Its one verb, <code>consume(identity)</code>, returns a frozen dataclass:</p>
+
+  <pre><code>@dataclass(frozen=True)
+class RateLimitDecision:
+    allowed: bool
+    retry_after: int</code></pre>
+
+  <p>Two fields. A boolean and an integer. The limiter's entire opinion about a request, expressible without a single import from the web framework. Then, at the edge, a thin adapter — <code>enforce_rate_limit</code> — translates the decision into the protocol: a <code>GatewayError</code> with status 429, a typed <code>error_type="rate_limited"</code>, and a <code>Retry-After</code> header carrying the very integer the decision computed.</p>
+
+  <p>Why does the split matter? Three concrete dividends:</p>
+
+  <ul>
+    <li><strong>Testability without a request.</strong> The limiter's tests construct it, feed it a fake clock, and assert on <code>RateLimitDecision</code> values. No test client, no app fixture, no HTTP at all. The entire concurrency and timing logic is exercised in plain unit tests — which is why this project can test its rate limiter exhaustively while most codebases test theirs once, through a browser.</li>
+    <li><strong>The decision is inspectable before it is enforced.</strong> A health probe, a debug endpoint, a future "am I throttled?" API can call <code>consume</code>-shaped logic and report the answer without raising anything. A middleware that raises can answer only one question, once, expensively.</li>
+    <li><strong>The enforcement policy can evolve independently.</strong> Tomorrow the platform might soften — allow the request, mark it <code>x-rate-limited: true</code>, bill it differently. The limiter and its decision object survive that change untouched; only the adapter's translation changes. A fused middleware is rewritten.</li>
+  </ul>
+
+  <aside class="margin-note"><span class="mn-tag">the series rhyme</span>
+  This is P3's separation in a new costume: there, the <em>policy</em> decides and the bus remembers; here, the <em>limiter</em> decides and the adapter enforces. Pure decision-makers with thin translating edges — the portfolio's load-bearing pattern.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The clock is an argument</h2>
+
+  <p>Look at the constructor:</p>
+
+  <pre><code>def __init__(
+    self,
+    limit: int,
+    window_seconds: float,
+    *,
+    clock: Callable[[], float] = time.monotonic,
+) -> None:</code></pre>
+
+  <p>Two decisions live in this signature. The first is <code>time.monotonic</code> as the default — not <code>time.time</code>. A monotonic clock never jumps: no NTP correction, no leap second, no operator changing the server clock can move it backward. A rate limiter on a wall clock has a delightful failure mode: the operator syncs the clock, the clock jumps back ten minutes, and every window in the limiter suddenly has ten extra minutes of life — every client gets a free burst, precisely because someone <em>fixed the time</em>. Monotonic time is the correct clock for measuring <em>durations</em>, and a rate-limit window is a duration. One default argument, and a whole incident class is gone.</p>
+
+  <p>The second decision is that the clock is a <em>parameter</em> at all. <code>clock: Callable[[], float]</code> injected means the tests own time. A test hands in a lambda returning values from a list and can walk the limiter across window boundaries deterministically — no <code>time.sleep</code>, no flaky CI, no "this test fails at midnight." The boundary conditions of a time-based system — the exact instant a window expires, the request that arrives one microsecond before reset — become ordinary test cases. Systems that hide <code>time.time()</code> inside their bodies cannot test their own edges; systems that inject the clock can test nothing <em>but</em>.</p>
+
+  <aside class="margin-note"><span class="mn-tag">industry note</span>
+  Clock injection is the cheapest dependency injection there is and the one with the highest test-value-per-line ratio. A staff reviewer who sees <code>time.time()</code> called inside business logic will ask one question: "how do you test the boundary?" Have the answer be "we pass the clock in."
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>The spec language and the honest algorithm</h2>
+
+  <h3><code>30/min</code> — configuration humans can write</h3>
+
+  <p>The limiter is built from a string: <code>from_spec("30/min")</code>. The regex accepts <code>second/minute/hour</code> and their abbreviations, rejects zero and garbage, and raises <code>ValueError("GATEWAY_RATE_LIMIT must look like '30/min'.")</code> — an error message that <em>names the environment variable</em> and shows a valid example. That error message is a design document in miniature: it tells you the config surface (one env var), the format (a tiny DSL), and the failure mode (fail fast at startup, with instructions). An operator who fat-fingers the value learns the fix from the traceback, at boot, instead of discovering a silently permissive limiter under load.</p>
+
+  <h3>Fixed window — chosen, and confessed</h3>
+
+  <p>The algorithm itself is the simplest one that exists: a fixed window per identity. First request opens a window; requests count until <code>limit</code>; when the window's age exceeds <code>window_seconds</code>, the next request opens a fresh one. Rejection computes <code>retry_after = ceil(window_seconds - elapsed)</code>, floored at 1 — the client is told, truthfully, how long to wait.</p>
+
+  <p>Every algorithms course will tell you fixed window has a boundary burst: a client that sends <code>limit</code> requests at the end of one window and <code>limit</code> more at the start of the next gets 2× the configured rate through the boundary. The module docstring says what the system is and does not pretend otherwise — "dependency-free fixed-window rate limiting for the local gateway." That sentence does two jobs: it names the algorithm (so the limitation is discoverable) and names the deployment context (<em>local gateway</em> — single process, bounded abuse surface). Sliding-window and token-bucket limiters are the standard upgrades, and the <code>RateLimitDecision</code> seam is exactly where they would slot in without touching the edge. The honest sentence is what makes the upgrade path legible: you cannot improve a limitation you have not admitted.</p>
+
+  <table>
+    <caption>Three window algorithms, and what each would cost this codebase</caption>
+    <thead><tr><th>Algorithm</th><th>Kills the boundary burst?</th><th>State per identity</th><th>What changes here</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fixed window</b> (current)</td><td>No — 2× at the seam</td><td>One <code>(started_at, count)</code> pair</td><td>—</td></tr>
+      <tr><td>Sliding window log</td><td>Yes</td><td>A timestamp per request</td><td><code>_Window</code> grows a deque; memory scales with limit</td></tr>
+      <tr><td>Token bucket</td><td>Mostly — burst bounded by bucket size</td><td>One <code>(tokens, last_refill)</code> pair</td><td><code>consume</code> gains a refill computation; decision object unchanged</td></tr>
+    </tbody>
+  </table>
+
+  <p>Note the last column: two of the three upgrades leave the decision object and the adapter untouched. The seam was designed for the upgrade the confession invites.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>The dependency chain is the security model</h2>
+
+  <p>The last line of the file deserves its own reading:</p>
+
+  <pre><code>async def enforce_rate_limit(
+    request: Request,
+    api_key: str = Depends(require_api_key),
+) -> str:</code></pre>
+
+  <p>The rate limiter does not take an identity from the request headers, or a claim from a token, or anything the client controls. Its identity is <em>the output of another dependency</em>: <code>require_api_key</code> runs first, authenticates, and only its validated return value becomes the limiter's key. FastAPI's <code>Depends</code> is being used as what it actually is — a composition mechanism for building a <em>pipeline of proofs</em>: by the time <code>enforce_rate_limit</code>'s body executes, the identity it limits is one the auth layer vouched for.</p>
+
+  <p>The ordering is load-bearing, and worth stating as a rule: <strong>authenticate before you meter, and meter by who they are, not by what they claim.</strong> The inverted design — limit by a client-supplied header, say <code>x-client-id</code> — is a limiter that any client can reset by rotating its own identifier. You see this in production more often than you would believe. Here the mistake is unrepresentable: the function signature does not accept an identity from the request at all.</p>
+
+  <p>And one silent robustness note for the in-memory store: a single <code>Lock</code> guards the windows dict, and <code>consume</code> does its check-and-increment entirely inside it. Check-then-act outside a lock is the classic rate-limiter race — two concurrent requests both read <code>count &lt; limit</code>, both increment, and the limit is silently exceeded under exactly the concurrent load the limiter exists for. The lock is uncontended at this scale and the critical section is three lines. Correct first, fast enough by construction.</p>
+
+  <div class="aphorism">
+    Decide in a pure object. Translate at the edge.<br>
+    Inject the clock. Authenticate before you meter.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the decision object</h2>
+
+  <div class="exercise">
+    <div class="ex-title">5.14 &ensp;The seam</div>
+    <p>Explain, with a concrete test scenario each, the three dividends the chapter claims for splitting <code>consume()</code> (decision) from <code>enforce_rate_limit</code> (enforcement). Then invert it: describe the middleware-fused design and name the exact test that becomes impossible to write without an HTTP stack.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.15 &ensp;Two clocks</div>
+    <p>Why <code>time.monotonic</code> and not <code>time.time</code>? Walk the NTP-jump incident step by step: what the operator did, what the clock did, what every open window did, and what a client experienced. Then state the general rule for when each clock is correct — the rule should mention <em>durations</em> versus <em>instants</em>.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.16 &ensp;The retry integer</div>
+    <p>On rejection, <code>retry_after = max(1, ceil(window_seconds - elapsed))</code>. Why the <code>ceil</code> — what does a floor do to a client that retries exactly on schedule, and what does it do to the limiter? Why the <code>max(1, …)</code> — what request pattern produces a zero otherwise? Both answers in terms of what the <em>client</em> does next.</p>
+    <div class="ex-dim">comprehension &mdash; section iii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.17 &ensp;The burst, priced</div>
+    <p>Quantify the fixed-window boundary burst for <code>30/min</code>: what is the maximum number of requests a client can get through in the worst-case 60-second span, and in the worst-case 2-second span straddling a boundary? Then argue: for a local gateway fronting four portfolio services, is fixing this worth the sliding-window memory cost? Your answer must reference the deployment context the docstring names.</p>
+    <div class="ex-dim">design &mdash; numbers first, judgment second</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.18 &ensp;The unbounded dict</div>
+    <p><code>_windows</code> is a dict keyed by API key that only ever grows — an expired window is replaced on the next request from that key, but a key used once and never again leaves its entry forever. At what scale does this become a problem, what is the simplest eviction that preserves correctness, and why might the correct answer for this deployment be "document it and move on"?</p>
+    <div class="ex-dim">design &mdash; proportionality is the skill being tested</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.19 &ensp;Metering identity</div>
+    <p>The limiter meters per API key. Product asks for a second tier: per-route limits (<code>/v1/query</code> expensive, <code>/health</code> free). Design it within the decision-object architecture: does <code>consume</code> take a composite identity, does the adapter compose two limiters, or does the decision object grow a field? For each option, state what happens to the purity of the limiter and the thinness of the edge.</p>
+    <div class="ex-dim">design &mdash; the seam is under stress; defend it or bend it</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.20 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) The platform moves from one process to four replicas behind a load balancer. Every line of this file still runs; the rate limit is now effectively what? Walk the arithmetic a client sees, and name the two standard fixes (one infrastructure, one algorithmic), with the trade each makes against the current design's virtues. (b) An operator sets <code>GATEWAY_RATE_LIMIT="0/min"</code>. What happens at startup, what is the error message, and why is failing <em>at boot</em> the correct behavior compared to the two silent alternatives (treat as unlimited; treat as deny-all)?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> Rate Limiting as a Decision Object was set from a complete read of <code>gateway/ratelimit.py</code> — one hundred four lines, no dependencies beyond FastAPI's <code>Depends</code> and the standard library. It completes the third chapter of every project in the series; the fifth project's boundary files (<code>guardrails.py</code>, <code>ratelimit.py</code>, <code>docker-compose.yml</code>) now each have their chapter.</p>
+  <p>Return the decision. Translate at the edge. Inject the clock. Meter who they are.</p>
+</footer>
+
+</div>
+</body>
+</html>

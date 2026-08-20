@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 — Types as policy — Multi-Agent Orchestration — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class01.html">&larr;&nbsp;i&ensp;The shape of the fleet</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;multi-agent-orchestration
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project III&ensp;&middot;&ensp;Chapter ii</div>
+  <h1>Types as Policy</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">The message model and the bus — <code>multi_agent/models/messages.py</code>, <code>multi_agent/orchestrator/bus.py</code>, <code>multi_agent/models/trace.py</code></p>
+  <div class="epigraph">
+    The best place to enforce a rule is the place where breaking it stops compiling.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The discipline moved into the type system</h2>
+
+  <p class="lede">Chapter i ended with the claim that the orchestrator may not answer, may not retrieve, may not absorb. That sounds like a policy — the kind of thing written in a comment and violated under deadline pressure. In this codebase it is not a policy. It is a <em>type</em>. Open <code>models/messages.py</code> and find the class for the final deliverable:</p>
+
+  <pre><code>class FinalAnswer(BaseModel):
+    kind: Literal["final_answer"] = "final_answer"
+    author: Literal[AgentName.WRITER]          # &larr; not AgentName. WRITER.
+    recipient: ...
+    body: str
+    citations: list[str]
+    ...</code></pre>
+
+  <aside class="margin-note"><span class="mn-tag">review note</span>
+  A staff engineer reads <code>author: Literal[AgentName.WRITER]</code> and smiles. Every other way of writing this — a docstring saying "only the writer may answer", a runtime <code>if</code> check, a code-review convention — is weaker. This version makes the rule <em>unrepresentable</em> to break: you cannot construct a <code>FinalAnswer</code> authored by the researcher. Pydantic will refuse to validate it.
+  </aside>
+
+  <p>Read that field again. <code>author</code> is not of type <code>AgentName</code>. It is of type <code>Literal[AgentName.WRITER]</code> — the type system itself admits exactly one value. A researcher that tries to emit a <code>FinalAnswer</code> does not get an error at dispatch time, or a warning in review, or a failing integration test. It gets a <em>validation error at construction</em>, at the exact line where the mistake was made, with a stack trace pointing at the guilty code.</p>
+
+  <p>This is the deepest design idea in the project, and it generalizes far beyond multi-agent systems: <strong>when a rule matters, prefer making it unrepresentable over making it checked.</strong> A check is a place where the rule can fail silently, be skipped, or be forgotten. An unrepresentable violation is a place where the rule cannot be broken at all.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The two-things-on-the-bus problem</h2>
+
+  <p>A bus carries messages. The first temptation is to let it carry <em>anything</em> — a dict, a dataclass, a JSON blob — and sort out what arrived at the other end. That is how you get handlers full of <code>if "citations" in msg:</code> and a slow drift toward untyped mush. This codebase does the opposite: it declares, once, the complete inventory of what may travel on the bus.</p>
+
+  <pre><code>AgentMessage = Annotated[
+    HandoffMessage | FinalAnswer,
+    Field(discriminator="kind"),
+]</code></pre>
+
+  <p>Two kinds. That's the whole language. A <code>HandoffMessage</code> (<code>kind: Literal["handoff"]</code>) is the only way work moves between agents; a <code>FinalAnswer</code> is the only way work ends. The union is <em>discriminated</em>: the <code>kind</code> field tells any consumer — Pydantic, a serializer, a test, a reader — which of the two shapes a message has, without inspecting anything else.</p>
+
+  <p>What this buys, concretely:</p>
+
+  <ul>
+    <li><strong>Serialization round-trips.</strong> A message can be dumped to JSON and re-parsed with full type fidelity, because the discriminator tells Pydantic which class to rebuild. That is what makes traces, replays, and tests cheap.</li>
+    <li><strong>Exhaustiveness is checkable.</strong> Code that handles messages has exactly two cases. If a third kind is ever added, every <code>match</code> on <code>kind</code> becomes a place mypy can flag.</li>
+    <li><strong>The bus has a grammar.</strong> You can print the inventory of possible messages in one screen. A system whose possible messages fit on one screen is a system a reviewer can hold in their head.</li>
+  </ul>
+
+  <aside class="margin-note"><span class="mn-tag">the general pattern</span>
+  Discriminated unions are how you get the flexibility of "send anything" with the rigor of a closed protocol. The same pattern appears in event sourcing, in compiler ASTs, in API versioning. Learn it once here; recognize it everywhere.
+  </aside>
+
+  <p>The trace schema in <code>models/trace.py</code> applies the same discipline to <em>events</em>: <code>TraceEventName</code> is a <code>Literal[...]</code> enumeration of every event kind the orchestrator may emit — <code>task_received</code>, <code>plan_built</code>, <code>handoff_requested</code>, and so on. You cannot invent a new trace event by typo; the type rejects it. Observability, too, is a closed protocol.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>The bus, read closely</h2>
+
+  <p>The <code>InMemoryBus</code> in <code>orchestrator/bus.py</code> is small enough to read in one sitting, and it rewards the reading. Three decisions in it deserve names.</p>
+
+  <h3>One handler per specialist, enforced at registration</h3>
+
+  <p><code>register(agent_name, handler)</code> raises if a handler is already registered for that name. Not overwrites. Not appends to a list. <em>Raises.</em> A bus that allowed two handlers for the researcher would have silently reintroduced a distributed system — which handler gets the handoff? both? — into a design whose entire value is legibility. The duplicate-registration error keeps the topology honest: each specialist is one thing, in one place, doing one job.</p>
+
+  <p>There is a second, quieter enforcement: the orchestrator cannot register itself as a specialist. The seam is defended in both directions — agents can't answer (the type system), and the orchestrator can't do the work (the bus).</p>
+
+  <h3>Dispatch fails loudly</h3>
+
+  <p><code>dispatch</code> raises <code>AgentError</code> when no handler is registered for the target. An unhandled handoff is never swallowed, never queued for a future that might not come, never logged-and-continued. The system's answer to "this specialist doesn't exist" is an immediate, named, catchable failure. In production terms: the error surfaces at the moment of the mistake, with the mistaken name in the message.</p>
+
+  <h3>Handoffs are synchronous</h3>
+
+  <p>The bus is in-memory and the handlers are <code>async</code>, but there is no queue, no persistence, no redelivery. When the orchestrator dispatches a handoff, the handler runs to completion before control returns. The result is that a trace of the run reads as a straight line — handoff requested, handoff completed, next step — instead of the interleaved soup that an async queue produces. The right time for queues and retries is when the workload demands them; at portfolio scale they would buy nothing and cost legibility. This is the same honesty as Chapter i's admission about the plan being static: the tool matches the demonstrated need.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>Where the type system reaches — and where it stops</h2>
+
+  <p>Types-as-policy has a boundary, and knowing where it lies is part of the lesson. The <code>FinalAnswer.author</code> literal guarantees <em>who may send the last word</em>. It cannot guarantee <em>what the word says</em>. The writer can still emit a final answer with citations that don't support the claim, or with no citations at all, and the type system stays silent. The Pydantic schema sees a well-formed object; it cannot see a well-formed lie.</p>
+
+  <table>
+    <caption>The two layers of enforcement in this project</caption>
+    <thead><tr><th>Layer</th><th>Mechanism</th><th>Enforces</th><th>Cannot enforce</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Types</b></td>
+        <td>Pydantic models, <code>Literal</code> fields, discriminated unions</td>
+        <td>Shape: who may send what, which fields exist, which values a field admits</td>
+        <td>Truth: whether the claims in a well-formed message are supported</td>
+      </tr>
+      <tr>
+        <td><b>Evaluation</b></td>
+        <td>Golden-set comparison, citation-substring checking</td>
+        <td>Truth (approximately): whether answers carry expected evidence</td>
+        <td>Shape: evals run after the fact; a malformed message kills the run before evals see it</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Neither layer is optional, and neither substitutes for the other. Without the type layer, the eval harness would spend its budget crashing on malformed messages instead of measuring answers. Without the eval layer, the type system would certify beautifully structured nonsense. Production multi-agent systems need both, and they need them in this order: <strong>types narrow the space of runs to the well-formed; evals measure quality inside that space.</strong></p>
+
+  <div class="aphorism">
+    Make wrong shapes impossible.<br>
+    Then measure whether the possible shapes are any good.
+  </div>
+
+  <p>There is a third enforcement point worth noticing, hiding in plain sight: <code>TaskBudget</code> in <code>models/messages.py</code>. A budget is a <em>typed field</em> that travels with the task — which means the decision to bound agent effort is not an orchestrator-side convention, it's part of the message contract. An agent that receives a task can see its own leash. That is a small thing, and it is exactly how production systems keep small loops from becoming expensive ones.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — types as policy</h2>
+
+  <div class="exercise">
+    <div class="ex-title">3.7 &ensp;The literal author</div>
+    <p>In <code>models/messages.py</code>, <code>FinalAnswer.author</code> is <code>Literal[AgentName.WRITER]</code>. Describe precisely what happens — at what moment, with what error — if the researcher attempts to construct a <code>FinalAnswer</code>. Then compare with the alternative design (<code>author: AgentName</code> plus a runtime check at dispatch): what two concrete failure modes does the <code>Literal</code> version eliminate?</p>
+    <div class="ex-dim">comprehension &mdash; the point of section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.8 &ensp;The discriminated union</div>
+    <p><code>AgentMessage = Annotated[HandoffMessage | FinalAnswer, Field(discriminator="kind")]</code>. Why is the discriminator field necessary for <em>serialization</em>, not just for readability? Sketch what goes wrong when you dump a <code>FinalAnswer</code> to JSON and re-parse it against an undiscriminated union. (Hint: think about what Pydantic tries, in what order.)</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.9 &ensp;The closed grammar</div>
+    <p>The bus admits exactly two message kinds; the trace schema admits a fixed <code>Literal</code> set of event names. A teammate proposes adding a third message kind — <code>ProgressUpdate</code> — so the UI can show live progress. List every place in the codebase that such an addition <em>forces you to visit</em>. Then argue both sides: is the forced-visit list a bug (the system resists change) or a feature (change is deliberate and total)?</p>
+    <div class="ex-dim">design &mdash; no single right answer; the list must be concrete</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.10 &ensp;One handler per specialist</div>
+    <p>The bus raises on duplicate registration and forbids the orchestrator from registering as a specialist. Suppose instead it allowed <em>multiple</em> handlers per name and dispatched to all of them, fan-in style. What capability would that unlock? What three properties established in this chapter would it quietly destroy?</p>
+    <div class="ex-dim">design &mdash; name the properties, don&rsquo;t gesture at them</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.11 &ensp;Loud dispatch</div>
+    <p><code>dispatch</code> raises <code>AgentError</code> for an unregistered specialist. Consider the production alternative used in queued systems: park the message, retry with backoff, dead-letter after N attempts. Under what workload change would this project be right to adopt that? What should the <code>trace</code> show at each stage of the retry lifecycle so the run stays legible?</p>
+    <div class="ex-dim">design &mdash; section iii, extended</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.12 &ensp;The blind spot</div>
+    <p>The type system cannot tell a true citation from a well-formed lie. Design — on paper, no code — the smallest possible <em>structural</em> check that would catch a citation pointing at a chunk the retrieval pipeline never returned. Where does that check live: in a type, in the writer, in the orchestrator, or in the eval harness? Defend the placement.</p>
+    <div class="ex-dim">design &mdash; connects to P2 chapter ii&rsquo;s citation-substring argument</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.13 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A developer adds a fourth specialist but forgets to register its handler; the orchestrator's static plan routes a step to it. Walk the failure: what raises, where, and what does the trace look like up to that point? (b) Under load, someone replaces <code>InMemoryBus</code> with a Redis-backed queue, keeping the same message types. Which guarantees from this chapter survive the swap unchanged, and which silently change character? Name at least one of each.</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> Types as Policy was set from a close reading of <code>multi_agent/models/messages.py</code>, <code>multi_agent/orchestrator/bus.py</code>, and <code>multi_agent/models/trace.py</code> in the multi-agent-orchestration repository. The chapter's argument — prefer unrepresentable violations over checked ones — applies to every system you will build after this one.</p>
+  <p>Types narrow the space of runs. Evaluation measures what remains. The fleet is disciplined twice, on purpose.</p>
+</footer>
+
+</div>
+</body>
+</html>

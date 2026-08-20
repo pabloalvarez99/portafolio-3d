@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 — The State Is the Machine — Agentic RAG Research — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class02.html">&larr;&nbsp;ii&ensp;Evaluating the loop</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;agentic-rag-research
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project II&ensp;&middot;&ensp;Chapter iii</div>
+  <h1>The State Is the Machine</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">Invariants in one place — a close reading of <code>agentic_rag/agent/state.py</code></p>
+  <div class="epigraph">
+    Two places able to disagree about what a run saw is worse than one place that is merely incomplete.
+    <span class="attrib">— the module docstring, saying the quiet part out loud</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>Seven hundred lines of one idea</h2>
+
+  <p class="lede"><code>state.py</code> is nearly seven hundred lines, and it contains exactly one idea, stated in its first paragraph: <strong>only the <code>record_*</code> methods change a state.</strong> Every invariant a research run depends on — steps never exceed the budget, evidence never repeats a chunk id, a terminal status is set once — is enforced in one file, at the moment of mutation, instead of at every call site that might write a field. This is the same architectural instinct as P3's <code>Literal[AgentName.WRITER]</code>, one level up: the earlier chapter made a bad <em>message</em> unconstructible; this one makes a bad <em>history</em> unrecordable.</p>
+
+  <p>Notice what the state object is <em>not</em>. It is not a bag of fields with public setters. It is not a LangGraph-style dict that any node may scribble into. It is a Pydantic model whose fields are read by everyone and written by a dozen named verbs — <code>record_plan</code>, <code>record_retrieval</code>, <code>record_note</code>, <code>record_critique</code>, <code>record_synthesis</code>, <code>finish</code>. The graph calls verbs; the verbs enforce law; the law lives here and nowhere else. When an invariant breaks, there is one file to read. When an invariant is questioned, there is one file to quote.</p>
+
+  <aside class="margin-note"><span class="mn-tag">review note</span>
+  The tell of a mature state design: every public mutator raises a <em>named</em> exception with a message that explains what the caller should do instead. <code>StepBudgetExceeded</code>'s message ends "the run must answer or refuse." The error text is operational guidance, not just a complaint.
+  </aside>
+
+  <p>The three exceptions deserve to be read as a set, because each guards a different way a run can lie:</p>
+
+  <table>
+    <caption>The three ways a run is stopped from lying</caption>
+    <thead><tr><th>Exception</th><th>Guards against</th><th>What the silent version would look like</th></tr></thead>
+    <tbody>
+      <tr><td><code>StepBudgetExceeded</code></td><td>Recording a step after the global budget is spent</td><td>A trace that shows more work than the budget allowed — the budget becomes decorative</td></tr>
+      <tr><td><code>ToolBudgetExceeded</code></td><td>Calling one tool past its per-tool cap while global steps remain</td><td>A run that starves one tool quietly, or hangs retrying a spent tool forever</td></tr>
+      <tr><td><code>RunAlreadyFinished</code></td><td>Recording anything after a terminal status</td><td>A run that "stopped twice for different reasons" — two truths about one ending</td></tr>
+    </tbody>
+  </table>
+
+  <p>Read the third row twice. A second terminal status would <em>overwrite</em> the first, and the trace would show a run that ended two ways. <code>RunAlreadyFinished</code> exists because the designers understood that the most dangerous lie a state machine can tell is about <em>how it ended</em> — because that is the field every downstream consumer (the API, the eval harness, the metrics) branches on.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>Nothing is stored twice</h2>
+
+  <p>The module's second law: <strong>nothing is stored twice.</strong> A <code>StepRecord</code> carries the chunk ids a step returned — not the passage text. The text lives in <code>evidence</code>, exactly once. The trace records that something happened; it does not carry a second copy of the state. This sounds like tidiness. It is actually a stance on <em>where bugs come from</em>: most state bugs are not wrong values, they are <em>two values that disagree</em>. If passage text existed in both <code>steps</code> and <code>evidence</code>, one would eventually be edited, deduplicated, or truncated without the other, and every consumer would have to decide which copy to believe. One copy, cited by id, means disagreement is unrepresentable.</p>
+
+  <p>The deduplication rule is where the law gets teeth. <code>record_retrieval</code> keeps the <em>first occurrence</em> of each chunk id, and the docstring tells you why in one sentence: "two sub-questions routinely retrieve the same passage, and counting it twice would make thin evidence read as corroborated." That is not a data-structure decision; it is an <em>epistemological</em> one. The critic reads counts. Inflated counts make a weak run look strong. The dedup exists so the critic cannot be flattered by retrieval overlap.</p>
+
+  <p>And the first-occurrence order is not incidental — it <em>is</em> the citation order. <code>[1]</code> in the final report always points at the first thing the run found. A reader of the report is reading the run's history in the order it happened. Presentation and provenance are the same list.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the same instinct in p4</span>
+  RepoMind's <code>terms()</code> returning <code>frozenset</code> and P3's <code>Literal</code> author field are this same instinct at three scales: make the corruption unrepresentable at the smallest unit you control. P2 does it to a whole run's history.
+  </aside>
+
+  <p>There is a subtler dedup one level up, in <code>record_note</code>: a note whose <code>(citation, claim)</code> pair duplicates an existing note is silently skipped — <em>and nothing is traced</em>. The docstring again: "duplicates would inflate every count the critic reads while adding nothing new to answer from." Two different dedups, two different scopes, one purpose: the numbers the critic sees must mean something.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>The trace that refuses to carry a clock</h2>
+
+  <p>Now the decision this chapter exists for. <code>TraceEvent</code> has three fields: <code>offset</code>, <code>event</code>, <code>payload</code>. There is no timestamp. The docstring explains, and the explanation is a small masterpiece of engineering reasoning:</p>
+
+  <p>A run over the free path is deterministic. Two runs of the same question under the same budget therefore produce <strong>byte-identical traces</strong> — which is precisely what lets a test assert on one. Add a wall clock and you introduce the one field that makes every trace of the same run differ from every other; you have destroyed your own test oracle for the sake of metadata you are not using. "Timings belong to the observability layer, which has a request id to bind them to" — when the HTTP route exists, its middleware can timestamp everything it likes, keyed by request id, without polluting the deterministic core.</p>
+
+  <pre><code>class TraceEvent(BaseModel):
+    model_config = ConfigDict(frozen=True)
+    offset: int          # position in the run — an ordinal, not a time
+    event: TraceEventName
+    payload: dict[str, Any]</code></pre>
+
+  <p>The <code>offset</code> earns its keep twice. It is what a streaming client resumes from (the stream route hands <code>subscribe()</code> a callback that queues events; a reconnecting client asks for events after offset <em>n</em>), and it is what a reader cites when pointing at one event out of thirty. One integer, serving both the machine consumer and the human one.</p>
+
+  <p>Notice also what the trace makes <em>reproducible</em>. <code>record_critique</code> traces the whole arithmetic — note counts, grounded counts, keyword overlap, the score, the verdict, the gaps. Not the conclusion: <em>the arithmetic</em>. The docstring: "so the stop decision is reproducible from the trace alone." Given a trace, you can recompute why the loop stopped, and check the critic's work by hand. That is the difference between a log and an audit trail.</p>
+
+  <div class="aphorism">
+    Do not record that the machine decided.<br>
+    Record enough to re-derive the decision.
+  </div>
+
+  <p>And the closing asymmetry, in <code>finish</code>: the <code>stop</code> event is the last event of <em>every</em> run, whatever the outcome — "a run that refused is the one most worth reading later, so the trace is not conditional on success." Success needs no explanation. Failure is exactly where the explanation must be guaranteed.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>The status that does not exist yet</h2>
+
+  <p>One last detail, easy to miss, that tells you who wrote this. <code>ResearchStatus</code> declares five values: <code>RUNNING</code>, <code>DONE</code>, <code>REFUSED</code>, <code>BUDGET_EXHAUSTED</code> — and <code>DEGRADED</code>, which <em>no code path can currently produce</em>. The docstring confesses it directly: declared but not yet produced, reserved for a run that completed around a tool failure, and "no tool on the free path can fail that way."</p>
+
+  <p>Why declare an unreachable value? The docstring answers: "Naming it here rather than adding it later keeps the status set stable for anything that already switches on it." The status set is an API contract — the API layer, the eval harness, and the UI all branch on it. Adding a sixth value later is a breaking change to every <code>match</code> in the fleet; declaring it now, documented as unproduced, lets consumers write their <code>degraded</code> branch today against a value that simply never arrives yet. When the hosted path lands and tools can genuinely degrade, the value activates without a contract change.</p>
+
+  <p>This is the opposite of speculative generality. It is not code written for a future that may not come — no handler, no logic, no dead branch. It is one enum member and an honest paragraph. The cost is a line; the benefit is that a future contract change disappears. The discipline is knowing which of those two things you are doing, and writing the paragraph that proves you know.</p>
+
+  <aside class="margin-note"><span class="mn-tag">compare</span>
+  P1's sparse vector with <code>modifier: none</code> is the same move in a different layer: the slot reserved and named, the limitation confessed in place. The portfolio's signature is not any technique — it is the habit of making the roadmap visible inside the artifact without pretending it works.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the state is the machine</h2>
+
+  <div class="exercise">
+    <div class="ex-title">2.14 &ensp;The single door</div>
+    <p>The module's first law is "only the <code>record_*</code> methods change a state." Pick one invariant from the chapter and trace, concretely, what a caller would have to do to violate it if the fields were publicly writable. Then explain why the current design makes that violation <em>unrepresentable</em> rather than merely <em>checked</em> — and which of the three named exceptions is the closest thing to a check that remains.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.15 &ensp;Two copies</div>
+    <p><code>StepRecord</code> stores chunk ids, not passage text. Describe a specific bug — an actual sequence of edits or queries — that the two-copy design would allow and the one-copy design prevents. Your bug should end with two parts of the system disagreeing about what a run saw, and a consumer forced to choose.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.16 &ensp;No clock</div>
+    <p>Why does a timestamp destroy the test oracle? State the chain of reasoning in three steps, from "free path is deterministic" to "assert on the trace." Then: when the hosted path arrives with nondeterministic LLM calls, what happens to byte-identical traces — and what should the testing strategy become instead?</p>
+    <div class="ex-dim">comprehension &mdash; section iii, extended forward</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.17 &ensp;The silent skip</div>
+    <p>A duplicate <code>(citation, claim)</code> note is skipped <em>without a trace event</em>. Argue both sides: the skip protects the critic's counts (section ii), but an untraced decision is a decision you cannot audit. Is the asymmetry with <code>record_critique</code> ("trace the whole arithmetic") a principled line or an inconsistency? Where exactly do you draw it — which skipped work deserves a trace event and which does not?</p>
+    <div class="ex-dim">design &mdash; no single right answer; the line must be stated as a rule</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.18 &ensp;One listener</div>
+    <p><code>subscribe</code> accepts exactly one listener, and the docstring says a list "would invite an ordering question nobody has an answer for." Unpack that: what is the ordering question, why does it have no answer, and what does this tell you about the intended consumers of a run in progress? Then design the smallest change that would support two observers <em>without</em> answering the ordering question — or argue that no such change exists.</p>
+    <div class="ex-dim">design &mdash; the docstring is the brief</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.19 &ensp;Reserved values</div>
+    <p><code>DEGRADED</code> is declared but unproduced. A reviewer objects: "dead enum members are speculative generality; delete it and add it when the hosted path lands." Write the defense. Your defense must distinguish between reserving a <em>value in a contract</em> and writing <em>code for a hypothetical</em>, and must name the exact consumers whose stability the reservation protects.</p>
+    <div class="ex-dim">design &mdash; section iv; connects to P1's sparse confession</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">2.20 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) Under the hosted path, a tool call is retried by an HTTP client after a timeout — but the tool actually succeeded and its <code>tool_result</code> was recorded. The retry calls <code>record_retrieval</code> again with the same result. Walk through what the state's laws do to that second call: what raises, what dedups silently, and what the trace shows. Is the resulting state correct? (b) A bug in the planner emits an empty sub-question list, and <code>record_plan</code> raises <code>ValueError("a plan needs at least one sub-question")</code> <em>after</em> <code>plan_created</code> was expected by the streaming UI. What does a watching client see, and why is raising here better than adopting an empty plan?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The State Is the Machine was set from a full read of <code>agentic_rag/agent/state.py</code> (694 lines, one idea). Its exceptions, its dedup rules, its clockless trace, and its reserved status were quoted where the code says them better than paraphrase could.</p>
+  <p>A run you cannot re-derive is a run you cannot trust. Record the arithmetic, not the conclusion.</p>
+</footer>
+
+</div>
+</body>
+</html>

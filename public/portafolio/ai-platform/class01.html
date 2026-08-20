@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Edge — AI Platform · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:120px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; }
+  h1.chapter { font-size:32px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; } p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">P5</div>
+  <h1 class="chapter">The Edge</h1>
+  <div class="epigraph-line">
+    Portfolio Series · Project 5 of 5 — <code>ai-platform</code> · v0.1.0 LIVE, hosted at <code>pax-ai-gateway.vercel.app</code><br>
+    The gateway: auth, rate limits, status aggregation, and the discipline of operating AI services
+    <span class="sep"></span>
+  </div>
+
+  <p>The first four projects build intelligence. Project Five asks the uncomfortable follow-up: <em>can you operate it?</em> Not "does the model answer" but "who is allowed to ask, how often, at what size, routed where — and what does the system say about itself when someone looks?" The gateway is where a portfolio stops being a set of demos and starts being a platform, and it is the project whose absence is most visible to a senior reviewer, because every production AI system they have ever run had one and every toy they have rejected did not.</p>
+
+  <div class="aphorism">A demo answers questions. A platform answers for its behavior.</div>
+
+  <h2 id="s1"><span class="secnum">Section 1</span>Authentication that knows what it is</h2>
+
+  <p><code>src/gateway/auth.py</code> is small and exact: <code>configured_api_keys(settings)</code> reads the key set from configuration, and <code>require_api_key</code> is a FastAPI dependency that rejects with a typed 401 — <code>"A valid X-API-Key header is required."</code>, an <code>error_type</code> slug, a request ID — when the header is absent or unknown. The demo key <code>dev-local</code> is documented in the README <em>as a demo key</em>, for local use, never as a real secret; CI runs with empty provider keys and the 401 tests prove the door is actually closed.</p>
+
+  <p>The teaching point is not API keys — it is the shape: auth as a <strong>dependency</strong>, not middleware scattered through handlers. One function, injected where protection is wanted, testable in isolation, and — critically — composable: the rate limiter depends on it, because you cannot meter an identity you have not authenticated.</p>
+
+  <h2 id="s2"><span class="secnum">Section 2</span>Rate limiting as a decision object</h2>
+
+  <p><code>ratelimit.py</code> implements a fixed-window limiter, and its virtue is a type: <code>consume(identity)</code> does not raise or reject — it returns a <code>RateLimitDecision</code>. The decision (allowed or not, remaining, reset) is data; the HTTP translation (a 429 with a typed error) happens at the edge, in <code>enforce_rate_limit</code>, which — note the signature — takes the API key from <code>require_api_key</code> via <code>Depends</code>. Auth first, then metering, then routing. Cross-cutting concerns composed as a dependency chain, each link independently testable.</p>
+
+  <p>Why fixed window and not token bucket or sliding log? Because a fixed window is the limiter you can explain, test, and reset deterministically in CI — and its known flaw (burst at the window edge) is documented rather than hidden. The portfolio pattern again: <strong>a simple mechanism with confessed limits beats a clever mechanism with unexamined ones.</strong></p>
+
+  <h2 id="s3"><span class="secnum">Section 3</span>Status: the three-valued truth</h2>
+
+  <p>The platform status endpoint — <code>GET /v1/platform/status</code> — aggregates the health of every upstream service, and its type is the chapter's centerpiece:</p>
+
+  <pre><code>ServiceCondition = Literal["up", "down", "unconfigured"]</code></pre>
+
+  <p>Two values would have been lazy. <em>Up</em> and <em>down</em> describe services that exist; they say nothing about services that were never wired. The third value, <code>unconfigured</code>, is the honesty the rest of the series taught you to expect: when the gateway has no URL for a service, <code>collect_status</code> says so — it does not probe a void and report "down," conflating "not deployed here" with "deployed and failing." A status page that cannot distinguish absence from failure will eventually page someone at 3 a.m. for a service that was never supposed to exist in that environment.</p>
+
+  <div class="aphorism">"Unconfigured" is not "down." Systems that conflate them page humans for ghosts.</div>
+
+  <p>The probe itself (<code>_probe</code>) propagates the request ID upstream — the observability doctrine from P1 and P5's own middleware, applied at the platform seam: a request entering the gateway keeps its identity through every hop, so a trace tells one story end to end.</p>
+
+  <h2 id="s4"><span class="secnum">Section 4</span>The proxy, and errors with types</h2>
+
+  <p><code>proxy.py</code> routes <code>/v1/rag/*</code> to P1, <code>/v1/research/*</code> to P2, <code>/v1/tasks/*</code> to P3, <code>/v1/code/*</code> to P4 — the whole series behind one door. The detail to copy: <code>upstream_url</code> returns <code>None</code> when a service has no configured address, and the proxy translates that into a typed <code>upstream_unconfigured</code> error rather than a connection failure to nowhere. Every failure that reaches a client carries the series' shared error shape — <code>error</code>, <code>error_type</code>, <code>request_id</code> — so a client can handle platform failures programmatically, and an operator can correlate any of them to a trace.</p>
+
+  <p>Guardrails live at the edge too (<code>guardrails.py</code>): a max body size and a redaction hook — the security doctrine of the master plan ("treat retrieved text as untrusted; bound what enters") enforced where enforcement is cheapest, before a byte reaches an upstream.</p>
+
+  <h2 id="s5"><span class="secnum">Section 5</span>Deployment realism, confessed</h2>
+
+  <p>The deploy story is the honesty story one more time. The gateway's free path is hosted on Vercel; a gateway-only Fly.io config exists — and the git history records, in a commit message, that the Fly path hit a <em>billing block</em> and was documented rather than fake-claimed. <code>/metrics</code> here is live (open GET, process counters) — contrast with P1, where it is declared-only and the docs say so. The Compose profile describes the full P1–P4 fleet as build contexts, and the docs are explicit that this is not an end-to-end CI claim.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">The reviewer's test</span>
+    <p>Ask any platform project: what happens with no upstreams configured? This one answers: the gateway runs, auth and limits work, status reports four honest <code>unconfigured</code>s, and the demo needs nothing but a clone. The free path is the platform, minus the fleet — which is exactly the honest minimum.</p>
+  </div>
+
+  <h2 id="s6"><span class="secnum">Section 6</span>What this project proves about you</h2>
+
+  <p>P5's hiring claim: <em>I can operate what I build.</em> The evidence chain: typed auth with real 401 tests; a limiter whose decisions are data; three-valued status; typed proxy errors; request IDs across hops; a metrics endpoint; a Compose story whose limits are confessed; and a deploy history where even the failures are documented. The five projects together now tell one continuous narrative — retrieve honestly, act under budget, coordinate with policy, read code with its grammar, operate at the edge — and the gateway is the chapter where that narrative acquires an operator.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Six questions on the edge</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.1</span> <span class="ex-dim">— dependency order.</span> The rate limiter depends on <code>require_api_key</code>. What breaks — operationally, not cosmetically — if you meter before authenticating? Name the attack or accident that ordering invites.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.2</span> <span class="ex-dim">— the third value.</span> Design the alerting rule over <code>ServiceCondition</code>: which transitions page a human, which log only, and why does <code>unconfigured → down</code> deserve a different response than <code>up → down</code>?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.3</span> <span class="ex-dim">— window edges.</span> The fixed-window limiter admits bursts at window boundaries. Construct the worst-case request pattern, quantify it (how many requests in how little time, given a limit of N per window), and state whether you'd fix it for this portfolio or document it — and why.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.4</span> <span class="ex-dim">— the demo key.</span> <code>dev-local</code> is documented in a public README. Defend the practice for a portfolio, then define the exact line at which a demo key becomes a real secret — what changes about where it lives and how it's tested?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.5</span> <span class="ex-dim">— typed absence.</span> The proxy returns <code>upstream_unconfigured</code> as a typed error rather than letting a connection fail. List what a client can now do programmatically that it couldn't with a generic 502, and connect this to P2's <code>capability_missing</code> fallback.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 5.6</span> <span class="ex-dim">— the confessed block.</span> The Fly.io deploy hit a billing wall and the commit records it. Why is that commit <em>more</em> valuable to a hiring manager than a working Fly deploy with no story? What does it demonstrate that green CI cannot?</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo</h2>
+
+  <p><code>src/gateway/auth.py</code> and <code>ratelimit.py</code> for the dependency chain; <code>status.py</code> for the three-valued truth; <code>proxy.py</code> for typed absence; the runbook and case study in <code>docs/</code>; the Compose file for the fleet shape; and the git history itself — <code>46f06a1</code> onward — for how to record a blocked deploy honestly.</p>
+
+  <div class="colophon">End of the P5 chapter — and of the series' first arc.<br>Five systems, one discipline: say what is true, in code.</div>
+
+  <div class="nav">
+    <span><a href="../repomind/class01.html">← P4 — Code Is Not Prose</a></span>
+    <span><a href="../index.html">Series index</a></span>
+  </div>
+
+</div>
+</body>
+</html>

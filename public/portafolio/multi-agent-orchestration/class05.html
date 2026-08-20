@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 5 — The Process Reports Itself — Multi-Agent Orchestration — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  header.chapter{padding:64px 0 26px}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:42px;line-height:1.12;font-weight:500;margin:0 0 22px}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:48px 0;padding-left:1.2em}
+  h2{font-size:24px;font-weight:500;margin:56px 0 14px}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:16px;margin-right:10px;vertical-align:2px}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:56px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:40px 0;text-align:center;font-style:italic;font-size:21px;line-height:1.6}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:20px auto}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:24px 0}
+  pre code{background:none;border:none;padding:0}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:20px 22px 12px;margin:20px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .colophon{margin:72px 0 56px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class04.html">&larr;&nbsp;iv&ensp;The loop and the ledger</a>&ensp;&middot;&ensp;<a href="index.html">Project index</a>&ensp;&middot;&ensp;multi-agent-orchestration
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project III&ensp;&middot;&ensp;Chapter v</div>
+  <h1>The Process Reports Itself</h1>
+  <p style="font-style:italic;color:var(--ink-soft);font-size:17px">An editor's-note chapter on the newest growth — <code>mao/metrics.py</code>, 62 lines</p>
+  <div class="epigraph">
+    The trace answers "what happened in this run." The metric answers "what keeps happening in this process." A system that can answer only the first is debuggable; one that answers both is operable.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>Prometheus, without Prometheus</h2>
+
+  <p class="lede">Since Chapter iv was written, the project grew the seam its docs had reserved: <code>metrics.py</code>, sixty-two lines, exposing process-level counters in the Prometheus text format. The first decision is what is <em>not</em> there: no <code>prometheus_client</code> dependency. The exposition format — <code># HELP</code>, <code># TYPE</code>, <code>name{label} value</code> — is rendered by hand with f-strings. That is the free-path rule (Cross-cutting I) applied to observability: the system speaks the industry's wire format without importing the industry's library, because the format is stable, small, and fully testable with string assertions.</p>
+
+  <p>Three counters and a gauge, all "low-cardinality under one lock," as the docstring puts it. Cardinality is the word that matters: <code>mao_tasks_total</code> is labeled by <code>status</code> — a five-value enum — never by task id or agent payload. A metrics endpoint whose labels come from unbounded input is a memory leak with an HTTP interface; this one can never grow past its enum.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The zeros are deliberate</h2>
+
+  <p>One line in <code>render()</code> carries the chapter:</p>
+
+  <pre><code>lines.extend(
+    f'mao_tasks_total{{status="{status.value}"}} {tasks_total[status]}'
+    for status in TaskStatus
+)</code></pre>
+
+  <p>The loop is over <code>TaskStatus</code> — the enum — not over the <code>Counter</code>. Every status is emitted on every render, including the ones with zero occurrences. The naive version iterates the Counter and emits only statuses that have happened — and that version breaks dashboards and alerts in a way you only discover at 3 a.m.: an absent series is not a zero series. An alert on <code>mao_tasks_total{status="degraded"} &gt; 0</code> that never fires because the series <em>doesn't exist yet</em> looks identical to a healthy system right up until it doesn't. Emitting the zeros makes "no degraded tasks yet" and "the metric is gone" distinguishable — the same three-valued discipline as P5's <code>up / down / unconfigured</code>, one layer down.</p>
+
+  <p>And note what is being counted: <em>terminal</em> results, by status, plus completed handoffs. These are exactly the numbers Chapter iv's ledger produces at every exit — the process-level aggregate of the run-level audit. The run keeps its ledger; the process keeps the sum of ledgers. Same data, two altitudes, two consumers: the trace for the reader of one run, the counter for the watcher of all of them.</p>
+
+  <div class="aphorism">
+    Emit the zeros. Bound the labels.<br>
+    The process keeps the sum of ledgers.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Exercises</h2>
+
+  <div class="exercise">
+    <div class="ex-title">3.28 &ensp;Absent versus zero</div>
+    <p>Explain the 3 a.m. failure the enum-loop prevents: the alert, the missing series, the two indistinguishable worlds. Why does iterating the <code>Counter</code> instead of the enum produce it, and what is the general rule for label sets in metrics you intend to alert on?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.29 &ensp;Cardinality discipline</div>
+    <p>Someone proposes adding a <code>task_id</code> label "for drill-down." Quantify what happens to the registry's memory and the exposition size over a month of traffic, and state where drill-down <em>should</em> live instead — which artifact already carries per-run detail, and why moving it into metrics harms both artifacts.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.30 &ensp;Hand-rolled format</div>
+    <p>Defend or attack rendering the Prometheus format by hand instead of depending on <code>prometheus_client</code>. Your answer must name the property that makes it safe here (what would have to change upstream to break this code) and the point at which the dependency becomes the better trade.</p>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Process Reports Itself is an editor's-note chapter: the repository grew after Chapters i–iv were set, and this reads the growth — <code>mao/metrics.py</code> and its middleware wiring — in the same manner. The seam the docs reserved is now live, and it was filled exactly as the earlier chapters predicted: dependency-free, bounded, and testable with strings.</p>
+  <p>The trace tells one run's story. The counter tells all of them. Emit the zeros.</p>
+</footer>
+
+</div>
+</body>
+</html>

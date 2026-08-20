@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluating the Loop — Agentic RAG Research, Chapter 2 · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:110px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; }
+  h1.chapter { font-size:30px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; } p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">P2 · ii</div>
+  <h1 class="chapter">Evaluating the Loop</h1>
+  <div class="epigraph-line">
+    Portfolio Series · Project 2, second chapter — <code>agentic-rag-research</code><br>
+    anchor: <code>src/agentic_rag/evals/</code> and <code>data/eval/golden_research.jsonl</code>, as shipped
+    <span class="sep"></span>
+  </div>
+
+  <p>The first P2 chapter taught the loop and its budget. This one answers the question every loop eventually faces: <em>how do you know it behaves?</em> P1's evals measured retrieval — a function with an input and a ranked output. A research agent is not a function; it is a trajectory. It can reach the right answer wastefully, the wrong answer confidently, or no answer honestly. Evaluating it requires deciding, in advance and in writing, what <em>behaving</em> means. This repository's decision is the lesson, and it is stated in one docstring: <strong>"aggregate free-path control metrics (not research quality)."</strong></p>
+
+  <div class="aphorism">Evaluate behavior before quality. A loop that stops correctly is the foundation; what it says is the house.</div>
+
+  <h2 id="s1"><span class="secnum">Section 1</span>Control metrics versus quality metrics</h2>
+
+  <p>Look at what the runner aggregates in <code>evals/runner.py</code>: mean steps used, citation-count conformance, and a histogram of stop reasons. Look at what it pointedly does <em>not</em> compute: whether the report is good. That omission is doctrinal, and the docstring confesses it. Control metrics are properties of the <em>trajectory</em> — did it stop for the right reason, in the expected number of steps, citing within bounds? They are deterministic, free, and meaningful offline, because the free path's planner, critic, and synthesizer are deterministic. Quality metrics — is the synthesis faithful, is the answer useful — require judged semantics and belong to a hosted tier that this harness deliberately is not.</p>
+
+  <p>The portfolio-level principle: <strong>every system has a layer of behavior you can verify deterministically, and you should name it precisely because it is not the whole truth.</strong> P1's tier-1 measured source hits; P2's control metrics measure the loop's discipline. Both refuse to call themselves quality.</p>
+
+  <h2 id="s2"><span class="secnum">Section 2</span>An expectation is a model, with validators</h2>
+
+  <p>The golden format is where the rigor lives. Each line of <code>golden_research.jsonl</code> is a <code>GoldenCase</code> whose <code>expect</code> block is a pydantic <code>GoldenExpectation</code>:</p>
+
+  <pre><code>{"id": "single-hop-rrf",
+ "category": "answerable_single_hop",
+ "question": "How does reciprocal rank fusion score a document?",
+ "max_steps": 4, "top_k": 5,
+ "expect": {
+   "status": "done",
+   "stop_reason": "evidence_sufficient",
+   "steps_used": 1,
+   "min_citations": 1, "max_citations": 5,
+   "cite_chunk_ids_any": ["hybrid-retrieval-2"],
+   "min_distinct_sources": 1,
+   "gap_kinds_any": []
+ },
+ "why": "…"}</code></pre>
+
+  <p>Read the expectation fields as a checklist of everything a loop can get wrong. <code>status</code> and <code>stop_reason</code> pin the ending. <code>steps_used</code> pins the <em>efficiency</em> — this single-hop question must finish in exactly one step; a loop that retrieves twice for a one-step question fails the case even if the report is perfect. <code>cite_chunk_ids_any</code> pins the evidence to a named chunk — citations must point at the right passage, not merely exist. <code>min_distinct_sources</code> guards against a loop that cites the same document five times and calls it breadth. And <code>why</code> records the case's intent, so a failing case explains itself to the next reader.</p>
+
+  <p>Then the validators — the part almost nobody writes. <code>GoldenExpectation.validate_bounds</code> enforces that an expectation of <code>stop_reason: no_evidence</code> must set <code>max_citations: 0</code>: a run that found no evidence cannot be expected to cite. <code>GoldenCase.validate_evidence_budget</code> keeps the case's own parameters coherent. The dataset is not trusted because it is data; it is <em>validated because it is code-shaped</em>. A golden set that can contradict itself will eventually contradict you — silently, in a metric you trusted.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">The pattern to steal</span>
+    <p>Put validators on your golden sets. The golden set is the court your system stands trial in; if the court can issue contradictory verdicts, every acquittal is suspect. Pydantic models with cross-field validators turn "curated data" into "tested data."</p>
+  </div>
+
+  <h2 id="s3"><span class="secnum">Section 3</span>Categories as a specification of survival</h2>
+
+  <p>The dataset's <code>category</code> field — <code>answerable_single_hop</code> and its siblings — plays the role P1's adversarial golden set played at corpus scale: each category names a failure mode the loop must survive. A single-hop answerable case tests the happy path <em>and</em> the efficiency bound. Multi-hop cases test that the critic's gaps actually steer the next retrieval. Unanswerable cases test that the loop refuses or exhausts honestly instead of confabulating. And cases like <code>single-hop-rerank-fails-open</code> — "what does the pipeline do when the reranker is unavailable?" — test that the agent knows <em>P1's</em> degradation semantics, not just its own: the golden set of the consumer encodes the contract of the dependency.</p>
+
+  <h2 id="s4"><span class="secnum">Section 4</span>The runner: verdicts, not vibes</h2>
+
+  <p><code>evaluate_case</code> runs one golden case and produces a <code>CaseResult</code> whose <code>failures</code> list is built one expectation at a time (<code>_expect_equal</code> per field). Two details carry the production shape. First, a run whose <code>stop_reason</code> is <code>None</code> — a loop that returned without ending — is itself a recorded failure, before any field is compared; the verdict "this trajectory never terminated properly" is data, not an exception swallowed by the harness. Second, the report aggregates <code>stop_reason_counts</code> across the dataset: the distribution of endings is itself a health signal. A release that doubles <code>budget_exhausted</code> frequency while keeping answers correct is a regression with a clean signature, visible without reading a single report.</p>
+
+  <div class="aphorism">The histogram of how your agent ends is the agent's vital signs.</div>
+
+  <h2 id="s5"><span class="secnum">Section 5</span>What this chapter adds to your instincts</h2>
+
+  <p>Across the series, evaluation has now appeared three times: P1's retrieval metrics over paths, P1's tier-2 answer metrics with a confessed uncalibrated judge, and P2's control metrics over trajectories. The general law they triangulate: <strong>metric design follows the system's failure modes, and honesty follows the metric's tier.</strong> For a loop, the first-order failures are behavioral — wrong ending, wrong step count, wrong evidence — so the free tier measures exactly those, and the harness says "control, not quality" on the label. When someone shows you an agent eval, ask which layer it measures and whether it says so.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Seven questions on loop evaluation</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.7</span> <span class="ex-dim">— the doctrinal line.</span> Why are control metrics meaningful offline while quality metrics are not? State the property of the free path that makes this true, and name the exact moment in a hosted future where the line would move.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.8</span> <span class="ex-dim">— the efficiency pin.</span> <code>steps_used: 1</code> is an exact expectation, not a bound. A colleague proposes <code>max_steps_used</code> instead, "to be less brittle." What regression does exact pinning catch that a bound misses, and when would brittleness actually hurt?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.9</span> <span class="ex-dim">— the validator's logic.</span> Why must <code>no_evidence</code> imply <code>max_citations: 0</code>? Write the golden case that would be wrong without this validator, and describe the false signal it would produce.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.10</span> <span class="ex-dim">— citing the right thing.</span> <code>cite_chunk_ids_any</code> anchors citations to a named chunk. Compare this with P1's tier-2 citation_precision, which the repo itself admits "checks the cited document rather than the cited passage." Which is stronger, and what does the comparison tell you about where P1's tier-2 could go?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.11</span> <span class="ex-dim">— the missing ending.</span> A run returns with <code>stop_reason = None</code>. Reconstruct the bug that produces this, and explain why recording it as a case failure beats raising from the harness.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.12</span> <span class="ex-dim">— the distribution as signal.</span> Design the alert on <code>stop_reason_counts</code>: which shift pages someone, which is a ticket, and which is expected variance on a sixty-case dataset? Connect your answer to P1's ADR-0010 statistics.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.13</span> <span class="ex-dim">— a new category.</span> Propose a golden category P2 does not yet have (consider: critic oscillation, evidence contradiction, budget exactly exhausted on the last needed step), with its expectation block written out, field by field.</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo</h2>
+
+  <p><code>src/agentic_rag/evals/models.py</code> — the validators are the chapter in miniature; <code>evals/runner.py</code> for verdict construction and aggregation; <code>data/eval/golden_research.jsonl</code> read slowly, one <code>why</code> at a time; then back to P1's <code>docs/evaluation.md</code> to see the same doctrine at retrieval scale.</p>
+
+  <div class="colophon">End of the P2 second chapter.<br>Name the layer you measure; confess the layer you don't.</div>
+
+  <div class="nav">
+    <span><a href="class01.html">← P2 — Budgets and Traces</a></span>
+    <span><a href="../index.html">Series index</a></span>
+  </div>
+
+</div>
+</body>
+</html>

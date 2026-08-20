@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic RAG Research — Index</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #211d16; --soft: #6b6257;
+    --faint: #a89e8d; --rule: #d9d0bf; --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 16vh 26px 20vh; }
+  .kicker {
+    text-align: center; font-variant: small-caps; letter-spacing: 4px;
+    font-size: 14px; color: var(--faint); margin-bottom: 20px;
+  }
+  h1 { font-size: 38px; font-weight: 500; text-align: center; margin: 0 0 14px; line-height: 1.2; }
+  .sub { text-align: center; font-style: italic; color: var(--soft); font-size: 16.5px; margin-bottom: 12vh; }
+  .sub .sep { display: block; margin: 20px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 20px; }
+  .entry { text-align: center; margin: 0 0 11vh; }
+  .entry .no { font-size: 64px; color: var(--faint); line-height: 1; font-variant-numeric: oldstyle-nums; }
+  .entry h2 { font-size: 24px; font-weight: 500; margin: 10px 0 8px; }
+  .entry h2 a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .entry h2 a:hover { color: var(--accent); }
+  .entry .meta { font-variant: small-caps; letter-spacing: 2.5px; font-size: 13px; color: var(--faint); margin-bottom: 10px; }
+  .entry p { font-size: 16px; color: var(--soft); margin: 0 0 12px; }
+  .entry .links a {
+    font-variant: small-caps; letter-spacing: 2px; font-size: 14px;
+    color: var(--accent); text-decoration: none; margin: 0 10px;
+    border-bottom: 1px dotted var(--rule);
+  }
+  code { font-family: Consolas, monospace; font-size: 0.85em; color: #4a3f2e; }
+  .colophon { text-align: center; font-style: italic; color: var(--soft); font-size: 15.5px; margin-top: 8vh; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">A project-based course · portfolio project 2 of 5</div>
+  <h1>Agentic RAG Research</h1>
+  <div class="sub">
+    Built on the <code>agentic-rag-research</code> repository — the research agent that must stop<br>
+    Plan → retrieve → critique → synthesize, under budgets the state itself enforces.
+    <span class="sep"></span>
+  </div>
+
+  <div class="entry">
+    <div class="no">1</div>
+    <div class="meta">The agent shaped by its limits</div>
+    <h2><a href="class01.html">Budgets and Traces</a></h2>
+    <p>The budget enforced by the state itself, terminal statuses as API contract, and the trace as a product feature — plus the honest 503 seam to P1.</p>
+    <div class="links"><a href="class01.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">2</div>
+    <div class="meta">Control metrics versus quality metrics</div>
+    <h2><a href="class02.html">Evaluating the Loop</a></h2>
+    <p>What you may measure offline and what you may not; exact pins versus bounds; citation-substring checking; the refusal problem.</p>
+    <div class="links"><a href="class02.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">3</div>
+    <div class="meta">Close reading · agent/state.py</div>
+    <h2><a href="class03.html">The State Is the Machine</a></h2>
+    <p>Only <code>record_*</code> mutates; nothing stored twice; the clockless trace as a byte-identical test oracle; the arithmetic recorded, not the conclusion; the status declared before it can be produced.</p>
+    <div class="links"><a href="class03.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">4</div>
+    <div class="meta">Close reading · agent/graph.py</div>
+    <h2><a href="class04.html">The Loop That Must Stop</a></h2>
+    <p>An ordinary <code>while</code> over thin nodes; three independent termination bounds; <code>decide_outcome</code>, where the order of the tests is the policy; only critique may end the loop on success.</p>
+    <div class="links"><a href="class04.html">Read</a></div>
+  </div>
+
+  <div class="colophon">Termination you cannot prove is termination you do not have.</div>
+
+</div>
+</body>
+</html>

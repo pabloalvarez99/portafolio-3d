@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Is Not Prose — RepoMind · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:120px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; }
+  h1.chapter { font-size:32px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; } p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">P4</div>
+  <h1 class="chapter">Code Is Not Prose</h1>
+  <div class="epigraph-line">
+    Portfolio Series · Project 4 of 5 — <code>repomind</code> · v0.1.0 LIVE on <code>main</code> (<code>327a949</code>)<br>
+    Repository Q&amp;A with AST-aware chunking and path:line citations — fixture-driven, free-path evaluated
+    <span class="sep"></span>
+  </div>
+
+  <p>Projects One through Three retrieve and reason over prose. Project Four turns to the corpus a hiring manager actually cares about: <em>source code</em>. And the first lesson of code intelligence is that everything Chapter One of P1 taught about chunking prose is necessary and insufficient — because code has a structure prose only pretends to have.</p>
+
+  <p>A markdown file's sections are a convention; a Python file's definitions are a <em>grammar</em>. Split prose naively and you get bad chunks; split code naively and you get chunks that are not even wrong — half a function signature, a docstring severed from its body, a method cut loose from its class. RepoMind's answer is the subject of this chapter: chunk with the abstract syntax tree, cite with path and line, and evaluate against fixtures small enough to verify by hand.</p>
+
+  <div class="aphorism">For code, the chunk boundary is the grammar boundary.</div>
+
+  <h2 id="s1"><span class="secnum">Section 1</span>The AST chunker</h2>
+
+  <p>Open <code>src/repomind/ingest/chunk_python.py</code>. The core is an <code>ast.NodeVisitor</code> — <code>_DefinitionVisitor</code> — that walks the parsed tree of a Python file and records every definition: classes, functions, async functions. Three design details deserve slow reading.</p>
+
+  <p><strong>Qualified names.</strong> The visitor maintains a stack of enclosing definitions (<code>self._parents</code>) and builds <code>qualname = ".".join((*parents, node.name))</code>. A method is not <code>handle</code>; it is <code>Orchestrator.handle</code>. The qualified name is the code's own heading path — the exact analogue of P1's <code>heading</code> payload field, except that here the document's grammar computes it for you, unambiguously, for free.</p>
+
+  <p><strong>Identity.</strong> <code>chunk_id = "{path}::{qualname}"</code>. Compare P1's <code>uuid5(source_path, chunk_index, content_sha256)</code>. P4's identity is human-meaningful and stable across edits that don't touch the definition — which is the common case. The trade-off is explicit: an AST identity survives content edits (same ID, new text), where P1's content-addressed identity changes on any edit. Neither is universally right; each matches its corpus. Code has names worth keeping; prose does not.</p>
+
+  <p><strong>Line truth.</strong> Every <code>CodeChunk</code> carries <code>start_line</code> and <code>end_line</code> from the AST node itself — not from a splitter's arithmetic. The citation contract of P1 ("name the document, the section, the chunk") sharpens here into "name the file and the lines," and the lines are <em>correct by construction</em> because the parser, not the chunker, owns them.</p>
+
+  <h2 id="s2"><span class="secnum">Section 2</span>The walk that respects the repo</h2>
+
+  <p><code>ingest/walk.py</code> answers a question most code-RAG demos never ask: <em>which files are even in the corpus?</em> A repository is not a directory tree; it is a directory tree minus everything its own <code>.gitignore</code> files exclude — and those excludes are <strong>hierarchical</strong>: a nested <code>.gitignore</code> in a subdirectory changes the rules below it. The walk loads an ignore spec per directory (<code>_IgnoreScope</code>, <code>_load_ignore_spec</code>) and applies the stacked scopes as it descends. Index the ignored files and you index <code>node_modules</code>, build artifacts, and vendored junk — your retrieval drowns in files the repo's own authors told you not to read.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">The series rhyme</span>
+    <p>P1 normalized <code>source_path</code> because identity strings are a contract. P4 respects <code>.gitignore</code> because corpus membership is a contract. Same lesson, new corpus: <strong>ingest is where the system's idea of "what exists" is defined</strong> — define it the way the source of truth defines it.</p>
+  </div>
+
+  <h2 id="s3"><span class="secnum">Section 3</span>Fixtures, then dogfood</h2>
+
+  <p>The evaluation story has two tiers of realism, and the order matters. First, <code>fixtures/mini_repo/</code> — a tiny hand-built repository where the correct answer to every golden question (<code>data/eval/code_questions.jsonl</code>) can be verified by a human in seconds: "where is X defined?" has one right answer, and the harness checks the returned <code>path:start_line</code> against it. Small fixtures make evals <em>legible</em>; you can hold the whole expected-answer set in your head.</p>
+
+  <p>Then the dogfood: <code>fixtures/production_rag/</code> holds a catalog snapshot of Project One's real source tree, and <code>evals/dogfood.py</code> runs questions against it (<code>dogfood_questions.jsonl</code>). The series eats its own cooking — the code-intelligence tool is evaluated on the flagship's actual codebase. This is the mature version of P1's "nine documents lie" lesson: the mini fixture proves correctness; the dogfood fixture proves the approach survives contact with a real, messy, grown repository.</p>
+
+  <h2 id="s4"><span class="secnum">Section 4</span>The query surface</h2>
+
+  <p>The answer path (<code>answer/service.py</code>) retrieves symbol and text chunks from the in-memory index (<code>index/memory.py</code>) and composes answers whose citations are path:line spans — the shared series citation object, with P4 filling the <code>start_line</code>/<code>end_line</code> fields that P1 and P2 leave null. The surface is deliberately triple, matching the fleet's conventions: <code>POST /v1/code/ask</code> for the API, a CLI (<code>python -m repomind</code>), and a free-path ask console in the UI (<code>GET /v1/code/symbols</code> exposes the symbol inventory directly). One service, three doors, and a catalog endpoint that lets a reviewer see the index's contents without asking a single question.</p>
+
+  <div class="aphorism">A citation without line numbers is a gesture. A citation with them is a verification.</div>
+
+  <h2 id="s5"><span class="secnum">Section 5</span>What this project proves about you</h2>
+
+  <p>Each project in the series exists to make one hiring claim credible. P4's claim: <em>I can build retrieval over structured artifacts, not just text.</em> The evidence chain a reviewer can run: read the visitor (grammar-aware chunking), read the walk (corpus discipline), run the golden questions on the mini repo (correctness you can eyeball), then the dogfood goldens (realism). Note what is absent and correctly absent: no embeddings are required for the free path to be meaningful — symbol identity and line truth carry the demo. When the hosted path arrives, it will arrive as a better ranking over chunks whose boundaries were already right.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Six questions on code intelligence</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.1</span> <span class="ex-dim">— identity philosophies.</span> P1 derives identity from content hash; P4 derives it from <code>path::qualname</code>. For each, describe the edit that silently breaks it (P1's orphan storm had a name; what is P4's?), and argue which philosophy fits a corpus whose items have stable human-meaningful names.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.2</span> <span class="ex-dim">— the grammar boundary.</span> A 400-line function exceeds any reasonable chunk budget. The AST gives you the boundary but not the size. Propose two strategies for oversized definitions and argue which preserves the property that line citations stay correct by construction.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.3</span> <span class="ex-dim">— the walk.</span> Why is hierarchical <code>.gitignore</code> handling a correctness feature rather than a politeness? Describe the concrete retrieval failure that flat, root-only ignore handling produces on a monorepo.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.4</span> <span class="ex-dim">— fixture versus dogfood.</span> The mini fixture is fully verifiable; the dogfood snapshot is realistic but heavier to maintain. What rots in the dogfood fixture as P1 evolves, and what maintenance discipline keeps it honest without a full re-vendor every sprint?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.5</span> <span class="ex-dim">— beyond definitions.</span> Imports, module-level constants, and comments are not definitions, so the visitor never chunks them. A user asks "what does this repo's license say?" or "where is the DB connection string constant?" Which of the two survives the current chunker, and what minimal addition to the chunk contract covers the other?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.6</span> <span class="ex-dim">— path validation.</span> The hosted API rejects <code>repo_id=production_rag</code> because the pattern is <code>^[a-z0-9-]+$</code>. Is this a bug or a boundary? Argue from the catalog's role, and state the general principle about identifiers crossing trust boundaries.</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo</h2>
+
+  <p><code>src/repomind/ingest/chunk_python.py</code> — read the visitor until the qualname stack is obvious; <code>ingest/walk.py</code> for the ignore scopes; <code>fixtures/mini_repo/</code> with <code>data/eval/code_questions.jsonl</code> side by side; <code>evals/dogfood.py</code> and the <code>production_rag</code> snapshot for the dogfood pattern; <code>docs/</code> for the SHIP, architecture, and case-study records.</p>
+
+  <div class="colophon">End of the P4 chapter.<br>The grammar already chunked your code. You only had to listen.</div>
+
+  <div class="nav">
+    <span><a href="../multi-agent-orchestration/class01.html">← P3 — Handoffs</a></span>
+    <span><a href="../ai-platform/class01.html">P5 — The Edge →</a></span>
+  </div>
+
+</div>
+</body>
+</html>

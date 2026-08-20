@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgets and Traces — Agentic RAG Research · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:120px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; }
+  h1.chapter { font-size:32px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; }
+  p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">P2</div>
+  <h1 class="chapter">Budgets and Traces</h1>
+  <div class="epigraph-line">
+    Portfolio Series · Project 2 of 5 — <code>agentic-rag-research</code> · v0.1.0 LIVE on <code>main</code><br>
+    The research agent that must stop: plan → retrieve → critique → synthesize, under a hard step budget
+    <span class="sep"></span>
+  </div>
+
+  <p>Project One answered questions from a fixed corpus. Project Two asks a harder question: what happens when the system must <em>decide how much work to do</em>? A research agent is a loop — plan the question into sub-questions, retrieve evidence, critique what was found, retrieve again if there are gaps, synthesize a report. Every tutorial agent is this loop with an LLM inside and a prayer outside. The prayer is that the loop will stop.</p>
+
+  <p>This repository — <code>agentic-rag-research</code>, live at v0.1.0 — is built on the opposite premise: <strong>the loop's stopping is not emergent behavior; it is engineered state.</strong> The chapter reads the repo as built and extracts the two ideas that make an agent production-shaped rather than demo-shaped: budgets and traces.</p>
+
+  <div class="aphorism">An agent without a budget is a while-loop with an invoice.</div>
+
+  <h2 id="s1"><span class="secnum">Section 1</span>The state is the agent</h2>
+
+  <p>Open <code>src/agentic_rag/agent/state.py</code> and you find the design's center of gravity: a pydantic <code>ResearchState</code> that owns the question, the plan, the evidence notes, the step count, the terminal status, and the trace. The state is not a bag passed between functions; it is a guarded object. Mutations go through methods — <code>record_plan</code>, <code>record_tool_call</code>, <code>record_retrieval</code> — and every mutation passes through <code>_require_running</code>, which raises <code>RunAlreadyFinished</code> if the run is over. The budget is enforced the same way: <code>StepBudgetExceeded</code> is a <code>RuntimeError</code> raised by the state itself when a step would exceed <code>max_steps</code>.</p>
+
+  <p>That placement is the lesson. The budget is not checked by the loop driver when it remembers to; it is enforced by the object that would have to be corrupted for the budget to be violated. Derived properties — <code>steps_taken</code>, <code>budget_remaining</code>, <code>budget_spent</code>, <code>is_finished</code> — are computed from one source of truth, so no node can drift out of sync with the count.</p>
+
+  <h2 id="s2"><span class="secnum">Section 2</span>Terminal statuses are an API contract</h2>
+
+  <p>The <code>ResearchStatus</code> enum — <code>running | done | refused | budget_exhausted | degraded</code> — with an <code>is_terminal</code> predicate, is the system's honesty surface. <code>decide_outcome</code> in <code>agent/graph.py</code> maps the final state to one of these, and <code>budget_exhausted</code> carries the reason string <code>"budget_spent"</code>. The client is never told "here is your report" when the truth is "here is what we found before the meter ran out" — <code>finish_node</code> marks the synthesis as <code>partial</code> when the status is budget-exhausted.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Compare the fleet</span>
+    <p>This is the same philosophy you met in P1's graph-level refusal and P1's hybrid-abort: <strong>degradation is a named state, never a silent omission.</strong> Across the series, every system that can fail partially has a status vocabulary for saying so. Learn to expect it: when you review any agent system, the first question is "what are the terminal statuses, and can the API express 'I ran out of budget'?"</p>
+  </div>
+
+  <h2 id="s3"><span class="secnum">Section 3</span>The loop, node by node</h2>
+
+  <p>The graph in <code>agent/graph.py</code> is deliberately plain: <code>plan_node</code> splits the question into sub-questions; <code>retrieve_node</code> calls the retrieval tool once per sub-question; <code>critique_node</code> scores coverage; <code>search_notes_node</code> is an optional second tool that re-searches already-gathered notes; <code>finish_node</code> synthesizes. The driver, <code>run_research</code>, iterates plan → retrieve → critique until the critic declares sufficiency or the budget is spent.</p>
+
+  <p>The critic deserves a read (<code>agent/critic.py</code>). The free-path <code>Critique</code> is computed, not prompted: <code>_covered_terms</code> diffs the question's terms against the evidence's terms, and sufficiency is a threshold over notes and coverage, with named <code>Gap</code> objects describing what is missing. Two things to notice. First, the critic emits <em>gaps</em>, not vibes — the loop's next retrieval is aimed at a named deficit. Second, the whole loop is deterministic offline: no LLM is required to plan, critique, or synthesize, which is what makes the CI story and the teaching story possible. Hosted intelligence, when added, slots behind the same node boundaries.</p>
+
+  <h2 id="s4"><span class="secnum">Section 4</span>The trace is a product feature</h2>
+
+  <p>Every state mutation appends a <code>TraceEvent</code> — plan created, tool call, tool result, critique, stop — and the API returns the trace alongside the report. The UI (<code>api/ui.py</code>) renders that trace as a timeline: the free-path demo literally shows the loop thinking, step by step, with its budget ticking down.</p>
+
+  <div class="aphorism">A trace you return is a debug tool. A trace you render is a hiring signal.</div>
+
+  <p>The discipline underneath: the trace is produced by the state, not by logging sprinkled across nodes. There is exactly one writer of history, and it is the same object that enforces the budget — so the trace cannot lie about what the state believed happened. When you build your own agents, copy that coupling: the authority over <em>what happened</em> and the authority over <em>what is allowed</em> should live in the same place.</p>
+
+  <h2 id="s5"><span class="secnum">Section 5</span>The retriever seam, and the honest 503</h2>
+
+  <p>The retrieval tool sits behind a port: a deterministic fake over a local corpus by default, and an optional HTTP client (<code>tools/http_p1.py</code>) that delegates retrieval to Project One's <code>/v1/query</code> when <code>PRODUCTION_RAG_URL</code> is set. The seam's manners are the portfolio's manners: when P1 is absent or lacks a capability, the call returns a typed 503 (<code>capability_missing</code>) and the system falls back to the fake — loudly, in the trace, not silently in the logs.</p>
+
+  <p>This is the series' runtime-link doctrine from the master plan made real: optional wiring, never a hard requirement; typed failure, never an empty result that looks like success.</p>
+
+  <h2 id="s6"><span class="secnum">Section 6</span>Evaluation: what do you measure on a loop?</h2>
+
+  <p>P1 measured retrieval; a research loop needs different instruments. The eval harness (<code>evals/run.py</code>, <code>runner.py</code>) scores, over <code>golden_research.jsonl</code>: steps used, citation presence, and — the metric that only exists because the status contract exists — <strong>stop-reason correctness</strong>: did the run end <code>done</code> when evidence was sufficient, and <code>budget_exhausted</code> only when it truly wasn't? You cannot evaluate an agent's efficiency without a vocabulary for its endings. Contract first, metric second.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Six questions on budgets and traces</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.1</span> <span class="ex-dim">— enforcement placement.</span> Why is <code>StepBudgetExceeded</code> raised by the state object rather than checked by the loop driver? What class of bug does this make impossible, and what does it cost in testability?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.2</span> <span class="ex-dim">— terminal honesty.</span> A run gathers weak evidence and exhausts its budget. The API could return the partial synthesis with status <code>done</code> — one word changed, nobody's dashboard moves. Construct the argument for <code>budget_exhausted</code> + <code>partial: true</code> as if defending it to a PM who wants the friendlier behavior.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.3</span> <span class="ex-dim">— the critic's gaps.</span> The free-path critic is lexical: term coverage plus thresholds. Name two question shapes where this critic declares sufficiency too early, and one where it never declares sufficiency. Does the budget make the second case safe? What metric in the eval harness would catch the first?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.4</span> <span class="ex-dim">— the seam.</span> When P1 is unreachable, the system falls back to the fake retriever. Argue both sides: is this graceful degradation or a honesty hazard? Where must the fallback be recorded to be acceptable?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.5</span> <span class="ex-dim">— trace as audit.</span> The trace and the budget share one writer. A teammate proposes emitting trace events via the logger instead, "for flexibility." What invariant does that break, and what failure story from Chapter One (P1) does it rhyme with?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 2.6</span> <span class="ex-dim">— budgets beyond steps.</span> The step budget caps tool calls. Name two other axes along which a research agent can run away (think cost, time, evidence volume), and sketch how each would live in <code>ResearchState</code> without duplicating the enforcement logic.</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo</h2>
+
+  <p><code>src/agentic_rag/agent/state.py</code> until you can name every guard; <code>agent/graph.py</code> for <code>decide_outcome</code>; <code>agent/critic.py</code> for the lexical critique; <code>tools/http_p1.py</code> for the seam; <code>docs/architecture.md</code> and the ADRs for the design record; <code>data/eval/golden_research.jsonl</code> for what a golden task looks like when the unit of work is a loop, not a lookup.</p>
+
+  <div class="colophon">End of the P2 chapter.<br>The loop must stop; the trace must show it stopped.</div>
+
+  <div class="nav">
+    <span><a href="../index.html">← Series index</a></span>
+    <span><a href="../multi-agent-orchestration/class01.html">P3 — Handoffs →</a></span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross III — The Test Oracles — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  header.chapter{padding:64px 0 26px}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:42px;line-height:1.12;font-weight:500;margin:0 0 22px}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:48px 0;padding-left:1.2em}
+  h2{font-size:24px;font-weight:500;margin:56px 0 14px}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:16px;margin-right:10px;vertical-align:2px}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:56px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:40px 0;text-align:center;font-style:italic;font-size:21px;line-height:1.6}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:20px auto}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:24px 0}
+  pre code{background:none;border:none;padding:0}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  table{width:100%;border-collapse:collapse;margin:28px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:20px 22px 12px;margin:20px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .colophon{margin:72px 0 56px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class02.html">&larr;&nbsp;ii&ensp;The error vocabulary</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;cross-cutting
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Cross-cutting&ensp;&middot;&ensp;Chapter iii</div>
+  <h1>The Test Oracles</h1>
+  <div class="epigraph">
+    Remove every source of incidental variation, and the whole artifact becomes assertable. What remains is signal.
+    <span class="attrib">— the strategy this portfolio tests by</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The strategy</h2>
+
+  <p class="lede">Most test suites assert on fragments: a status here, a substring there. This portfolio's suites assert on <em>whole artifacts</em> — an entire trace, an entire walk, an entire decision table — because each project first did the harder work of making its artifacts deterministic. The oracle is not the test; the oracle is the property that makes the test possible. One per project:</p>
+
+  <table>
+    <caption>Five oracles, one per project</caption>
+    <thead><tr><th>Project</th><th>The determinism</th><th>The assertion it unlocks</th></tr></thead>
+    <tbody>
+      <tr><td><b>P1</b></td><td>Fake embedder: same text, same vector, every run</td><td>End-to-end ingest asserts on stored payloads, offline</td></tr>
+      <tr><td><b>P2</b></td><td>Clockless trace: ordinal offsets, no timestamps</td><td>Two runs of one question produce byte-identical traces — assert on all of it</td></tr>
+      <tr><td><b>P3</b></td><td>Contiguous sequence numbers; injected <code>clock_ns</code>; pure policy</td><td>The ledger itself is assertable; the policy is a truth table</td></tr>
+      <tr><td><b>P4</b></td><td>Sorted walk, POSIX paths, verbatim slices</td><td>The index is reproducible; <code>path:line</code> pins are stable ground truth</td></tr>
+      <tr><td><b>P5</b></td><td>Injected clock in the limiter; decision objects</td><td>Window boundaries tested without <code>sleep</code>; no HTTP stack needed</td></tr>
+    </tbody>
+  </table>
+
+  <p>Read the pattern: each project <em>removed</em> something — wall clocks, enumeration order, the network — and the removal, not any testing cleverness, is what made the strong assertion cheap. The tests are short because the systems are honest.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The cost, honestly</h2>
+
+  <p>The strategy has a price, and the course does not hide it. Deterministic artifacts resist change: add a trace event and every pinned trace in the suite must be regenerated; reorder a walk and fixture indexes shift. A brittle oracle punishes refactoring exactly as much as it punishes regression, and teams under pressure respond by weakening the assertion — the slow drift from <em>byte-identical</em> to <em>contains the substring</em>.</p>
+
+  <p>The portfolio's answer is the two-tier shape you saw in P1 and P2: strong oracles on the free path, where determinism is total; statistical and contract-level checks on the hosted path, where it is not. The oracle is matched to the layer. Demand byte-identity where you control everything, and demand something weaker — but explicit — where you do not.</p>
+
+  <div class="aphorism">
+    Determinism first, assertions second.<br>
+    Match the oracle to the layer.<br>
+    A test that cannot survive a refactor becomes a comment.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Exercises</h2>
+
+  <div class="exercise">
+    <div class="ex-title">C3.1 &ensp;The inventory</div>
+    <p>For each project, name the incidental variation it removed and the assertion the removal unlocked. Which of the five removals would be hardest to retrofit into an existing system, and why?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C3.2 &ensp;The boundary test</div>
+    <p>P5 tests the exact instant a rate-limit window expires, with no <code>sleep</code>. Write the test: the injected clock's sequence of values, the calls, the expected decisions. What does the same test look like — cost, flakiness, CI time — without clock injection?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C3.3 &ensp;The drift</div>
+    <p>A teammate, bitten by a pinned trace twice in one sprint, proposes replacing byte-identity with "assert the trace contains a <code>stop</code> event." Enumerate what the suite stops catching, in order of how much it would hurt to learn from production instead.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C3.4 &ensp;The hosted tier</div>
+    <p>P2's Chapter iv asked what happens to byte-identical traces when the critic becomes a nondeterministic LLM. Answer it now as a testing-strategy design: what do you pin (structure? event counts? terminal status?), what do you measure statistically, and what do you stop asserting entirely?</p>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Test Oracles is the third and last cross-cutting chapter, consolidating the testing philosophy threaded through every project chapter. Together with The Free Path and The Error Vocabulary, it completes the series: twenty project chapters, three cross-cutting ones, one discipline — say what is true, in code, and arrange the code so that truth is checkable.</p>
+  <p>Remove the variation. Assert the artifact. Match the oracle to the layer.</p>
+</footer>
+
+</div>
+</body>
+</html>

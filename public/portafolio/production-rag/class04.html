@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter Four — Qdrant Operations · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:130px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; font-variant-numeric:oldstyle-nums; }
+  h1.chapter { font-size:32px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; } p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">4</div>
+  <h1 class="chapter">Qdrant Operations</h1>
+  <div class="epigraph-line">
+    Production RAG Engineering · Chapter Four of the P1 series<br>
+    anchor: <code>retrieval/store.py</code> and the <code>qdrant:</code> block of <code>configs/default.yaml</code>, as shipped
+    <span class="sep"></span>
+  </div>
+
+  <p>Chapter Two warned you not to treat retrieval problems as database problems. This chapter is the other half of that warning: once the geometry is sound, the database <em>is</em> the system — and the engineers who know what their vector store is actually doing are the ones whose latency budgets and recall numbers survive production. The good news is that your repository's store layer is small, explicit, and unusually honest. One file, <code>src/production_rag/retrieval/store.py</code>, plus one config block. We read both.</p>
+
+  <h2 id="s41"><span class="secnum">Section 4.1</span>ensure_collection: the schema gate that fails closed</h2>
+
+  <p><code>ensure_collection</code> is idempotent by design — safe to call at every startup — but idempotent does not mean permissive. When the collection already exists, the store <em>asserts</em> its expectations: <code>_assert_vector_size</code> checks the dense dimension, <code>_assert_sparse_declared</code> checks the M2 sparse slot, and any drift raises <code>CollectionMismatchError</code> — with a message that does not just name the mismatch but prescribes the remedy: re-run ingest with <code>--recreate-collection</code>.</p>
+
+  <p>This is the fail-closed philosophy from Chapter Three applied to schema. The alternative — "collection exists, carry on" — would let a 1536-dim embedder write into a 32-dim collection, or a hybrid retriever query a sparse vector that was never declared, and both failures would surface far away from their cause, as nonsense recall or as a driver error mid-request. The gate converts silent corruption into a loud, actionable error at startup, where it belongs.</p>
+
+  <div class="aphorism">A schema gate that fails at startup is a bug report you write to yourself, in advance.</div>
+
+  <h2 id="s42"><span class="secnum">Section 4.2</span>HNSW: what "approximate" actually costs</h2>
+
+  <p>Nearest-neighbor search over a large collection is never the naive scan it feels like at nine documents. Qdrant indexes dense vectors with HNSW — a navigable graph where a query walks from coarse layers to fine ones, visiting a fraction of the points and accepting a small probability of missing a true neighbor. The config block names the three knobs and, tellingly, explains one of them:</p>
+
+  <pre><code>hnsw:
+  m: 16                      # graph degree — memory and build cost vs connectivity
+  ef_construct: 128          # build-time breadth — index quality
+  full_scan_threshold: 10000 # below this, brute force is faster than HNSW
+search:
+  hnsw_ef: 128               # search-time breadth; raise for recall, costs latency</code></pre>
+
+  <p>Read <code>full_scan_threshold</code> as the system's self-knowledge: below ten thousand points, exact brute-force search is faster than maintaining and walking a graph — so your entire three-thousand-doc corpus runs <em>exact</em> search, and the HNSW parameters are rehearsal for scale, not current behavior. The recall-versus-latency trade lives in <code>hnsw_ef</code> at query time: wider search, better recall, more latency. The eval-honest way to tune it is to measure recall against brute force (available below the threshold, or on a sample) and pick the smallest ef that holds recall flat — a number you can defend, not a default you inherited.</p>
+
+  <h2 id="s43"><span class="secnum">Section 4.3</span>Payload indexes and the discipline of small responses</h2>
+
+  <p>Three payload fields get keyword indexes — <code>doc_id</code>, <code>source</code>, <code>tags</code> — created by <code>_create_payload_indexes</code> at collection setup, with the config comment stating the reason plainly: so filters stay O(log n) instead of scanning payloads. The filter <em>surface</em> is declared in config but deliberately not wired to any endpoint yet — a request with <code>filters</code> gets a 422, which the config file itself confesses ("read by NOTHING" appears elsewhere in the same file). Indexes exist before the feature because retrofitting an index onto a large collection is a build operation; adding one at creation time is free. Payload-first design, one layer down.</p>
+
+  <p>The companion discipline is in the search signatures: <code>with_payload: Sequence[str] | None</code>. Naming the fields you need keeps responses small "on a corpus whose payload carries the full chunk text" — the docstring says exactly this. Every query that fetches all fields by default is paying network and parse costs for text it will never read.</p>
+
+  <h2 id="s44"><span class="secnum">Section 4.4</span>The sparse vector, from the store's side</h2>
+
+  <p>Chapter Three taught BM25 from the encoder's side; the store completes the picture. A sparse vector has no <code>size</code> — it is index/value pairs, only the terms present in the chunk. The modifier is <code>none</code>, and the config carries a corrected confession: an earlier revision said <code>idf</code>, which would have applied IDF a second time and squared rare terms "far beyond what BM25 says." The query side matches: the sparse query vector carries 1.0 per distinct term, so the dot product <em>is</em> the BM25 score, with nothing reweighted by the database.</p>
+
+  <p>And one graceful edge: <code>search_sparse</code> on an empty query vector — every term a stopword — logs <code>sparse_query_empty</code> and returns nothing. "An empty sparse query is a legitimate outcome, not an error; the dense branch still has something to say." Distinguish that from the hybrid-mode abort on a missing sparse <em>vector slot</em>: an absent capability fails closed; an empty result within a working capability is just an honest zero.</p>
+
+  <h2 id="s45"><span class="secnum">Section 4.5</span>existing_point_ids: where the cost gate actually lives</h2>
+
+  <p>Chapter One promised hash-gating; here is its mechanism. Before embedding, incremental ingest asks the store <code>existing_point_ids(candidate_ids)</code>. Because point IDs are content-addressed, a hit means <em>this exact text was already embedded by a previous run</em> — the expensive call is skipped entirely. Two implementation details make it production-grade rather than illustrative: the lookup is <strong>batched</strong> (<code>_batched(point_ids, self._batch)</code>), and it retrieves <code>with_payload=False, with_vectors=False</code> — an existence check that moves no data it doesn't need. The cheapest embedding call is the one you never make; the second cheapest is the existence check that touches neither vectors nor payload.</p>
+
+  <h2 id="s46"><span class="secnum">Section 4.6</span>Consistency, counts, and assertions that mean something</h2>
+
+  <p>Three small settings with outsized consequences:</p>
+
+  <ul>
+    <li><code>write_consistency: wait</code> — ingest blocks until the write is applied, "so a smoke test right after ingest cannot read a half-built index." Read-after-write consistency is a test-correctness property, not a nicety.</li>
+    <li><code>count(exact=True)</code> — the exact point count exists "so a post-ingest assertion means something." Chapter One's "nine docs, ~66 chunks, no surprises" becomes an automated claim.</li>
+    <li><code>on_disk_payload: true</code> — payloads live on disk, keeping RAM for the vector index. A capacity decision made once, in config, with the trade-off named.</li>
+  </ul>
+
+  <h2 id="s47"><span class="secnum">Section 4.7</span>The store behind a protocol</h2>
+
+  <p>Finally, the seam that makes everything above testable: <code>VectorStore</code> and <code>SearchableVectorStore</code> are protocols, and <code>InMemoryVectorStore</code> implements them for the offline suite. The retriever, the pipeline, and most of the ~683 tests never know Qdrant exists; the two integration files that do are gated behind <code>RUN_QDRANT_TESTS=1</code>. This is the fake-embedder argument from Chapter One at the database layer: the system's logic is semantics-agnostic about its store, so the store's behavior is tested against a real Qdrant deliberately, occasionally, and the logic is tested constantly, free.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Eight questions on operations</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.1</span> <span class="ex-dim">— the gate's prescription.</span> <code>CollectionMismatchError</code> names the remedy (<code>--recreate-collection</code>) in its message. Why does a good error prescribe, and what would the lazy alternative ("schema mismatch") cost the on-call engineer who meets it at 3 a.m.?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.2</span> <span class="ex-dim">— below the threshold.</span> Your corpus is 3,069 docs; <code>full_scan_threshold</code> is 10,000. Is the HNSW config currently dead weight, rehearsal, or documentation? What experiment would you run when the corpus crosses the threshold, and against what baseline?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.3</span> <span class="ex-dim">— the confessed modifier.</span> The config admits an earlier wrong claim about <code>modifier: idf</code>. Compute the direction of the bug: with IDF applied twice, which queries degrade most — rare-term or common-term — and why does the double application <em>square</em> the term's weight?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.4</span> <span class="ex-dim">— indexes before features.</span> Payload indexes exist for a filters feature that returns 422. Defend building the index now (cost argument), and state the risk of the reverse order at 100k points.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.5</span> <span class="ex-dim">— the existence check.</span> <code>existing_point_ids</code> retrieves with no payload and no vectors. Estimate the bytes saved per skipped chunk versus a naive <code>retrieve(ids)</code> at 1536 dims plus full text payload, and explain why the batch loop exists at all.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.6</span> <span class="ex-dim">— empty versus absent.</span> Classify: empty sparse query, missing sparse slot, unreachable Qdrant, dimension drift — which fail open, which fail closed, which raise? State the rule that predicts the repo's choice in each case.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.7</span> <span class="ex-dim">— wait or not.</span> <code>write_consistency: wait</code> slows ingest. What exactly breaks in the test suite without it, and under what deployment shape would you consider relaxing it — with what compensating assertion?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 4.8</span> <span class="ex-dim">— the protocol boundary.</span> Which behaviors of Qdrant are <em>not</em> captured by the <code>VectorStore</code> protocol and therefore only tested under <code>RUN_QDRANT_TESTS=1</code>? Name two and explain why a protocol can never cover them.</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo and beyond</h2>
+
+  <p><code>src/production_rag/retrieval/store.py</code> entire — it is short enough to read and dense enough to repay it; the <code>qdrant:</code> block of <code>configs/default.yaml</code>, including its confessions; ADR-0001 for the hybrid-in-Qdrant decision; and the Qdrant documentation's HNSW and filtering sections, now readable as specifications of behavior you have actually configured.</p>
+
+  <div class="colophon">End of Chapter Four.<br>The store is small, explicit, and confessed — read it like a contract.</div>
+
+  <div class="nav">
+    <span><a href="class03.html">← Chapter Three</a></span>
+    <span><a href="index.html">P1 index</a></span>
+  </div>
+
+</div>
+</body>
+</html>

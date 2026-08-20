@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Production RAG Engineering — Index</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #211d16; --soft: #6b6257;
+    --faint: #a89e8d; --rule: #d9d0bf; --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 16vh 26px 20vh; }
+  .kicker {
+    text-align: center; font-variant: small-caps; letter-spacing: 4px;
+    font-size: 14px; color: var(--faint); margin-bottom: 20px;
+  }
+  h1 { font-size: 38px; font-weight: 500; text-align: center; margin: 0 0 14px; line-height: 1.2; }
+  .sub { text-align: center; font-style: italic; color: var(--soft); font-size: 16.5px; margin-bottom: 12vh; }
+  .sub .sep { display: block; margin: 20px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 20px; }
+  .entry { text-align: center; margin: 0 0 11vh; }
+  .entry .no { font-size: 64px; color: var(--faint); line-height: 1; font-variant-numeric: oldstyle-nums; }
+  .entry h2 { font-size: 24px; font-weight: 500; margin: 10px 0 8px; }
+  .entry h2 a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .entry h2 a:hover { color: var(--accent); }
+  .entry .meta { font-variant: small-caps; letter-spacing: 2.5px; font-size: 13px; color: var(--faint); margin-bottom: 10px; }
+  .entry p { font-size: 16px; color: var(--soft); margin: 0 0 12px; }
+  .entry .links a {
+    font-variant: small-caps; letter-spacing: 2px; font-size: 14px;
+    color: var(--accent); text-decoration: none; margin: 0 10px;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .soon { opacity: 0.55; }
+  code { font-family: Consolas, monospace; font-size: 0.85em; color: #4a3f2e; }
+  .colophon { text-align: center; font-style: italic; color: var(--soft); font-size: 15.5px; margin-top: 8vh; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">A project-based course · portfolio project 1 of 5</div>
+  <h1>Production RAG Engineering</h1>
+  <div class="sub">
+    Built on the <code>production-rag</code> repository — Python 3.12 · FastAPI · Qdrant<br>
+    Build → ship → systems that survive contact with reality.
+    <span class="sep"></span>
+  </div>
+
+  <div class="entry">
+    <div class="no">1</div>
+    <div class="meta">Lesson L2 · anchor: milestone M1</div>
+    <h2><a href="class01.html">Production Ingest</a></h2>
+    <p>Deterministic, idempotent, observable ingest. Documents → chunks → points → payloads; content hashing and uuid5 identity; the four re-ingest scenarios; named vectors and the citation contract; ingest economics.</p>
+    <div class="links"><a href="class01.html">Read</a> <a href="class01solution.html">Answer key</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">2</div>
+    <div class="meta">Lesson L3 · anchor: milestone M1</div>
+    <h2><a href="class02.html">Embedding Geometry</a></h2>
+    <p>The dense vector as a mathematical object: cosine done properly, similarity ≠ truth, anisotropy and score bands, the fake-versus-semantic test boundary, model migration, and the two probes that tell you a space is healthy.</p>
+    <div class="links"><a href="class02.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">3</div>
+    <div class="meta">Reading M2–M6 and waves 7–9 as built · commit e8104c0</div>
+    <h2><a href="class03.html">The System That Grew</a></h2>
+    <p>Hybrid BM25 and RRF, the cross-encoder that reads, grounded generation as a state machine, fail-open observability, evaluation with statistical inference, the corpus lesson, and honesty as infrastructure — the grown repository, read like a staff engineer.</p>
+    <div class="links"><a href="class03.html">Read</a></div>
+  </div>
+
+  <div class="entry">
+    <div class="no">4</div>
+    <div class="meta">Store layer as contract · retrieval/store.py</div>
+    <h2><a href="class04.html">Qdrant Operations</a></h2>
+    <p><code>ensure_collection</code> and the fail-closed schema gate, HNSW and what approximation costs, payload indexes before features, the sparse-modifier confession, content-addressed skip-unchanged, and consistency settings that make assertions mean something.</p>
+    <div class="links"><a href="class04.html">Read</a></div>
+  </div>
+
+  <div class="colophon">The discipline is reading what grew.</div>
+
+</div>
+</body>
+</html>

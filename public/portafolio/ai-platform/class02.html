@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 — Redaction, Boundaries, and the Composed Fleet — AI Platform — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class01.html">&larr;&nbsp;i&ensp;The platform is a product</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;ai-platform
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project V&ensp;&middot;&ensp;Chapter ii</div>
+  <h1>Redaction, Boundaries, and the Composed Fleet</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">What the platform refuses to remember — <code>platform/guardrails.py</code>, <code>docker-compose.yml</code></p>
+  <div class="epigraph">
+    The log is the most dangerous artifact a system produces: it is written for convenience and read at the worst possible moment, by whoever shows up.
+    <span class="attrib">— the incident review you do not want to have</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>Two words that are not synonyms: <code>[REDACTED]</code> and <code>[OMITTED]</code></h2>
+
+  <p class="lede">Open <code>platform/guardrails.py</code> and read <code>redact_request_metadata</code>. It does one job — sanitize what a request-logging path is allowed to remember — and it does it with a distinction that most systems never make. There are two replacement strings in this function, and they are not interchangeable.</p>
+
+  <p><strong><code>[REDACTED]</code></strong> is for things that are <em>secrets by role</em>: headers whose names match a pattern — <code>authorization</code>, <code>x-api-key</code>, <code>token</code>, <code>secret</code>, <code>password</code>. The value existed, it was a credential, and the platform reached in and destroyed it before it could reach a log line. The word <em>redacted</em> carries the right connotation: something was there, and a deliberate hand removed it.</p>
+
+  <p><strong><code>[OMITTED]</code></strong> is for things that are <em>not secrets but are content</em>: query parameters named like <code>question</code>, <code>prompt</code>, <code>input</code>, <code>query</code>. A user's question is not a credential — nobody rotates it — but it is <em>their words</em>, possibly personal, possibly about their business, and the platform has decided the request log has no legitimate need for it. The word <em>omitted</em> carries its own connotation: we chose not to collect this at all.</p>
+
+  <aside class="margin-note"><span class="mn-tag">why the distinction matters</span>
+  In an incident review, <code>[REDACTED]</code> and <code>[OMITTED]</code> answer different questions. Redacted says: "a secret passed through here and we destroyed it — check whether any code path logged it before this point." Omitted says: "user content never entered our logs by policy — there is nothing to find." Mixing the two words erases that information exactly when you need it.
+  </aside>
+
+  <p>This is data-minimization thinking, and it inverts the default. The default in most systems is <em>log everything, scrub later</em> — and "later" turns out to be never, because the scrubber is a regex someone meant to write. This platform's default is <em>the log gets the minimum at the moment of writing</em>. The cheapest secret to protect is the one that never hit the disk.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The body is a boundary</h2>
+
+  <p>The second decision in the same file is quieter: <code>_BODY_METHODS = POST / PUT / PATCH</code>. The platform classifies HTTP methods by whether they carry a body, because <strong>the body is where content lives</strong>, and content is what the platform refuses to log. A GET encodes its intent in the URL — which is why query parameters needed the <code>[OMITTED]</code> treatment at all. A POST hides its intent in the body — which is why the method set exists: to know, structurally, which requests could be carrying user content even before anyone looks inside.</p>
+
+  <p>There is a production observation buried here that tutorials never mention: <strong>URLs are the leakiest part of HTTP.</strong> They are written to access logs, proxy logs, browser history, APM traces, and CDN logs — often by default, often by infrastructure you don't control, often before your application code runs at all. An engineer who puts a prompt in a query parameter (<code>?question=...</code>) has potentially sprayed user content across five systems before <code>redact_request_metadata</code> gets a chance to see it. The guardrail catches it in <em>this</em> platform's log; the deeper lesson is that sensitive content belongs in request bodies and headers you control, not in URLs — and the platform's method/body taxonomy is exactly the mental model that tells you why.</p>
+
+  <h3>The pattern has a failure mode, and it is worth naming</h3>
+
+  <p>The header redaction is a <em>denylist by name</em>: a regex over header names. Denylists fail silently — a new credential header with an unexpected name (<code>x-internal-auth</code>, <code>cf-access-token</code>) passes through unmatched, and nothing alerts you. The mature evolution of this pattern is an <em>allowlist</em>: enumerate the headers the log is permitted to keep, and redact everything else by default. The exercise section will ask you to argue when that trade is worth making; the chapter will only note that every production guardrail system walks this path eventually, and the honest README of this one already knows it.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>One compose file, four services, no theater</h2>
+
+  <p>The platform's other file worth a close read is <code>docker-compose.yml</code>. Two lines of it carry more production judgment than most deployment documents.</p>
+
+  <p><strong>The services for projects I–IV sit behind <code>profiles: ["portfolio"]</code>.</strong> The base <code>docker compose up</code> brings up only the platform itself — gateway, guardrails, the machinery of Chapter i. The four project services exist in the same file but do not start until someone says <code>--profile portfolio</code>. That is a boundary made of configuration instead of hope: the platform runs alone by default, and the fleet joins <em>on purpose</em>. A new contributor cannot accidentally boot four RAG systems because they ran the obvious command; the obvious command gives them the platform, and composing the fleet is an explicit act.</p>
+
+  <p><strong>Qdrant's image is pinned: <code>qdrant/qdrant:v1.15.4</code>.</strong> Not <code>latest</code>. Never <code>latest</code> in anything that pretends to production discipline. A pinned tag means the system you tested on Tuesday is the system that deploys on Friday; a floating tag means your deploy pipeline is subscribed to a stranger's release schedule. The pin is one line of YAML and it is the difference between <em>reproducible</em> and <em>usually reproducible</em>.</p>
+
+  <table>
+    <caption>Two lines of YAML, decoded</caption>
+    <thead><tr><th>Line</th><th>What it says</th><th>What it prevents</th></tr></thead>
+    <tbody>
+      <tr><td><code>profiles: ["portfolio"]</code></td><td>The fleet is opt-in; the platform stands alone by default</td><td>Accidental multi-service boots; contributors mutating state in four repos they didn't mean to start</td></tr>
+      <tr><td><code>image: qdrant/qdrant:v1.15.4</code></td><td>Dependency versions are decisions, not subscriptions</td><td>The "worked yesterday" class of incident, where <code>latest</code> moved under you</td></tr>
+    </tbody>
+  </table>
+
+  <div class="aphorism">
+    Boundaries that require an explicit act to cross<br>
+    are the only boundaries that survive a busy Friday.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>The fleet, seen from above</h2>
+
+  <p>Step back and look at what the compose file assembles: P1's RAG service, P2's agentic loop, P3's orchestrated fleet, P4's code assistant — four systems with four different shapes, behind one platform that owns the boundary. The guardrails of sections i–ii are not a feature of any project; they are a feature of the <em>composition</em>. No single project can decide "we don't log user content" credibly, because each project is just one container among four; the decision only means something when it is made once, at the edge everything passes through.</p>
+
+  <p>This is the platform's real product, and it completes the series' arc. P1 taught you to store what you can cite. P2 taught you to measure what you produce. P3 taught you to make wrong shapes unrepresentable. P4 taught you to pin answers where a program can check them. P5 teaches the last lesson: <strong>when you have several well-built systems, the most valuable engineering left is the discipline of the space between them</strong> — what crosses, what is redacted, what is omitted, and what is pinned to a version.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the series in one breath</span>
+  Store what you can cite (P1). Measure what you produce (P2). Make wrong shapes unrepresentable (P3). Pin the answer where a program can check it (P4). Govern the seams between systems, not just the systems (P5).
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — redaction, boundaries, and the fleet</h2>
+
+  <div class="exercise">
+    <div class="ex-title">5.7 &ensp;The two words</div>
+    <p>Explain, in your own words, the operational difference between <code>[REDACTED]</code> and <code>[OMITTED]</code> — not what they replace, but what each one <em>tells an incident reviewer</em>. Then give one concrete example of a field where choosing the wrong word would mislead that reviewer.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.8 &ensp;The method taxonomy</div>
+    <p>Why does <code>_BODY_METHODS = POST/PUT/PATCH</code> exist at all — what does the set of methods carrying bodies tell the platform <em>before</em> it inspects anything? And why does the existence of that set make the query-parameter omission (<code>?question=...</code>) more important, not less?</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.9 &ensp;The profile</div>
+    <p><code>profiles: ["portfolio"]</code> makes the four project services opt-in. Compare with the alternatives: (a) all services always start; (b) four separate compose files. What does the profile approach preserve that (a) loses, and what does it preserve that (b) loses? Your answer should identify the specific failure each alternative invites.</p>
+    <div class="ex-dim">comprehension &mdash; section iii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.10 &ensp;Denylist or allowlist</div>
+    <p>The header redaction is a name-pattern denylist, and section ii names its silent failure mode. Argue both sides of moving to an allowlist (log only enumerated headers, redact all else): what does the allowlist cost in day-to-day operation, and what class of incident does it eliminate? End with a recommendation and the condition under which you would reverse it.</p>
+    <div class="ex-dim">design &mdash; no single right answer; the reversal condition is required</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.11 &ensp;Where should the guardrail live</div>
+    <p>Today the redaction lives in the platform, at the edge. A teammate argues each of the four project services should <em>also</em> redact its own internal logs, defense-in-depth. Another argues that duplicates the policy in five places and guarantees drift. Take a position. In your answer, identify which layer should own the <em>policy</em> and which layers should own <em>enforcement</em>, if they differ.</p>
+    <div class="ex-dim">design &mdash; the policy/enforcement split is the heart of it</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.12 &ensp;The floating tag</div>
+    <p>Someone proposes switching <code>qdrant/qdrant:v1.15.4</code> to <code>qdrant/qdrant:latest</code> "so we pick up fixes automatically." Write the response you would leave on that pull request. It must include: the specific incident class the pin prevents, the mechanism by which a floating tag reintroduces it, and the process you would accept as an alternative way to "pick up fixes."</p>
+    <div class="ex-dim">design &mdash; write it as an actual review comment</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">5.13 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A new upstream proxy is placed in front of the platform; it writes its own access log with full URLs. The platform's guardrails still pass all their tests. Explain why the system is now leaking user content anyway, and what the fix is — in the code, or not in the code? (b) A developer runs <code>docker compose --profile portfolio up</code> on a laptop that already has a Qdrant container from P1's own repo running on the same port. Walk through what happens, and say whose responsibility the collision is: the compose file's, the project's, or the operator's.</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> Redaction, Boundaries, and the Composed Fleet was set from <code>platform/guardrails.py</code> and <code>docker-compose.yml</code> in the ai-platform repository. It closes the second round of chapters across the series; the series index lists what each project teaches next.</p>
+  <p>Log the minimum. Pin the version. Make the fleet opt-in. The edge is a product too.</p>
+</footer>
+
+</div>
+</body>
+</html>

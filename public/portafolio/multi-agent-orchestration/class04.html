@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 — The Loop and the Ledger — Multi-Agent Orchestration — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:44px;line-height:1.12;font-weight:500;margin:0 0 22px;letter-spacing:-.01em}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:52px 0;padding-left:1.2em}
+  h2{font-size:25px;font-weight:500;margin:64px 0 14px;line-height:1.3}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:17px;margin-right:10px;vertical-align:2px}
+  h3{font-size:19px;font-weight:500;font-variant:small-caps;letter-spacing:.06em;margin:44px 0 8px;color:var(--ink-soft)}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:58px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:44px 0;text-align:center;font-style:italic;font-size:21.5px;line-height:1.6;color:var(--ink)}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:22px auto}
+  code,kbd{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:26px 0}
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{float:right;clear:right;width:190px;margin:6px -216px 18px 28px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:8px}
+  .margin-note .mn-tag{display:block;font-variant:small-caps;letter-spacing:.14em;font-size:11px;color:var(--accent);margin-bottom:4px}
+  @media (max-width:980px){.margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:22px 24px 14px;margin:22px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{font-size:13px;color:var(--ink-faint);font-variant:small-caps;letter-spacing:.08em;margin-top:10px;padding-top:8px;border-top:1px dotted var(--rule)}
+  .colophon{margin:80px 0 60px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class03.html">&larr;&nbsp;iii&ensp;Policy as code</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;multi-agent-orchestration
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project III&ensp;&middot;&ensp;Chapter iv</div>
+  <h1>The Loop and the Ledger</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">The orchestrator read as an accountant — <code>mao/orchestrator/graph.py</code></p>
+  <div class="epigraph">
+    Every specialist failure is a fact about the run, not the end of the run. The ledger keeps both.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The shape of the loop</h2>
+
+  <p class="lede">After three chapters on the parts — the bus, the types, the policy — here is the whole machine: <code>Orchestrator.run</code>, seventy lines of <code>while True</code> in which every exit is a <code>return</code> with a complete <code>TaskResult</code>. Read the top of the loop body in order, because the order is the argument: <strong>check the budget, validate the handoff, record the handoff, then — and only then — dispatch.</strong> Money first, law second, ledger third, work last. No specialist is ever invoked before the run can afford the invocation, the policy permits it, and the trace already says it happened.</p>
+
+  <p>That last property deserves a name: <em>trace-before-act</em>. The <code>handoff</code> event is recorded before <code>bus.dispatch</code> is called. If the specialist hangs, crashes, or takes down the process, the trace still shows what was being attempted when the world ended — the same discipline as P2 recording <code>tool_call</code> before the tool runs ("a run that dies inside a tool still shows what it was doing"). Two projects, one instinct, and it is the instinct that separates a system you debug from logs from a system you debug from archaeology.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the constructor's xor</span>
+  Small and worth noticing: <code>__init__</code> raises <code>ValueError("bus and research_agent cannot both be supplied")</code>. Two legitimate construction styles — inject a whole bus, or inject just the research agent over the default fake team — and the ambiguity of supplying both is rejected at construction, not resolved by silent precedence. Ambiguous configuration is a bug; make it unrepresentable.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The isolation boundary, and its honest linter comment</h2>
+
+  <p>The loop's one <code>try</code> wraps everything after the budget check, and its handler catches <code>Exception</code> — with a comment that tells you the breadth is a decision, not a lapse:</p>
+
+  <pre><code>except Exception as error:  # noqa: BLE001 - isolation boundary is intentional</code></pre>
+
+  <p><code>BLE001</code> is the ruff rule against blind <code>except Exception</code>. The codebase knows the rule, suppresses it here, at exactly one place, and writes down why: <strong>this catch is the wall between a specialist's failure and the run's ledger.</strong> A specialist is arbitrary code — today a deterministic fake, tomorrow an HTTP client to P2 — and arbitrary code fails in arbitrary ways. The orchestrator's job is to convert any of those ways into the same thing: a <code>DEGRADED</code> result with a <code>specialist_error</code> event naming the failing agent and the error type, a <code>decision</code> event saying <code>stop / error</code>, and an explanation string a human can read. The fleet degrades; it does not crash.</p>
+
+  <p>Now the subtle part, and the chapter's one pointed criticism. Inside the handler, one error kind is reclassified:</p>
+
+  <pre><code>status = (
+    TaskStatus.BUDGET_EXHAUSTED
+    if isinstance(error, PolicyError) and "limit exhausted" in str(error)
+    else TaskStatus.DEGRADED
+)</code></pre>
+
+  <p>A retry-ceiling <code>PolicyError</code> becomes <code>BUDGET_EXHAUSTED</code> — correctly, since an exhausted budget is not a degradation; it is the system working as designed. But look at <em>how</em> the code knows: <code>"limit exhausted" in str(error)</code>. It matches on the <em>message text</em>. The policy raises <code>PolicyError("critic retry limit exhausted")</code>, and the orchestrator greps for it. This works, and it is exactly as brittle as it looks: a well-meaning edit to the policy's message — "critic retry ceiling reached" — silently reclassifies every budget-exhausted run as <code>DEGRADED</code>, and no test fails unless one pins the message.</p>
+
+  <p>The portfolio-grade fix is the one this codebase uses everywhere else: a typed signal. A <code>RetryLimitExhausted(PolicyError)</code> subclass, or an <code>error_type</code> attribute on the exception — and note that the <code>specialist_error</code> payload already reads <code>getattr(error, "error_type", type(error).__name__)</code>, which means the channel for typed errors <em>exists</em> and this one error does not use it. The chapter flags this not to diminish the code but because it is the single best teaching moment in the file: <strong>a system is production-shaped not when it has no seams like this, but when the seams are visible enough to name in a review.</strong> You have now named it. In a review, you would write: <em>make the retry-limit error typed; the string match is load-bearing.</em></p>
+
+  <aside class="margin-note"><span class="mn-tag">compare p2</span>
+  P2's <code>decide_outcome</code> never inspects message text — it receives four booleans. The contrast is the lesson: structured inputs make classification trivial; string inputs make it fragile. When you design an exception hierarchy, you are designing the caller's <code>if</code> statement.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Accounting that survives the crash</h2>
+
+  <p>Two pieces of bookkeeping in the loop are built to outlive failure, and both are easy to miss.</p>
+
+  <h3>The <code>finally</code> that keeps the timesheet</h3>
+
+  <pre><code>started_ns = self._clock_ns()
+try:
+    output = self._bus.dispatch(current)
+finally:
+    elapsed_ns = max(0, self._clock_ns() - started_ns)
+    specialist_timings_ns[dispatched] = ...</code></pre>
+
+  <p>The specialist's elapsed time is accumulated in a <code>finally</code> — so a specialist that <em>raises</em> is still billed for the time it spent. A failed agent that burned forty seconds before dying shows up in <code>specialist_timings_ms</code> as forty seconds. Without the <code>finally</code>, failure would be invisible in the timings: your slowest, flakiest specialist would look instant, because only its successful calls would be measured. And the clock is <code>perf_counter_ns</code>, injectable as <code>clock_ns</code> — the same monotonic, testable-clock posture as P5's rate limiter. The <code>max(0, ...)</code> guard is the last detail: even a misbehaving injected clock cannot write a negative timesheet.</p>
+
+  <h3>The ledger that cannot skip a number</h3>
+
+  <p><code>_record</code> assigns every event <code>sequence=len(trace)</code> — a contiguous, deterministic ordinal, "a contiguous deterministic sequence number" in the docstring's words. No event can be inserted without renumbering, none can be lost without leaving a gap, and two runs of the same fake-path task produce identical sequences — the same byte-identical-trace oracle as P2, achieved the same way, for the same reason: <strong>a test can assert on the ledger itself.</strong> And as in P2, the last event is always <code>stop</code>, appended by <code>_result</code> on every one of the loop's four exit paths — success, budget, retry limit, error. Whatever happened, the ledger closes properly.</p>
+
+  <p>One payload field ties it to the series' theme: the first event, <code>task_started</code>, records <code>"billed_usd": 0.0</code>. The free path bills nothing, and the ledger <em>says so</em> — a number, not an omission. When a hosted provider arrives, the field is already there, already in the schema, already zero. The confession of the free path is, once again, written into the artifact rather than the README.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>The decision events are the audit</h2>
+
+  <p>Read the <code>decision</code> events as a set, because they are the vocabulary the orchestrator thinks in: <code>stop / max_handoffs</code>, <code>route</code>, <code>re_research</code>, <code>complete / writer_final</code>, <code>stop / retry_limit</code>, <code>stop / error</code>. Every branch of the loop narrates itself into the trace at the moment it branches. The consequence: given a trace, you can replay the orchestrator's control flow without reading the code — each <code>decision</code> tells you which way the loop turned and why, and the <code>handoff</code> and <code>agent_output</code> events fill in what the specialists said to provoke the turn.</p>
+
+  <table>
+    <caption>The four ways out, and what each exit guarantees</caption>
+    <thead><tr><th>Exit</th><th>Status</th><th>Result text</th><th>Ledger ends with</th></tr></thead>
+    <tbody>
+      <tr><td>Budget check at loop top</td><td><code>BUDGET_EXHAUSTED</code></td><td>"The task stopped before Writer could finish because max_handoffs was reached."</td><td><code>decision stop/max_handoffs</code> → <code>stop</code></td></tr>
+      <tr><td>Writer returns <code>FinalAnswer</code></td><td><code>DONE</code></td><td>The writer's text</td><td><code>decision complete/writer_final</code> → <code>stop</code></td></tr>
+      <tr><td>Retry ceiling (<code>PolicyError</code>)</td><td><code>BUDGET_EXHAUSTED</code></td><td>"The task degraded while critic was active: PolicyError: ..."</td><td><code>specialist_error</code> → <code>decision stop/retry_limit</code> → <code>stop</code></td></tr>
+      <tr><td>Any other exception</td><td><code>DEGRADED</code></td><td>"The task degraded while X was active: Type: message"</td><td><code>specialist_error</code> → <code>decision stop/error</code> → <code>stop</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>Two rows share a status — and the trace keeps them distinct through the <code>decision</code> reason. That is the eval-harness dividend again: <code>stop_reason_counts</code> over this fleet distinguishes "spent too many handoffs" from "critic looped too often," and each points at a different knob (<code>max_handoffs</code> versus <code>max_research_retries</code>). Observability is not the number of events; it is whether the events <em>distinguish the failures that have different fixes</em>.</p>
+
+  <div class="aphorism">
+    Record before you act. Bill even the failures.<br>
+    Close the ledger on every exit.<br>
+    And grep no error message you could have typed.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the loop and the ledger</h2>
+
+  <div class="exercise">
+    <div class="ex-title">3.21 &ensp;Money, law, ledger, work</div>
+    <p>The loop body is ordered: budget check → policy validation → trace → dispatch. For each of the four steps, describe the concrete bad outcome that re-ordering it <em>one position later</em> would allow. Four answers, one per step; each should be a failure the current order makes impossible.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.22 &ensp;The blind catch</div>
+    <p><code>except Exception</code> with <code>noqa: BLE001</code> is a deliberate isolation boundary. State the two properties that justify the breadth here — what must be true about (a) what the handler <em>does</em> with the error, and (b) what continues after it — and name one place in a codebase where the same breadth with neither property would be a bug you would reject in review.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.23 &ensp;The string match</div>
+    <p>Reproduce the reclassification bug: rename the policy's message, walk the orchestrator's handler, and state the resulting <code>TaskResult</code>. Then write the fix as an interface change — exception subclass or <code>error_type</code> attribute — and explain which of the two the existing <code>getattr(error, "error_type", ...)</code> line suggests the codebase would prefer, and why.</p>
+    <div class="ex-dim">comprehension &mdash; section ii; the fix must be concrete</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.24 &ensp;Billing the dead</div>
+    <p>Timings accumulate in <code>finally</code>, so failed specialists are still billed. Argue both sides of the alternative (bill only successful calls: "we should measure useful work"). Your verdict should address who reads <code>specialist_timings_ms</code> and what decision they make from it — and what the success-only numbers would lead them to conclude about a flaky specialist.</p>
+    <div class="ex-dim">design &mdash; both sides, then a verdict</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.25 &ensp;The injected clock</div>
+    <p><code>clock_ns</code> is a constructor parameter defaulting to <code>perf_counter_ns</code>. Design the test this enables that would be impossible otherwise — be specific about the sequence of clock values you inject and the assertion on <code>specialist_timings_ms</code>. Then explain the <code>max(0, ...)</code> guard: which clock misbehavior is it defending against, and is silently clamping the right response, or should a backward-jumping clock raise?</p>
+    <div class="ex-dim">design &mdash; connects to P5's injected clock; the clamp question is the point</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.26 &ensp;The fourth exit</div>
+    <p>The loop has four exits. Product asks for a fifth: "pause the task when the critic requests human review, resume later via the API." Which of the loop's current invariants does a pause violate — consider the trace's contiguity, the ledger's <code>stop</code>-is-last rule, the statelessness of <code>run</code>'s locals — and what has to become a stored, resumable object that today is a stack frame? Sketch the smallest honest version.</p>
+    <div class="ex-dim">design &mdash; the invariant inventory is the exercise</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.27 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) The research specialist is now the HTTP agent calling P2, and P2 hangs without raising — no exception, ever. Walk the loop: what records, what never returns, which of the chapter's mechanisms <em>does not</em> protect you, and where does the timeout belong (orchestrator, bus, agent) to preserve the ledger's guarantees? (b) A <code>FinalAnswer</code> arrives from the writer, <code>validate_final</code> passes, and <em>then</em> the process dies between validation and <code>_result</code>. What does the trace contain, what does it lack, and is the answer recoverable? What single event, recorded earlier, would have made it recoverable?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Loop and the Ledger was set from a complete read of <code>mao/orchestrator/graph.py</code> — 275 lines, four exits, one honest linter suppression, and the portfolio's one confessed string-match seam, flagged here as the file's best teaching moment. With this chapter, the four load-bearing files of Project III — models, bus, policy, orchestrator — each have their chapter.</p>
+  <p>Budget, law, ledger, work — in that order. Bill the failures. Close the ledger. Type your errors.</p>
+</footer>
+
+</div>
+</body>
+</html>

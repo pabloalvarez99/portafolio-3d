@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter Three — The System That Grew · Production RAG Engineering</title>
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --ink: #211d16;
+    --soft: #6b6257;
+    --faint: #a89e8d;
+    --rule: #d9d0bf;
+    --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 15vh 26px 20vh; }
+  .chapter-no {
+    font-size: 130px; line-height: 1; text-align: center;
+    color: var(--faint); font-weight: 400; letter-spacing: -2px;
+    margin-bottom: 12px; font-variant-numeric: oldstyle-nums;
+  }
+  h1.chapter {
+    font-size: 34px; font-weight: 500; text-align: center;
+    margin: 0 0 14px; letter-spacing: 0.5px; line-height: 1.25;
+  }
+  .epigraph-line {
+    text-align: center; font-style: italic; color: var(--soft);
+    font-size: 16px; margin-bottom: 10vh;
+  }
+  .epigraph-line .sep { display: block; margin: 18px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 18px; }
+  .toc { text-align: center; margin: 0 0 12vh; font-size: 16px; }
+  .toc .toc-head {
+    font-variant: small-caps; letter-spacing: 3px; font-size: 14px;
+    color: var(--faint); margin-bottom: 22px;
+  }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 7px 0; }
+  .toc a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); transition: color .2s; }
+  .toc a:hover { color: var(--accent); }
+  h2 {
+    font-size: 23px; font-weight: 500; text-align: center;
+    margin: 14vh 0 6px; letter-spacing: 0.3px; line-height: 1.35;
+  }
+  h2 .secnum {
+    display: block; font-size: 13px; color: var(--faint);
+    font-variant: small-caps; letter-spacing: 4px; margin-bottom: 14px; font-weight: 400;
+  }
+  h3 {
+    font-size: 19px; font-weight: 500; text-align: center;
+    margin: 8vh 0 4px; font-style: italic; color: var(--soft);
+  }
+  .fleuron { text-align: center; color: var(--faint); font-size: 18px; margin: 9vh 0 -6vh; letter-spacing: 12px; }
+  p { margin: 0 0 26px; }
+  p:first-of-type { margin-top: 34px; }
+  .aphorism {
+    text-align: center; font-style: italic;
+    font-size: 23px; line-height: 1.6; color: var(--ink);
+    margin: 11vh 8px; padding: 0 6px;
+  }
+  .aphorism::before, .aphorism::after {
+    content: ""; display: block; width: 42px; margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+  .aphorism::before { margin-bottom: 34px; }
+  .aphorism::after { margin-top: 34px; }
+  .margin-note {
+    font-size: 16px; line-height: 1.75; color: var(--soft);
+    border-left: 1px solid var(--rule); padding: 4px 0 4px 22px;
+    margin: 7vh 0 7vh 12px; font-style: italic;
+  }
+  .margin-note .mn-tag {
+    display: block; font-style: normal; font-variant: small-caps;
+    letter-spacing: 3px; font-size: 12.5px; color: var(--faint); margin-bottom: 10px;
+  }
+  .margin-note p { margin: 0 0 12px; font-size: 16px; }
+  .margin-note p:last-child { margin-bottom: 0; }
+  code {
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 0.82em; color: #4a3f2e;
+  }
+  pre {
+    margin: 7vh 0; padding: 26px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: none; overflow-x: auto;
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.7; color: #4a3f2e;
+  }
+  pre code { color: inherit; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 7vh 0;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  caption {
+    caption-side: top; text-align: center; font-style: italic;
+    color: var(--soft); font-size: 15px; padding-bottom: 16px;
+  }
+  th {
+    text-align: left; font-weight: 500; font-variant: small-caps; letter-spacing: 1.5px;
+    font-size: 12.5px; color: var(--soft);
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    padding: 10px 10px 10px 0;
+  }
+  td { border-bottom: 1px solid var(--rule); padding: 11px 10px 11px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--ink); }
+  .exercise { margin: 34px 0; padding-left: 22px; border-left: 1px solid var(--rule); }
+  .exercise p { margin: 0; font-size: 17.5px; }
+  .ex-title { font-variant: small-caps; letter-spacing: 2px; font-size: 15px; color: var(--accent); }
+  .ex-dim { font-style: italic; color: var(--soft); font-size: 15.5px; }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .colophon {
+    text-align: center; font-style: italic; color: var(--soft);
+    font-size: 17px; margin-top: 16vh;
+  }
+  .nav {
+    display: flex; justify-content: space-between; margin-top: 8vh;
+    font-size: 14px; font-variant: small-caps; letter-spacing: 2px;
+  }
+  .nav a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .nav a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">3</div>
+  <h1 class="chapter">The System That Grew</h1>
+  <div class="epigraph-line">
+    Production RAG Engineering · reading milestones M2–M6 and waves 7–9 as actually built<br>
+    anchor: <code>production-rag</code> @ <code>e8104c0</code> — 42 commits, ~60 source files, ~683 tests
+    <span class="sep"></span>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-head">Contents</div>
+    <ol>
+      <li><a href="#s31">Reading your own git log</a></li>
+      <li><a href="#s32">Sparse vectors and the BM25 you wrote yourself</a></li>
+      <li><a href="#s33">Reciprocal rank fusion, honestly</a></li>
+      <li><a href="#s34">The cross-encoder: a second opinion that reads</a></li>
+      <li><a href="#s35">Grounded generation as a state machine</a></li>
+      <li><a href="#s36">Observability that fails open</a></li>
+      <li><a href="#s37">Evaluation as a first-class system</a></li>
+      <li><a href="#s38">The corpus lesson: why nine documents lie</a></li>
+      <li><a href="#s39">Honesty as infrastructure</a></li>
+      <li><a href="#exercises">Exercises</a> · <a href="#reading">Readings</a> · <a href="#next">Where next</a></li>
+    </ol>
+  </nav>
+
+  <p>Chapters One and Two taught against a milestone — M1, dense-only ingest, the roadmap still hypothetical. The repository has since grown past every one of those hypotheticals. Hybrid retrieval is live. The reranker is live. Generation with citations runs through a LangGraph state machine behind <code>POST /v1/query</code>. There is an observability layer, a two-tier evaluation harness with statistical inference, a sixty-item adversarial golden set, a real corpus of three thousand vendored documents, and a small server-rendered UI. Forty-two commits; roughly sixty source files; roughly six hundred eighty-three tests.</p>
+
+  <p>This chapter does something different from the first two. It does not teach from a plan; it teaches from an <em>artifact</em>. We read the grown system the way a staff engineer reads a system they inherit: wave by wave, decision by decision, with the ADRs as the design record and the test suite as the honesty record. Where the growth was well-judged, we name the judgment. Where the growth left debris — and it did — we name that too, because reading your own debris without flinching is a portfolio skill.</p>
+
+  <div class="aphorism">A milestone you can read is worth more than a milestone you can demo.</div>
+
+  <div class="margin-note">
+    <span class="mn-tag">Ground truth</span>
+    <p>Everything in this chapter was verified against the working tree at commit <code>e8104c0</code>: modules under <code>src/production_rag/</code>, ADRs 0001–0010 in <code>docs/adr/</code>, the milestone narratives in <code>docs/milestones.md</code>, and the committed eval artifacts in <code>data/eval/reports/</code>. Where this chapter reports a flaw, the flaw is in the tree, not in the telling.</p>
+  </div>
+
+  <h2 id="s31"><span class="secnum">Section 3.1</span>Reading your own git log</h2>
+
+  <p>The commit history is the system's autobiography, and this one is unusually legible — commit prefixes encode the wave and seat (<code>m4-a1</code>, <code>w9-c2</code>) per the fleet process. Read bottom to top:</p>
+
+  <table>
+    <caption>The progression, commit by commit</caption>
+    <tr><th>Wave</th><th>What landed</th><th>Design record</th></tr>
+    <tr><td>M0</td><td>Compose, Dockerfile, configs, FastAPI health/ready</td><td>—</td></tr>
+    <tr><td>M1</td><td>Dense ingest, sample corpus, golden seed (<code>dc9cb41</code>)</td><td>Chapter One</td></tr>
+    <tr><td>M2</td><td>In-house BM25, named vector <code>sparse</code>, RRF, hybrid retriever, retrieve CLI (<code>e9f280c</code>)</td><td>ADR-0001</td></tr>
+    <tr><td>M3</td><td>Cross-encoder rerank, opt-in, fail-open (<code>c7591de</code>)</td><td>ADR-0004</td></tr>
+    <tr><td>M4</td><td>LangGraph query graph, generation, citations, guardrails; <code>POST /v1/query</code> (<code>d460a58</code>, <code>8f8cc0c</code>)</td><td>ADR-0002, ADR-0005</td></tr>
+    <tr><td>M5</td><td>Request IDs, per-node timings, debug payload, opt-in tracing (<code>21a2033</code>)</td><td>ADR-0006</td></tr>
+    <tr><td>M6</td><td>Two-tier eval runner, custom metrics (<code>46f8bad</code>)</td><td>ADR-0003</td></tr>
+    <tr><td>w7</td><td>Portfolio surface, offline CI, README-claim tests (<code>01cd090</code>)</td><td>(no ADR-0007 — a docs/CI wave)</td></tr>
+    <tr><td>w8</td><td>Real corpus (3,069 vendored Qdrant docs), 60-item adversarial golden, query UI (<code>46c317b</code>, <code>55ecc9b</code>)</td><td>ADR-0008</td></tr>
+    <tr><td>w9</td><td>Chunking bounds fix, stats/scorecard harness, provenance guard (<code>bc1f501</code> → <code>e8104c0</code>)</td><td>ADR-0009, ADR-0010</td></tr>
+  </table>
+
+  <p>Three observations before the details. First, the order is correct: retrieval quality machinery (M2, M3) <em>before</em> generation (M4), observability (M5) <em>before</em> evaluation at scale (M6), and evaluation before any quality claim in the README. You cannot responsibly generate from a retriever you cannot measure, and you cannot measure without traces. Second, every wave has an ADR or a documented gap where the ADR should be — wave 7 skipped one, and the numbering jump from 0006 to 0008 records that forever. Third, the waves after M6 are increasingly about <em>credibility infrastructure</em> — adversarial evals, statistical reporting, honesty guards — rather than features. That is the correct arc of a maturing system, and it is rare enough in portfolios to be worth naming.</p>
+
+  <h2 id="s32"><span class="secnum">Section 3.2</span>Sparse vectors and the BM25 you wrote yourself</h2>
+
+  <p>M2 added the second named vector that Chapter One's schema had been saving a seat for. The interesting engineering decision is not <em>that</em> sparse retrieval arrived but <em>how</em>: an in-house BM25 implementation in <code>retrieval/sparse.py</code> — tokenizer, encoder with <code>fit / encode_documents / encode_query</code>, full BM25 weights with the IDF folded into the vector values, and Qdrant's IDF modifier deliberately set to <code>none</code>.</p>
+
+  <p>Unpack that last choice, because it is the kind of detail that separates someone who used BM25 from someone who understands it. BM25 scores a term by its inverse document frequency — rare terms weigh more — and IDF is a property of the <em>corpus</em>, computed at fit time. Qdrant can apply its own IDF at query time (modifier <code>idf</code>), but then the statistics live in the database, computed over whatever Qdrant sees, with semantics you do not control. By folding IDF into the sparse vector values at encode time and setting the modifier to <code>none</code>, the corpus statistics live in <em>your</em> fitted encoder: versionable, testable, reproducible. The config comments even document an earlier wrong claim about the <code>idf</code> modifier — the team corrected itself in place rather than tidying the record. That is what honest configuration looks like.</p>
+
+  <div class="aphorism">Dense retrieval knows what you mean. Sparse retrieval knows what you said. Production wants both.</div>
+
+  <p>The complementarity is real and measurable: the sixty-item adversarial golden set (§3.8) dedicates ten items each to <code>lexical_only</code> and <code>paraphrase_only</code> queries — categories designed specifically to catch a one-sided retriever. Acronyms, error codes, exact API names: sparse wins. Rephrased questions with no vocabulary overlap: dense wins. A system that only has one geometry will fail one of those categories by construction.</p>
+
+  <p>One migration note carries Chapter One's lesson forward: adding the <code>sparse</code> named vector was a collection migration — the documented path is <code>make reingest-fake</code>. The named-vector decision from M1 did not eliminate the re-ingest (new vectors must be computed for existing points), but it made the schema change additive rather than destructive. Foresight reduced the cost; it did not abolish it. That is what foresight actually buys.</p>
+
+  <h2 id="s33"><span class="secnum">Section 3.3</span>Reciprocal rank fusion, honestly</h2>
+
+  <p>Two retrievers return two ranked lists with <em>incommensurable scores</em> — a cosine similarity and a BM25 weight share no units, no scale, no calibration. M2 fuses them with reciprocal rank fusion in <code>retrieval/rrf.py</code>, and the mechanism is elegant precisely because it throws the scores away:</p>
+
+  <pre><code>RRF_score(d) = Σ over branches b of  weight_b / (k + rank_b(d))        with k = 60</code></pre>
+
+  <p>A document's fused score depends only on its <em>ranks</em> in each branch. Rank 1 contributes 1/61, rank 10 contributes 1/70, rank 40 contributes 1/100. The constant k=60 dampens the top of the list so that a single branch's enthusiastic first place cannot dominate — consensus is rewarded over individual confidence. Per-branch weights let you express trust (dense heavier for conceptual corpora, sparse heavier for lexical ones) without ever comparing raw scores.</p>
+
+  <p>The honesty in the heading is about what RRF does <em>not</em> do. It has no learned parameters; it cannot adapt to your corpus; it treats both branches as equally reliable at all ranks. Learned fusion and score-normalized combination can beat it when you have training data and calibration discipline. RRF's defense is that it needs neither, is deterministic, and is almost never embarrassingly wrong. For a portfolio system, a fusion you can explain on a whiteboard beats a fusion you cannot debug.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Configuration as contract</span>
+    <p>The retrieval block — <code>mode</code> (dense/sparse/hybrid), <code>dense_top_k=40</code>, <code>sparse_top_k=40</code>, <code>top_k=12</code>, <code>fusion.k=60</code>, branch weights, <code>score_threshold=0.0</code> — is typed, frozen pydantic in <code>config_loader.py</code>, with unknown keys ignored deliberately. Note the shape: wide candidate pools per branch (40), fusion, then a narrow final cut (12). The reranker in §3.4 reads its input from the wide pool, not the narrow cut. And the threshold defaults to 0.0 — disabled — exactly as Chapter Two's anisotropy discussion would demand.</p>
+  </div>
+
+  <p>One sharp edge worth knowing: <code>hybrid</code> mode aborts if a point has no sparse vector. A half-migrated collection — dense written, sparse missing — fails loudly rather than silently degrading to dense-only. Given Chapter One's orphan discussions, you will recognize the philosophy: silent degradation is the enemy; loud failure is the friend.</p>
+
+  <h2 id="s34"><span class="secnum">Section 3.4</span>The cross-encoder: a second opinion that reads</h2>
+
+  <p>Retrieval's embedders are <em>bi-encoders</em>: query and chunk are embedded separately, once, and compared geometrically. That separation is what makes vector search fast — chunk vectors are precomputed — and it is also a permanent information bottleneck, because the query and the chunk never actually meet. The M3 reranker removes the bottleneck for a chosen few: a <em>cross-encoder</em> reads query and candidate <em>together</em>, token by token, and scores the pair. It is slow, it cannot be precomputed, and it is applied only to the top forty candidates — which is exactly the right place to spend an expensive operation: where the candidate set is small and the ordering errors are costly.</p>
+
+  <p>The production shape of <code>retrieval/rerank.py</code> matters more than the model choice (a local <code>bge-reranker-base</code>, Cohere, or a fake for tests, behind one protocol). Three decisions to steal:</p>
+
+  <ul>
+    <li><strong>Fail-open with evidence.</strong> <code>apply_rerank</code> returns a <code>RerankOutcome</code> — <code>applied</code>, <code>reranker</code>, <code>candidates</code>, <code>error</code>. If the reranker throws, the pipeline continues on the unfused order and <em>records that it did so</em>. Availability is preserved and the degradation is observable, not silent. Compare this with the hybrid abort in §3.3 and you can state the team's actual rule: structural inconsistency fails closed; optional enhancement fails open — and both leave a record.</li>
+    <li><strong>Off by default.</strong> <code>rerank.enabled=false</code> in the default config. Expensive, latency-adding stages are opt-in until the eval harness (§3.7) proves they earn their milliseconds on <em>this</em> corpus. Features are guilty until proven innocent.</li>
+    <li><strong>A fake for the seam.</strong> <code>FakeReranker</code> plays the same role as the fake embedder from Chapter One: the whole pipeline is exercisable offline, with the cross-encoder's semantics tested separately and deliberately.</li>
+  </ul>
+
+  <h2 id="s35"><span class="secnum">Section 3.5</span>Grounded generation as a state machine</h2>
+
+  <p>M4 is where the system starts answering questions, and the architectural choice is the story: generation is not a function call with a prompt; it is a LangGraph <em>state machine</em> — <code>START → retrieve → rerank → guard → (generate → cite → finalise | refuse → END)</code> — with a pydantic <code>QueryState</code> carrying the evidence, the draft, the citations, the refusal, and per-node timings between explicit nodes in <code>graph/nodes.py</code>.</p>
+
+  <p>Why a graph for what could be six lines of sequential code? Because the interesting behavior is conditional and auditable. The <code>guard</code> node enforces <code>refuse_without_evidence</code> <em>structurally</em> — if retrieval came back empty or the evidence check fails, the graph routes to <code>refuse</code> and the LLM is never invoked. The refusal is not a prompt instruction the model might ignore; it is a code path the graph guarantees. This is the single most important idea in the chapter:</p>
+
+  <div class="aphorism">Grounding that lives in the prompt is a suggestion. Grounding that lives in the graph is a guarantee.</div>
+
+  <p>The citation machinery is equally concrete. The prompt builder (<code>generation/prompts.py</code>) assembles numbered context blocks under a token budget, with the system prompt loaded from a file (<code>configs/prompts/system.md</code> — prompts are artifacts, versioned like code). The generator answers with <code>[n]</code> markers; <code>citations.py</code> resolves each marker to a real <code>Citation</code> built from the payload fields Chapter One insisted on — <code>source_path</code>, <code>title</code>, <code>heading</code>, <code>chunk_index</code>. Markers that point at nonexistent blocks are <em>stripped and recorded</em> in <code>invalid_markers</code>: a hallucinated citation becomes a metric, not a lie. And the tier-2 eval harness (§3.7) computes citation precision and invalid-marker rate, closing the loop.</p>
+
+  <p>Note, too, the interface discipline: <code>POST /v1/query</code> (<code>api/routes/query.py</code>), the <code>python -m production_rag.query</code> CLI, and the server-rendered UI (<code>api/routes/ui.py</code>, Jinja2 + htmx) all call the same <code>QueryPipeline</code> facade. Three surfaces, one pipeline. The request schema forbids unknown fields (<code>extra=forbid</code>) — a small, unfashionable choice that prevents an entire class of silent-misconfiguration bugs, including the <code>filters</code> block that is declared in config but read by nothing: a request that tries to filter gets a 422, not a silently unfiltered result.</p>
+
+  <h2 id="s36"><span class="secnum">Section 3.6</span>Observability that fails open</h2>
+
+  <p>M5's layer is small and its philosophy is exact. Every log line carries a request ID (a contextvar set by middleware — no argument threading through fifteen functions). Every graph node records <code>timings_ms</code>, always on, because timing data you only collect during incidents is timing data you do not have during incidents. A <code>debug:true</code> request flag returns safe diagnostics. Tracing — OpenTelemetry or Langfuse — is opt-in behind protocol interfaces with a <code>NullTracer</code> default and a <code>guarded_span</code> that fails open: <em>the observability layer must never take down the system it observes.</em> Langfuse activates only when all three of its env vars are present; partial configuration is treated as off, not as an error.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Declared, not live</span>
+    <p><code>/metrics</code> is still declared-only, and the docs say so. The distinction between "instrumented" (this system is) and "scraped by Prometheus" (it is not) is exactly the kind of claim the honesty guards of §3.9 exist to police.</p>
+  </div>
+
+  <h2 id="s37"><span class="secnum">Section 3.7</span>Evaluation as a first-class system</h2>
+
+  <p>M6 and wave 9 built the piece most portfolios fake, and they built it <em>custom</em> — Ragas was deliberately not adopted (the <code>eval</code> extra is an empty list; the docs say an adapter may come "if and when" justified). What exists instead, in <code>evals/</code>:</p>
+
+  <ul>
+    <li><strong>Tier 1 — retrieval truth.</strong> <code>source_hit@k</code>, <code>source_recall@k</strong>, MRR, binary nDCG, per-category, over the golden sets. Judge-free: pure comparison of retrieved <code>source_path</code> strings against expectations — the protocol-field contract from Chapter One, now cashed in as metrics.</li>
+    <li><strong>Tier 2 — answer truth.</strong> Citation precision, invalid-marker rate, and refusal accuracy computed <em>without a judge</em>; faithfulness and relevance available through an <code>AnswerJudge</code> protocol with a lexical fake offline and an OpenAI judge gated behind <code>RUN_LLM_EVALS=1</code> — with the ADR itself admitting the judge is uncalibrated.</li>
+    <li><strong>The ablation harness.</strong> <code>ablation.py</code> runs dense vs sparse vs hybrid vs hybrid+rerank over the same golden set; <code>matrix.py</code> builds a scorecard across config combinations. This is what "features are guilty until proven innocent" looks like operationalized: the reranker's cost must show up as a measurable delta or stay off.</li>
+    <li><strong>Statistical inference.</strong> <code>stats.py</code> computes paired deltas, percentile bootstrap confidence intervals, and exact McNemar tests, with reportability/MDE reasoning. On a sixty-item golden set, a three-point recall improvement is usually indistinguishable from noise — and this system can <em>say so</em>, which almost no portfolio can.</li>
+    <li><strong>Cost consent.</strong> <code>costs.py</code> estimates spend and requires an explicit <code>--yes-spend</code> flag before any judge-backed run. Paid evaluation is a deliberate act.</li>
+    <li><strong>Integrity.</strong> <code>golden_integrity.py</code> checks corpus↔golden consistency — the Exercise 1.9 audit from Chapter One, now automated.</li>
+  </ul>
+
+  <div class="aphorism">A metric without a confidence interval is an anecdote with decimals.</div>
+
+  <p>The gate story is equally honest: the only hard gate is <code>--fail-under-hit</code>, and it defaults to 0.0 — report-only. The harness informs; it does not yet block. Declaring that distinction in the docs is what separates a quality bar from quality theater.</p>
+
+  <h2 id="s38"><span class="secnum">Section 3.8</span>The corpus lesson: why nine documents lie</h2>
+
+  <p>Wave 8 vendored the Qdrant documentation — 3,069 markdown sources, license and notice included — into <code>data/corpus/</code>, and the reason given in <code>data/eval/README.md</code> is the most instructive line in the whole wave: with nine sources, a <em>random</em> retriever achieves hit@5 of roughly 56%. With 3,067 sources, random hit@5 is roughly 0.16%. A small corpus does not make evaluation easier; it makes evaluation <em>meaningless</em>, because every metric saturates and every configuration looks identical. You cannot rank retrievers on a test that all of them pass.</p>
+
+  <p>The new sixty-item adversarial golden set is designed against the failure modes the team actually feared, ten items per category: <code>lexical_only</code> (sparse must carry it), <code>paraphrase_only</code> (dense must carry it), <code>multi_source</code> (the answer needs several chunks), <code>distractor</code> (a tempting wrong document exists), <code>near_miss_unanswerable</code> (the correct behavior is refusal — the tier-2 refusal-accuracy metric's raison d'être), and <code>deep_rank</code> (the answer sits below the top few). A golden set like this is not a quiz; it is a specification of what the system must survive.</p>
+
+  <h2 id="s39"><span class="secnum">Section 3.9</span>Honesty as infrastructure</h2>
+
+  <p>Wave 7 added two test files that are this portfolio's signature. <code>test_readme_claims.py</code> ties README prose to code reality — the README cannot claim a feature the tree does not contain. <code>test_docs_provenance.py</code> enforces that every published scorecard number derives from a committed artifact via <code>tools/render_docs.py</code>, failing closed: you cannot hand-edit a metric into the README. The scorecard table itself is labeled "FAKE PROVIDERS — plumbing check only" and carries embedder, LLM, judge, date, and commit provenance.</p>
+
+  <p>And here the chapter keeps its promise to read the debris too. The exploration that ground-truthed this chapter found:</p>
+
+  <ul>
+    <li><strong>The one stale claim.</strong> The README status table still says "User interface — OUT, API and CLI only" and the non-goals say "No UI" — but wave 8 shipped a working server-rendered UI, with tests, and the demo runbook instructs opening <code>localhost:8000</code>. The honesty guards guard feature language but apparently not that row. The fix is one line in the README — and, more valuably, one more assertion in <code>test_readme_claims.py</code> so the class of bug closes, not just the instance.</li>
+    <li><strong>Hygiene slips.</strong> Committed <code>__pycache__/*.pyc</code> files under <code>src/</code>, <code>scripts/</code>, and <code>tools/</code>; fleet-process checkpoint files in <code>data/eval/runs/</code>. Small, harmless, and exactly the things a reviewer notices in minute four.</li>
+    <li><strong>Declared-but-unread config.</strong> The <code>evals</code> block and eval thresholds in <code>configs/default.yaml</code> are read by nothing — and the file says so in place. Compare that with the README row above: same phenomenon (documentation ahead of code), opposite treatment (confessed versus stale). Confession is the difference between debt and deception.</li>
+  </ul>
+
+  <div class="aphorism">Honesty compounds. Every corrected claim makes the next claim more believable.</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Eight questions on the grown system</h2>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.1</span> <span class="ex-dim">— the corpus statistics.</span> Why does folding IDF into the sparse vector at encode time (modifier <code>none</code>) make ingest reproducible in a way that Qdrant-side IDF does not? What must happen to the fitted BM25 encoder when the corpus changes materially, and which Chapter One mechanism already models that situation?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.2</span> <span class="ex-dim">— fusion arithmetic.</span> A chunk is rank 3 in dense and rank 25 in sparse; another is rank 12 in both. With k=60 and equal weights, which fuses higher, and what property of RRF does your answer demonstrate? When would per-branch weights change the outcome?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.3</span> <span class="ex-dim">— failure philosophy.</span> Hybrid mode aborts when sparse vectors are missing; the reranker fails open when its provider throws. State the rule that reconciles these two choices, and classify three more failures of your choosing (judge unavailable, Langfuse partially configured, BM25 encoder unfitted) under it.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.4</span> <span class="ex-dim">— the guard node.</span> The team could have implemented refusal as a prompt instruction ("if the context is insufficient, say so"). Argue why the graph-level guard is strictly stronger, and name the one thing the prompt-based approach still does better.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.5</span> <span class="ex-dim">— statistical reading.</span> The ablation reports hybrid at hit@10 of 0.783 and dense at 0.750 on sixty items, bootstrap CI for the delta of [−0.017, +0.083]. A teammate writes "hybrid beats dense" in the README. Grade their claim using ADR-0010's standards, and state what would make the claim reportable.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.6</span> <span class="ex-dim">— adversarial design.</span> Design one new golden-set category the current six do not cover, name the failure mode it targets, and specify the expected system behavior — including which tier-1 or tier-2 metric would move if the system failed it.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.7</span> <span class="ex-dim">— the stale row.</span> Write, in words, the assertion you would add to <code>test_readme_claims.py</code> to catch the stale "No UI" claim. What makes this class of test harder than a unit test, and why is it worth it anyway?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 3.8</span> <span class="ex-dim">— sequencing.</span> The waves landed in the order retrieval → rerank → generation → observability → evals → adversarial hardening. A mentee proposes building generation first "because it's the visible part." Construct the two strongest arguments for the actual order, each grounded in a specific dependency between waves.</p>
+  </div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>The design record itself</h2>
+
+  <p>This chapter's bibliography is the repository's own. The ADRs — 0001 (hybrid in Qdrant), 0002 (LangGraph query), 0003 (eval strategy, with its uncalibrated-judge confession), 0004 (rerank), 0005 (grounded generation), 0006 (observability), 0008 (evaluation corpus), 0009 (chunking bounds), 0010 (statistical reporting) — are the design record; read them in order and watch the standards rise. Then <code>docs/milestones.md</code> for the M1–M6 narratives, <code>docs/evaluation.md</code> for the harness contract, and the committed artifacts in <code>data/eval/reports/</code> for what a provenance-carrying scorecard looks like. The single most instructive file, pound for pound, may be <code>configs/default.yaml</code> — a configuration file that confesses its own history.</p>
+
+  <h2 id="next"><span class="secnum">Where we go next</span>What remains unbuilt</h2>
+
+  <p>Read the grown system honestly and the frontier names itself: the provider-backed quality scorecard (real embedder, real LLM, calibrated judge) is still out; <code>/metrics</code> is declared but not scraped; the eval gate defaults to report-only; Ragas remains an empty extra awaiting justification. The next chapter takes one of these threads — Qdrant operations in depth: <code>ensure_collection</code> semantics and <code>CollectionMismatchError</code>, HNSW and what approximate search costs recall, payload indexing, and the scroll-versus-search discipline the audits of Chapter Two pre-designed — and reads it against a system that now actually exercises all of it.</p>
+
+  <div class="colophon">
+    End of Chapter Three.<br>
+    The system grew; the discipline is reading what grew.
+  </div>
+
+  <div class="nav">
+    <span><a href="class02.html">← Chapter Two</a></span>
+    <span><a href="index.html">Index</a></span>
+  </div>
+
+</div>
+</body>
+</html>

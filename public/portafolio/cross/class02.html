@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross II — The Error Vocabulary — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  header.chapter{padding:64px 0 26px}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:42px;line-height:1.12;font-weight:500;margin:0 0 22px}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:48px 0;padding-left:1.2em}
+  h2{font-size:24px;font-weight:500;margin:56px 0 14px}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:16px;margin-right:10px;vertical-align:2px}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:56px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:40px 0;text-align:center;font-style:italic;font-size:21px;line-height:1.6}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:20px auto}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:24px 0}
+  pre code{background:none;border:none;padding:0}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  table{width:100%;border-collapse:collapse;margin:28px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:20px 22px 12px;margin:20px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .colophon{margin:72px 0 56px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class01.html">&larr;&nbsp;i&ensp;The free path</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;cross-cutting
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Cross-cutting&ensp;&middot;&ensp;Chapter ii</div>
+  <h1>The Error Vocabulary</h1>
+  <div class="epigraph">
+    You can read a system's maturity in its exceptions. Beginners raise <code>Exception</code>; professionals raise words.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The inventory</h2>
+
+  <p class="lede">Across the five projects, no failure travels anonymously. Every one carries a name, and the names form a vocabulary you can learn in one table:</p>
+
+  <table>
+    <caption>The named failures of the fleet</caption>
+    <thead><tr><th>Project</th><th>Named failure</th><th>Extends</th><th>Carries</th></tr></thead>
+    <tbody>
+      <tr><td><b>P1</b></td><td><code>CollectionMismatchError</code></td><td>—</td><td>Expected vs found collection shape</td></tr>
+      <tr><td><b>P2</b></td><td><code>StepBudgetExceeded</code> · <code>ToolBudgetExceeded</code> · <code>RunAlreadyFinished</code></td><td><code>RuntimeError</code></td><td>What the run must do instead ("answer or refuse")</td></tr>
+      <tr><td><b>P3</b></td><td><code>PolicyError</code> · <code>AgentError</code></td><td><code>RuntimeError</code></td><td>The violated rule, in one sentence</td></tr>
+      <tr><td><b>P4</b></td><td><code>UnknownRepository</code></td><td><code>LookupError</code></td><td>Language-level semantics: this key is not in this mapping</td></tr>
+      <tr><td><b>P5</b></td><td><code>GatewayError</code> with <code>error_type</code></td><td>—</td><td>A status code, a machine token, a <code>Retry-After</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>Three patterns hold across all five. <strong>Named, always:</strong> no bare <code>raise Exception</code>, no stringly-typed returns — each failure kind is a class or a token a caller can branch on. <strong>Subclass the language:</strong> <code>UnknownRepository(LookupError)</code> and the <code>RuntimeError</code> family mean a caller's existing Python intuition just works. <strong>Messages are instructions:</strong> the error text tells the operator what to do next, not merely what went wrong.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>The one seam</h2>
+
+  <p>The vocabulary has exactly one impure word, and P3's Chapter iv flagged it: the orchestrator reclassifies a retry-ceiling <code>PolicyError</code> by grepping its message — <code>"limit exhausted" in str(error)</code>. The lesson generalizes: <strong>an error's type is its contract; its message is its documentation.</strong> Code branches on types, humans read messages, and the day code greps a message, a documentation edit becomes a behavior change.</p>
+
+  <p>The fix is mechanical — a subclass or an <code>error_type</code> attribute, the channel P3's trace payload already reads. What matters is the habit: when you write an exception hierarchy, you are designing the caller's <code>if</code> statement. Give the caller a type to match, and the message stays free to be written for humans.</p>
+
+  <div class="aphorism">
+    Branch on types. Write messages for humans.<br>
+    An error is an API; version it like one.
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Exercises</h2>
+
+  <div class="exercise">
+    <div class="ex-title">C2.1 &ensp;The reading</div>
+    <p>From memory, name each project's principal exception, what it extends, and what its message tells the operator to do. Which single exception in the fleet best deserves the phrase "the error is the runbook entry," and why?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C2.2 &ensp;The subclass</div>
+    <p>Why <code>LookupError</code> for <code>UnknownRepository</code> rather than <code>RuntimeError</code>? Answer in terms of what a caller who has never read RepoMind already knows how to catch, and what semantic claim the base class makes.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C2.3 &ensp;The taxonomy design</div>
+    <p>A new hosted embedder in P1 can fail four ways: auth, quota, timeout, malformed response. Design its exception set: which get new types, which map onto existing ones, and what <code>error_type</code>-style token each carries for the eval harness to count.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">C2.4 &ensp;The audit of your own</div>
+    <p>Take a service you know. List every way it can fail a caller, and check each against the three patterns: named? subclassing the language? message with instructions? Fix the worst offender on paper.</p>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Error Vocabulary is the second cross-cutting chapter. It consolidates P1 Ch 4, P2 Ch 3, P3 Ch 3–4, P4 Ch 2, and P5 Ch 3–4, and it closes with the portfolio's one confessed impurity — included because a taxonomy is proved by how it handles its own exceptions.</p>
+  <p>Name every failure. Extend the language. Branch on types, write for humans.</p>
+</footer>
+
+</div>
+</body>
+</html>

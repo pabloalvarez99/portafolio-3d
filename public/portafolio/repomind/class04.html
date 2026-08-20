@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 — The Walk Before the Index — RepoMind — Portfolio Lectures</title>
+<style>
+  :root{--paper:#f6f1e7;--paper-deep:#efe7d6;--ink:#2b241a;--ink-soft:#5c5142;--ink-faint:#8a7d67;--rule:#c9bda3;--accent:#8a5a2b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.72;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);background-size:26px 26px}
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{padding:34px 0 0;font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{font-variant:small-caps;letter-spacing:.28em;font-size:13px;color:var(--accent);margin-bottom:18px}
+  h1{font-size:44px;line-height:1.12;font-weight:500;margin:0 0 22px;letter-spacing:-.01em}
+  .epigraph{margin:38px 0 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:17.5px;line-height:1.65}
+  .epigraph .attrib{display:block;margin-top:10px;font-style:normal;font-variant:small-caps;letter-spacing:.14em;font-size:12.5px;color:var(--ink-faint)}
+  .ornament{text-align:center;color:var(--ink-faint);letter-spacing:1.2em;font-size:14px;margin:52px 0;padding-left:1.2em}
+  h2{font-size:25px;font-weight:500;margin:64px 0 14px;line-height:1.3}
+  h2 .no{color:var(--accent);font-variant:small-caps;letter-spacing:.1em;font-size:17px;margin-right:10px;vertical-align:2px}
+  h3{font-size:19px;font-weight:500;font-variant:small-caps;letter-spacing:.06em;margin:44px 0 8px;color:var(--ink-soft)}
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{font-size:58px;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--accent)}
+  .aphorism{margin:44px 0;text-align:center;font-style:italic;font-size:21.5px;line-height:1.6;color:var(--ink)}
+  .aphorism::before,.aphorism::after{content:"";display:block;width:52px;border-top:1px solid var(--rule);margin:22px auto}
+  code,kbd{font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:.82em;background:var(--paper-deep);padding:.08em .34em;border-radius:3px;border:1px solid rgba(139,110,60,.18)}
+  pre{background:#2e2820;color:#efe6d2;font-family:"SF Mono","Cascadia Code",Consolas,monospace;font-size:13.5px;line-height:1.6;padding:20px 22px;border-radius:4px;overflow-x:auto;margin:26px 0}
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{float:right;clear:right;width:190px;margin:6px -216px 18px 28px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:8px}
+  .margin-note .mn-tag{display:block;font-variant:small-caps;letter-spacing:.14em;font-size:11px;color:var(--accent);margin-bottom:4px}
+  @media (max-width:980px){.margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:16px;line-height:1.5}
+  caption{caption-side:top;text-align:left;font-variant:small-caps;letter-spacing:.12em;font-size:12.5px;color:var(--ink-faint);padding-bottom:8px}
+  th{font-variant:small-caps;letter-spacing:.08em;font-weight:500;font-size:13.5px;color:var(--ink-soft);text-align:left}
+  th,td{border-top:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{border:1px solid var(--rule);border-radius:4px;padding:22px 24px 14px;margin:22px 0;background:var(--paper-deep)}
+  .exercise .ex-title{font-variant:small-caps;letter-spacing:.12em;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{font-size:13px;color:var(--ink-faint);font-variant:small-caps;letter-spacing:.08em;margin-top:10px;padding-top:8px;border-top:1px dotted var(--rule)}
+  .colophon{margin:80px 0 60px;padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-faint);line-height:1.6}
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class03.html">&larr;&nbsp;iii&ensp;The grammar draws the boundaries</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;repomind
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project IV&ensp;&middot;&ensp;Chapter iv</div>
+  <h1>The Walk Before the Index</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">What the index never sees, and why — <code>repomind/ingest/walk.py</code></p>
+  <div class="epigraph">
+    An index is defined by what it excludes. The exclusions are where the engineering is.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The unglamorous layer that decides everything</h2>
+
+  <p class="lede">Every chapter on retrieval is secretly about its corpus, and every corpus is decided by a walk: the unglamorous function that lists which files exist. Get it wrong in either direction and the index is poisoned before the chunker runs. Include too much — <code>.venv</code>, <code>node_modules</code>, <code>__pycache__</code> — and the answer service cites dependency code as if it were yours; the most common real-world failure of code assistants is answering questions about your project with passages from your dependencies. Include too little — a naive ignore that swallows <code>src/</code> because of a broad pattern — and the assistant goes selectively blind without telling anyone. <code>walk.py</code> is one hundred twenty-five lines that take both failure modes seriously.</p>
+
+  <p>Its contract, from the docstring: <em>"Return sorted, non-symlink files allowed by hierarchical gitignore rules."</em> Three promises — <strong>sorted</strong> (deterministic), <strong>non-symlink</strong> (contained), <strong>hierarchical gitignore</strong> (respectful of the repository's own exclusions). Each promise defends a different property of the index, and each has a section below.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>Hierarchical ignore: the deepest rule wins</h2>
+
+  <p>The naive version of gitignore support reads the root <code>.gitignore</code> and applies it everywhere. Real repositories do not work that way: git's own semantics give <em>every directory</em> the right to own a <code>.gitignore</code>, whose rules apply to its subtree and can <em>negate</em> ancestor rules (<code>!important.log</code> re-includes what a parent excluded). This walk implements the real semantics with a scope stack:</p>
+
+  <pre><code>@dataclass(frozen=True, slots=True)
+class _IgnoreScope:
+    """Gitignore rules interpreted relative to the directory that owns them."""
+    directory: Path
+    spec: GitIgnoreSpec</code></pre>
+
+  <p>Descending into a directory that owns a <code>.gitignore</code> pushes a scope; every candidate path is checked against <em>all</em> live scopes, ancestors first, and — the load-bearing line — <code>if result.include is not None: ignored = result.include</code>. Each scope that has an opinion <em>overwrites</em> the running verdict, so the deepest scope with a matching rule has the final word. A scope that matches nothing (<code>include is None</code>) stays silent and does not clobber an ancestor's verdict. That is exactly git's model, reproduced in twelve lines, and it is why a fixture repository can contain <code>fixtures/ignored_in_fixture/.gitignore</code> and have it behave the way git would.</p>
+
+  <p>One subtlety repays attention: <code>path.relative_to(scope.directory)</code> raising <code>ValueError</code> is caught and turned into <code>continue</code>. A scope only rules its own subtree; a path outside it is not an error, it is simply none of that scope's business. The exception-as-control-flow here is the honest expression of a real precondition — cleaner than an <code>if</code> that duplicates <code>relative_to</code>'s own logic.</p>
+
+  <aside class="margin-note"><span class="mn-tag">the dependency</span>
+  The matching engine is <code>pathspec.GitIgnoreSpec</code> — a third-party library implementing git's wildmatch semantics. The portfolio rule about dependencies applies: do not hand-roll glob-matching semantics that git has already specified and someone has already tested. The engineering value in this file is the <em>scoping</em>, not the matching.
+  </aside>
+
+  <p>Below the hierarchy sits the floor: <code>ALWAYS_IGNORED</code> — <code>.git/</code>, <code>.venv/</code>, <code>venv/</code>, <code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>.mypy_cache/</code>, <code>.ruff_cache/</code> — applied even when the repository has no <code>.gitignore</code> at all. Two judgments live in that tuple. First, the defaults are <em>defaults</em>: a repo that forgot to ignore its virtualenv should not poison the index. Second, and more interesting: <code>.mypy_cache/</code> and <code>.ruff_cache/</code> are in the floor, which tells you the author indexes repositories <em>worked on by agents</em> — these caches are what tool-using assistants leave behind. The always-list is a record of what has actually gone wrong.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>Containment: the symlink policy</h2>
+
+  <p>The second promise is containment, and it is enforced three times, which tells you how often it goes wrong: <code>os.walk(resolved_root, followlinks=False)</code> at the walk level, <code>not candidate.is_symlink()</code> in <code>_directory_is_visible</code>, and <code>absolute.is_symlink()</code> skipping symlinked <em>files</em> in the file loop. The root itself is <code>root.resolve()</code>d before anything starts.</p>
+
+  <p>Why the paranoia? A symlink inside the repository pointing outside it — at <code>/etc</code>, at <code>~/.ssh</code>, at another project — turns a repository walk into a filesystem walk. The index would absorb files the repository does not own, the citations would claim paths the repo does not contain, and on a multi-tenant deployment the walk would read across tenant boundaries. This is not hypothetical: agents that write code also create symlinks, and the captain's own fleet rules (junctions in <code>projects/</code>!) make symlinked trees a daily reality on this machine. The walk's answer is total: <strong>a symlink is not a file the repository owns, full stop — directories are not descended, files are not indexed.</strong> No following, no resolving, no exceptions.</p>
+
+  <p>Note the asymmetry with the root: the <em>root</em> may be reached through a symlink (it is resolved), but nothing <em>inside</em> may be one. You choose where you start; the repository does not get to choose where you end up.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>Determinism as a feature</h2>
+
+  <p>The third promise is order. Sorting appears three times: <code>names[:] = sorted(...)</code> when pruning directories, <code>sorted(filenames)</code> in the file loop, and a final <code>sorted(discovered, key=lambda item: item.path)</code> before returning. Redundant? The first two make the <em>traversal</em> deterministic regardless of filesystem enumeration order (which differs across OSes and even across runs on some filesystems); the final sort is belt and suspenders for the output contract. The effect: <strong>two walks of the same tree produce the same tuple, byte for byte.</strong></p>
+
+  <p>Why pay for that? Because everything downstream inherits it. Chunk ids derived from this walk appear in a stable order; the index build is reproducible; two engineers indexing the same commit get the same index; a diff between two index builds means the <em>repository</em> changed, not the walk. This is P2's clockless trace and P3's contiguous sequence numbers applied to a filesystem: remove every source of incidental variation, and what remains is signal.</p>
+
+  <p>And the paths themselves are POSIX-relative — <code>absolute.relative_to(resolved_root).as_posix()</code> — so a chunk id from this walk looks like <code>src/repomind/index/memory.py</code> on every operating system, including this Windows machine where the walk actually ran. Path discipline again, the same one as P1's <code>source_path</code>: the golden set's <code>path:line</code> pins only survive because the walk promises one canonical path form. The eval harness from Chapter ii is, in the end, a consumer of this function's formatting choices.</p>
+
+  <div class="aphorism">
+    Exclude like git. Follow no symlinks.<br>
+    Sort everything. The index is only<br>
+    as honest as the walk beneath it.
+  </div>
+
+  <p>One last line, the kind that separates a library from a script: <code>raise ValueError(f"repository root is not a directory: {root}")</code>. The function validates its precondition and fails with the offending value in the message. A mistyped path does not produce an empty index that every downstream stage treats as a repository with no files — it produces a named error, at the boundary, immediately. The cheapest debugging is the debugging you never have to do.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — the walk before the index</h2>
+
+  <div class="exercise">
+    <div class="ex-title">4.21 &ensp;The deepest rule wins</div>
+    <p>A repo has <code>*.log</code> in the root <code>.gitignore</code> and <code>!keep.log</code> in <code>logs/.gitignore</code>. Walk the scope-stack evaluation for <code>logs/keep.log</code> and for <code>tmp/keep.log</code>, scope by scope, naming the verdict after each. Then explain the role of <code>include is None</code>: what would go wrong if a non-matching scope reset <code>ignored</code> to <code>False</code>?</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.22 &ensp;The floor</div>
+    <p><code>ALWAYS_IGNORED</code> applies even without any <code>.gitignore</code>. Defend this as a product decision: whose mistake is it protecting against, and why is "the repo should have ignored its own junk" not a sufficient answer for an indexing tool? Then attack it: name a legitimate file a user might <em>want</em> indexed that the floor silently excludes, and propose the escape hatch (or argue there should be none).</p>
+    <div class="ex-dim">comprehension &mdash; section ii; both sides required</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.23 &ensp;Three sorts</div>
+    <p>The walk sorts three times. Which of the three is strictly redundant given the other two, and why might it still be worth keeping as an output-contract guarantee? Ground the answer in what each sort actually determines: traversal order versus return order.</p>
+    <div class="ex-dim">comprehension &mdash; section iv</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.24 &ensp;The junction question</div>
+    <p>The captain's fleet uses directory junctions (<code>projects/</code> links to real repos) — on Windows, <code>Path.is_symlink()</code> behavior for junctions is its own adventure. Investigate (mentally or empirically) what the three-layer symlink defense does to a junction, and state the resulting behavior as a risk assessment: does the walk follow it, skip it, or misidentify it? What test would pin the behavior down so a pathlib change cannot silently alter it?</p>
+    <div class="ex-dim">design &mdash; platform reality intrudes; the test is the deliverable</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.25 &ensp;Watch mode</div>
+    <p>Design incremental re-indexing on top of this walk: a file watcher fires <code>changed(path)</code> events. Which of the walk's three promises (sorted, non-symlink, hierarchical ignore) must the incremental path re-verify per event, and which can it assume from the last full walk? Where does a stale <code>.gitignore</code> edit break your assumptions — a file that was excluded becoming included without its own change event?</p>
+    <div class="ex-dim">design &mdash; the <code>.gitignore</code>-as-input insight is the point</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.26 &ensp;Visibility versus secrecy</div>
+    <p>The walk excludes <code>.git/</code> by default. A feature request arrives: "index git history so the assistant can answer 'when did this function change?'" Sketch the design — where history data would come from (it is not a file walk anymore), what a chunk of <em>history</em> is keyed by (the <code>path::qualname</code> scheme breaks — why?), and what new failure mode this introduces that the current walk's containment promise was specifically built to prevent.</p>
+    <div class="ex-dim">design &mdash; identity-scheme stress, again</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">4.27 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A monorepo's <code>.gitignore</code> uses <code>**/generated/</code>, and the repository contains 40,000 generated files across 3,000 directories. Walk the performance profile of the current implementation: what work is done per directory and per file, where the scope stack helps, and whether directory pruning saves you here. What one-line property of gitignore semantics makes pruning <em>correct</em>, not just fast? (b) An agent working in the repo accidentally runs <code>ln -s / repo_root_link</code> inside the repository. Trace the next index build under the current walk, then under a naive <code>os.walk(followlinks=True)</code> implementation: what gets indexed, what do the citations claim, and how would you detect the poisoning from the index alone?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> The Walk Before the Index was set from a complete read of <code>repomind/ingest/walk.py</code> — 125 lines, three promises, zero glamour. The retrieval chapters of this project (ii and iii) describe what the index can find; this one describes the smaller, stricter thing: what it was allowed to see.</p>
+  <p>Exclude like git. Follow no symlinks. Sort everything. Fail at the boundary, loudly, with the path in the message.</p>
+</footer>
+
+</div>
+</body>
+</html>

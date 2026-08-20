@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter One — Production Ingest · Production RAG Engineering</title>
+<style>
+  /*
+    Design after Rick Rubin's "The Creative Act: A Way of Being" —
+    ivory paper, a narrow measure, generous air, aphorisms given a page's
+    worth of silence, ornament reduced to a hairline. The content is
+    engineering; the reading experience is contemplative.
+  */
+  :root {
+    --paper: #f6f1e7;
+    --ink: #211d16;
+    --soft: #6b6257;
+    --faint: #a89e8d;
+    --rule: #d9d0bf;
+    --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 15vh 26px 20vh; }
+
+  /* ---------- chapter opening: a numeral, a title, silence ---------- */
+  .chapter-no {
+    font-size: 130px; line-height: 1; text-align: center;
+    color: var(--faint); font-weight: 400; letter-spacing: -2px;
+    margin-bottom: 12px; font-variant-numeric: oldstyle-nums;
+  }
+  h1.chapter {
+    font-size: 34px; font-weight: 500; text-align: center;
+    margin: 0 0 14px; letter-spacing: 0.5px; line-height: 1.25;
+  }
+  .epigraph-line {
+    text-align: center; font-style: italic; color: var(--soft);
+    font-size: 16px; margin-bottom: 10vh;
+  }
+  .epigraph-line .sep { display: block; margin: 18px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 18px; }
+
+  /* ---------- table of contents: a quiet list ---------- */
+  .toc { text-align: center; margin: 0 0 12vh; font-size: 16px; }
+  .toc .toc-head {
+    font-variant: small-caps; letter-spacing: 3px; font-size: 14px;
+    color: var(--faint); margin-bottom: 22px;
+  }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 7px 0; }
+  .toc a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); transition: color .2s; }
+  .toc a:hover { color: var(--accent); }
+
+  /* ---------- sections ---------- */
+  h2 {
+    font-size: 23px; font-weight: 500; text-align: center;
+    margin: 14vh 0 6px; letter-spacing: 0.3px; line-height: 1.35;
+  }
+  h2 .secnum {
+    display: block; font-size: 13px; color: var(--faint);
+    font-variant: small-caps; letter-spacing: 4px; margin-bottom: 14px; font-weight: 400;
+  }
+  h3 {
+    font-size: 19px; font-weight: 500; text-align: center;
+    margin: 8vh 0 4px; font-style: italic; color: var(--soft);
+  }
+  .fleuron { text-align: center; color: var(--faint); font-size: 18px; margin: 9vh 0 -6vh; letter-spacing: 12px; }
+
+  p { margin: 0 0 26px; text-align: left; }
+  p:first-of-type { margin-top: 34px; }
+
+  /* ---------- the aphorism: one idea alone on the page ---------- */
+  .aphorism {
+    text-align: center; font-style: italic;
+    font-size: 23px; line-height: 1.6; color: var(--ink);
+    margin: 11vh 8px; padding: 0 6px;
+  }
+  .aphorism::before, .aphorism::after {
+    content: ""; display: block; width: 42px; margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+  .aphorism::before { margin-bottom: 34px; }
+  .aphorism::after { margin-top: 34px; }
+
+  /* ---------- marginal note (was: industry note) ---------- */
+  .margin-note {
+    font-size: 16px; line-height: 1.75; color: var(--soft);
+    border-left: 1px solid var(--rule); padding: 4px 0 4px 22px;
+    margin: 7vh 0 7vh 12px; font-style: italic;
+  }
+  .margin-note .mn-tag {
+    display: block; font-style: normal; font-variant: small-caps;
+    letter-spacing: 3px; font-size: 12.5px; color: var(--faint); margin-bottom: 10px;
+  }
+  .margin-note p { margin: 0 0 12px; font-size: 16px; }
+  .margin-note p:last-child { margin-bottom: 0; }
+
+  /* ---------- code: quiet, monospaced, unboxed ---------- */
+  code {
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 0.82em; color: #4a3f2e;
+  }
+  pre {
+    margin: 7vh 0; padding: 26px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: none; overflow-x: auto;
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.7; color: #4a3f2e;
+  }
+  pre code { color: inherit; }
+
+  /* ---------- tables: hairlines only ---------- */
+  table {
+    width: 100%; border-collapse: collapse; margin: 7vh 0;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  caption {
+    caption-side: top; text-align: center; font-style: italic;
+    color: var(--soft); font-size: 15px; padding-bottom: 16px;
+  }
+  th {
+    text-align: left; font-weight: 500; font-variant: small-caps; letter-spacing: 1.5px;
+    font-size: 12.5px; color: var(--soft);
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    padding: 10px 10px 10px 0;
+  }
+  td { border-bottom: 1px solid var(--rule); padding: 11px 10px 11px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--ink); }
+
+  /* ---------- exercises: numbered, hushed ---------- */
+  .exercise { margin: 34px 0; padding-left: 22px; border-left: 1px solid var(--rule); }
+  .exercise p { margin: 0; font-size: 17.5px; }
+  .ex-title { font-variant: small-caps; letter-spacing: 2px; font-size: 15px; color: var(--accent); }
+  .ex-dim { font-style: italic; color: var(--soft); font-size: 15.5px; }
+
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 10px; }
+
+  /* ---------- closing ---------- */
+  .colophon {
+    text-align: center; font-style: italic; color: var(--soft);
+    font-size: 17px; margin-top: 16vh;
+  }
+  .nav {
+    display: flex; justify-content: space-between; margin-top: 8vh;
+    font-size: 14px; font-variant: small-caps; letter-spacing: 2px;
+  }
+  .nav a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .nav a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">1</div>
+  <h1 class="chapter">Production Ingest</h1>
+  <div class="epigraph-line">
+    Production RAG Engineering · Lesson L2 · anchor: milestone M1 of <code>production-rag</code>
+    <span class="sep"></span>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-head">Contents</div>
+    <ol>
+      <li><a href="#s11">Why this chapter comes first</a></li>
+      <li><a href="#s12">What production ingest actually means</a></li>
+      <li><a href="#s13">Documents, chunks, points, payloads</a></li>
+      <li><a href="#s14">Chunking: where retrieval quality is decided</a></li>
+      <li><a href="#s15">Identity: hashing and the idempotent upsert</a></li>
+      <li><a href="#s16">Embeddings as geometry — a first pass</a></li>
+      <li><a href="#s17">Designing for consumers that do not exist yet</a></li>
+      <li><a href="#s18">Incremental ingest versus full reindex</a></li>
+      <li><a href="#s19">Economics: batching, tokens, retries, failure</a></li>
+      <li><a href="#s110">The pipeline in the repository</a></li>
+      <li><a href="#s111">A document's journey, end to end</a></li>
+      <li><a href="#s112">Anti-patterns: how to read tutorial code</a></li>
+      <li><a href="#summary">Summary</a> · <a href="#exercises">Exercises</a> · <a href="#reading">Readings</a> · <a href="#appendices">Appendices</a></li>
+    </ol>
+  </nav>
+
+  <p>There is a particular kind of incident that every team running retrieval in production eventually meets. A user asks a question the system should answer easily. The retriever returns plausible text. The answer is wrong — confidently, citably wrong — and the postmortem ends somewhere nobody thought to look: not the model, not the prompt, not the database, but the Tuesday-afternoon pipeline that turned documents into vectors three weeks earlier. A splitter cut a policy paragraph in half. A path was absolute on one machine and relative on another. An edited document was re-embedded under a new identity while its stale twin kept answering questions. Every layer downstream performed flawlessly on top of poisoned input.</p>
+
+  <p>This chapter is about that pipeline. Ingest — the stage that loads documents, cuts them into chunks, embeds them, and writes them to the vector store — is the least glamorous stage of a RAG system and the one that decides its ceiling. It is also the only stage that spends money in bulk: a query costs one embedding, while a careless re-ingest of a large corpus costs a corpus's worth of embeddings, every time, forever.</p>
+
+  <div class="aphorism">Ingest is a contract with every stage that comes after it — and in your repository, that contract already exists in code.</div>
+
+  <p>Our job here is to read your own M1 milestone the way a staff engineer would: not as "it works," but as a set of deliberate design decisions, each with a trade-off, each with a named debt, each with a downstream consumer who will someday be grateful or furious.</p>
+
+  <p>By the end of the chapter you should be able to do five things. Explain the document → chunk → point → payload model and why each layer changes for different reasons. Design an idempotent upsert scheme from content hashing and deterministic IDs, and predict its exact behavior when the corpus is unchanged, edited, shrunk, or re-chunked. Critique tutorial-grade ingest and name precisely which downstream stage each shortcut corrupts. Defend the fake-embedder/OpenAI-embedder split as testing and cost architecture rather than toy code. And reason about ingest economics — batching, token estimation, skip-unchanged, full reindex — at the level of a design document. The exercises at the end of the chapter test each of these; answer them in writing, from memory, before consulting the answer key.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Scope discipline</span>
+    <p>Everything taught as <em>live</em> in this chapter exists in M1: the dense-only pipeline, the two embedders, the stable point IDs, the payload schema, the CLI, the offline test suite, the golden set seed. Sparse retrieval, hybrid fusion, reranking, generation with citations, the query endpoint, and Ragas-in-CI are roadmap — they appear here only to justify decisions M1 already made. Every claim is verifiable in minutes: the pipeline lives in <code>src/production_rag/ingest/</code>, the embedding seam in <code>src/production_rag/retrieval/embeddings.py</code>, the store in <code>src/production_rag/retrieval/store.py</code>; the collection is <code>production_rag</code> with a named vector called <code>dense</code> under Cosine distance; the corpus is nine markdown files in <code>data/raw/sample/</code>; the dry run yields roughly sixty-six chunks.</p>
+  </div>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s11"><span class="secnum">Section 1.1</span>Why this chapter comes first</h2>
+
+  <p>The ordering of this course is not arbitrary, and neither is the ordering of the milestones. M1 is ingest because every later milestone is a <em>consumer</em> of what ingest wrote, and this chapter comes first for the same reason. Follow the dependency chain forward and the point makes itself.</p>
+
+  <p>M2 will add sparse vectors and hybrid fusion over the chunks M1 produced. If the chunks are bad, hybrid search gives you two retrieval mechanisms finding garbage instead of one — fusion cannot average away a poisoned candidate set. The reranker after that reorders candidates; it cannot resurrect an answer that chunking destroyed, because a reranker only sees what retrieval returns. Generation with citations can only cite the fields ingest chose to store: if <code>heading</code> never made it into the payload, no prompt engineering will ever produce a section-level citation. And the evaluation harness measures retrieval against <code>data/eval/golden.jsonl</code>, whose expected answers are recorded as <code>source_path</code> strings — strings that ingest itself wrote into the payload. A drift in path format and every eval scores zero while retrieval is secretly fine.</p>
+
+  <p>The economic argument compounds the architectural one. A single user query embeds a few hundred tokens and runs one vector search — fractions of a cent. A full re-ingest of a fifty-thousand-document corpus embeds perhaps four hundred thousand chunks. Multiply by a nightly cron job written by someone who re-ingests everything "to be safe," with no change detection: a one-time cost has become a permanent tax that scales with the size of the corpus rather than with any value delivered. Ten thousand documents become roughly eighty thousand chunks at perhaps three hundred tokens each — twenty-four million tokens. At a representative embedding price, on the order of fifty cents per full pass, which sounds trivial until it runs nightly against an unchanged corpus and buys nothing. The point is never the dollar figure; it is that an ungated pipeline converts cost into rent.</p>
+
+  <div class="aphorism">Bad ingest is poison upstream of every metric you will ever compute.</div>
+
+  <p>A recall@5 of 0.40 might mean your retriever is weak — or it might mean ingest cut every paragraph mid-sentence and the answers no longer exist as retrievable units. You will not be able to tell these apart from the metric. You can only tell them apart if ingest was built to be inspected.</p>
+
+  <h2 id="s12"><span class="secnum">Section 1.2</span>What production ingest actually means</h2>
+
+  <p>Here is the working definition, and it is worth parsing word by word: production ingest is a <strong>deterministic, idempotent, observable</strong> pipeline that transforms raw documents into <strong>addressable, citable, recomputable</strong> points in a vector store — such that running it twice on the same input is a no-op, running it on changed input touches only what changed, and every point carries enough metadata to be traced back to its source by a human, an eval harness, or a generator that does not exist yet.</p>
+
+  <p>Four adjectives carry the load. <em>Deterministic</em> means same input, same output, on any machine, on any run — no randomness in identifiers, no dependence on wall-clock time, absolute paths, or dictionary ordering. <em>Idempotent</em> means the second run over the same corpus is a no-op on collection state. <em>Observable</em> means you can answer "what did the last run do?" from artifacts — counts, run identifiers, payload fields — rather than by re-running it and reading logs. And <em>recomputable</em> means the collection is a derived artifact: given the corpus and the code, you can destroy the store and rebuild the same thing. The source of truth is the corpus plus the pipeline, never the database.</p>
+
+  <p>The contrast case is the notebook version of this chapter, which fits in one sentence: "I loaded a PDF, split it, embedded it, and got vectors." That sentence hides every decision that matters. What identifier did each vector receive? What happens on the second run — duplicates? Can chunk seven be traced to page three of a specific file? What did it cost, and what will the next run cost? When one sentence in the source changes, what exactly happens? The notebook answers none of these because it was never asked. Production ingest is the same four verbs — load, chunk, embed, upsert — with all of the questions answered in code. That is the entire difference, and it is why "I built a RAG in a weekend" impresses no one at the staff level while "my ingest is idempotent and hash-gated, and here is the test that proves it" does.</p>
+
+  <h2 id="s13"><span class="secnum">Section 1.3</span>Documents, chunks, points, payloads</h2>
+
+  <p>Four nouns structure everything in this chapter, and the discipline is in keeping them separate, because they have different lifecycles and different owners of truth.</p>
+
+  <p>A <strong>document</strong> is the raw artifact as loaded: full text plus provenance — a source path, perhaps a title. It exists in memory during the run and is never what you store. Documents are the unit of human authorship and filesystem organization, and nothing downstream ever retrieves one.</p>
+
+  <p>A <strong>chunk</strong> is a retrievable unit of text derived from a document. This is the granularity your retriever will ever see; users do not retrieve documents, they retrieve chunks. Every retrieval-quality decision you make is ultimately a chunking decision wearing other clothes.</p>
+
+  <p>A <strong>point</strong> is the store-level record: an identifier, one or more named vectors, and a payload. A chunk becomes a point when it is paired with its embedding. The point is the unit of storage, update, and deletion — the database knows nothing about your documents and chunks except what points tell it.</p>
+
+  <p>A <strong>payload</strong> is the metadata sidecar attached to the point, and it is what turns a vector-search hit into something <em>usable</em>: the text itself for the future generator's context window, the source path and heading for citations, the content hash for idempotency forensics, the run identifier for auditing.</p>
+
+  <p>Why insist on the separation? Because the layers change for different reasons. You re-chunk when retrieval quality disappoints, without changing the embedding model. You swap embedding models — the M1 fake at dimension 32, OpenAI at 1536, something better next year — without re-chunking. You migrate vector databases without touching either. You add payload fields for a new consumer without re-embedding.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">In review</span>
+    <p>The most common staff-level comment on junior ingest code is <em>"you conflated the chunk with the point."</em> The tell is a pipeline where changing the chunk size forces a full re-embed because the chunker and the embedder share one data structure. Keep the boundaries clean and each stage becomes independently testable — which is precisely how M1's test suite is organized.</p>
+  </div>
+
+  <h2 id="s14"><span class="secnum">Section 1.4</span>Chunking: where retrieval quality is actually decided</h2>
+
+  <p>The naive splitter cuts every N characters with overlap. It does not know what a sentence is, let alone a heading. Structure-aware — recursive — splitting exists because semantic boundaries and character boundaries almost never align. The algorithm tries the coarsest separator first, section headings and paragraph breaks, and recurses to finer ones — sentences, then hard character cuts — only when a block still exceeds the size budget. The intent is that every chunk should be the largest coherent unit that fits, not an arbitrary slice of a byte stream.</p>
+
+  <p>The failure modes are four, and each has a recognizable downstream signature:</p>
+
+  <table>
+    <caption>The four ways chunking fails, and what each one breaks</caption>
+    <tr><th>Failure mode</th><th>What it looks like</th><th>Downstream damage</th></tr>
+    <tr><td>Chunks too small</td><td>"It should be noted that" becomes a chunk</td><td>The embedding has almost no semantics to encode; nearest neighbors of noise are noise; retrieval returns confetti</td></tr>
+    <tr><td>Chunks too large</td><td>2,000-token chunks spanning three topics</td><td>The embedding averages everything and matches nothing specific; retrieved text drowns the generator's context window</td></tr>
+    <tr><td>Mid-sentence cuts</td><td>Chunk ends "…the main reason is"</td><td>The answer splits across two chunks; neither ranks well alone; recall collapses on exactly the questions that matter</td></tr>
+    <tr><td>Lost headings</td><td>Body text with no section context</td><td>"Refunds are processed within 5 days" — of <em>what</em>? The topical signal vanishes from embedding input and payload alike</td></tr>
+  </table>
+
+  <p>Headings deserve emphasis because they do double duty. As <em>embedding context</em>, a chunk conditioned on its heading retrieves well for questions phrased at the topic level even when the body never repeats the topic word. As <em>citation context</em>, a payload <code>heading</code> field lets the eventual generator name a section instead of a bare filename. This is why M1 carries <code>heading</code> as a first-class payload field rather than hoping the text happens to contain it.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Calibration</span>
+    <p>Chunk size is not a correctness parameter; it is a retrieval-quality parameter whose optimum depends on your corpus, your embedder, and your query distribution. Anyone who tells you "512 tokens is best" without reference to an evaluation is quoting a blog post, not engineering. The portfolio-grade move: pick a defensible default, expose it in config — M1 puts it in <code>configs/default.yaml</code> — and let the eval harness tune it with data in a later milestone.</p>
+  </div>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s15"><span class="secnum">Section 1.5</span>Identity: content hashing and the idempotent upsert</h2>
+
+  <p>Here is the heart of the chapter, and the mechanism M1 gets right. Every chunk's identity is derived, deterministically, from three inputs:</p>
+
+  <pre><code>point_id = uuid5(namespace, source_path + chunk_index + content_sha256)</code></pre>
+
+  <p>Each input earns its place. The source path says which document; the chunk index says which position within it; the content hash says <em>what the chunk actually says</em>. That third input is the one that turns identity into content-addressing, and its behavior is best understood by walking the four scenarios that production will inevitably produce — being able to do this cold is what interviewers probe.</p>
+
+  <p><strong>The unchanged corpus, re-ingested.</strong> Same text yields the same hash, the same uuid5, and an upsert that targets the same point and overwrites it with identical data. The collection is unchanged, modulo the run identifier in the payload — which legitimately changes, because it records the provenance of the last write rather than the identity of the point. Run the CLI ten times and the tenth collection equals the first.</p>
+
+  <div class="aphorism">Deterministic IDs prevent duplicates. Hash-gating prevents re-embedding. Two mechanisms, two problems.</div>
+
+  <p><strong>One sentence edited.</strong> The edited chunk's hash changes, its point ID changes, and the upsert writes a <em>new</em> point. Unedited chunks keep their identities and are skipped. But the old version of the edited chunk is not deleted — it lingers as an <strong>orphan</strong>: a point whose content no longer exists in the corpus, still retrievable, still citable, still wrong.</p>
+
+  <p><strong>A document deleted.</strong> Nothing in a pure upsert pipeline ever deletes. Every point of the departed document becomes an orphan, because nothing about a deleted file flows through a pipeline that only reads what exists.</p>
+
+  <p><strong>The chunker configuration changed.</strong> Boundaries shift, indices and hashes change wholesale, and you mint what is effectively a second collection's worth of new points on top of the old. This is the orphan storm, and it is why structural changes belong behind <code>--recreate-collection</code> rather than behind a hopeful re-upsert.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Named debt</span>
+    <p><strong>Stable IDs give you idempotent writes, not automatic deletes.</strong> M1 accepts this, and the README says so. The later fix is a garbage-collection pass — after ingest, delete points whose document still exists but whose hash did not appear in the latest run, diffable via the run identifier — or simply recreate the collection after structural changes. Naming your debt in the README is a portfolio feature; pretending it does not exist is a red flag any senior reviewer will find in thirty seconds.</p>
+  </div>
+
+  <p>And the implementation detail to carry into every future system: uuid5 is deterministic and derived from content; uuid4 is random. Any ingest that mints random identifiers per run has <em>defined idempotency away</em> — the second run inserts a duplicate of every point, and the database will happily store them all. If you take one line of code's worth of wisdom from this chapter, take that one.</p>
+
+  <h2 id="s16"><span class="secnum">Section 1.6</span>Embeddings as geometry — a first pass</h2>
+
+  <p>Chapter Two opens the embedding space fully; here we need only the contract. An embedding model is a function from text to ℝⁿ trained so that semantically similar texts land near each other under cosine distance. The math fits on an index card:</p>
+
+  <pre><code>cosine(u, v) = (u · v) / (‖u‖ · ‖v‖)</code></pre>
+
+  <p>Direction agreement, magnitude discarded. A chunk that says something once and a chunk that says it at twice the length score as similar — which is what you want when chunk length varies but importance does not. What the guarantee covers is <em>aboutness</em>; what it pointedly does not cover is <em>truth</em>. "The refund window is thirty days" and "the refund window is forty-five days" are near-neighbors — arguably nearer to each other than either is to any correct statement about shipping. Retrieval proposes candidates on the right topic; adjudicating which is current and correct is the job of stages that read the actual text.</p>
+
+  <p>This framing explains the <strong>fake embedder</strong>, which is not a toy and which you should be able to defend under hostile questioning. The fake is deterministic, thirty-two-dimensional, and free; its role is architectural. It lets the entire plumbing — chunking, hashing, upsert, idempotency — be tested offline, deterministically, at zero cost, in CI, with no secret in the environment. It enforces that the pipeline depends on an embedder <em>interface</em> rather than on OpenAI. A fixture-based mock can verify that a call happened; the fake is a genuine implementation whose outputs flow through the whole system and can be asserted on. If your pipeline only works with a live API key, you do not have a pipeline; you have a demo with a secret dependency. What the fake can never test is semantics — whether the refund question retrieves the refund chunk — but that boundary is Chapter Two's subject, table and all.</p>
+
+  <h2 id="s17"><span class="secnum">Section 1.7</span>Designing for consumers that do not exist yet</h2>
+
+  <p>Two M1 decisions look like over-engineering until you price their alternatives. Both are instances of the same principle: <strong>write the data your future consumers need at the moment it is cheapest to write</strong> — which is at ingest, the only stage that ever sees the original document structure.</p>
+
+  <p>The first is the <strong>named vector</strong>. Qdrant lets one point carry several vectors in named slots, and M1 writes to a slot called <code>dense</code> even though no sparse vector exists. If M1 had used an anonymous single vector, then M2's hybrid retrieval would require a schema change — in practice a new collection, a full re-ingest, and a query-code migration. By naming the vector now, M2 becomes an addition: a second slot, a second embedding path, a fusion combiner. Schema decisions are cheapest before data exists and most expensive after.</p>
+
+  <p>The second is <strong>payload-first design</strong>. Every field a future consumer will need is written today: <code>text</code> for generation's context; <code>source_path</code>, <code>title</code>, <code>heading</code>, and <code>chunk_index</code> for citations; <code>content_sha256</code>, <code>doc_id</code>, and <code>ingest_run_id</code> for orphan collection and audit; <code>token_count_est</code> for cost accounting and chunk-size tuning; <code>embedded_model</code> for provenance on the day you migrate models. Retrofitting one payload field onto a hundred thousand existing points is a migration job. Writing it now is one line.</p>
+
+  <div class="aphorism">For every retrieved point, the system must be able to name the document, the section, and the chunk it came from.</div>
+
+  <p>A retrieved point that cannot be traced is not a search result; it is an anonymous assertion.</p>
+
+  <h2 id="s18"><span class="secnum">Section 1.8</span>Incremental ingest versus full reindex</h2>
+
+  <p>Two legitimate philosophies exist, and choosing between them is a design decision, not a personality trait.</p>
+
+  <table>
+    <caption>Two philosophies of re-ingestion</caption>
+    <tr><th></th><th>Incremental (skip unchanged)</th><th>Full reindex</th></tr>
+    <tr><td><strong>Steady-state cost</strong></td><td>O(changed docs)</td><td>O(corpus) every run</td></tr>
+    <tr><td><strong>Correctness surface</strong></td><td>High: orphans, deletes, chunker changes, hash bugs</td><td>Low: the collection always equals the corpus</td></tr>
+    <tr><td><strong>Operational complexity</strong></td><td>Needs GC/purge, diffing, run tracking</td><td>Needs downtime or a blue/green collection swap</td></tr>
+    <tr><td><strong>Best when</strong></td><td>Large corpus, frequent small updates</td><td>Small/medium corpus, or structural changes (new chunker, embedder, schema)</td></tr>
+  </table>
+
+  <p>M1's position is the mature one, and it is worth being able to say why. The pipeline is <em>structurally</em> incremental-capable — stable IDs and hashes make skip-unchanged possible — but <em>pragmatically</em> it leans on full reindex for anything structural, via <code>--recreate-collection</code>. Correctness of the simple path first; optimization of the incremental path when corpus size demands it. Reversing that order — building clever incremental machinery over a nine-document corpus — is résumé-driven development.</p>
+
+  <h2 id="s19"><span class="secnum">Section 1.9</span>Economics: batching, tokens, retries, and failure</h2>
+
+  <p>On the OpenAI path, the embedding call is a scarce, fallible, metered resource, and the pipeline treats it as one. Texts are <strong>batched</strong> per API call rather than sent one at a time, because per-call overhead dominates at small batch sizes while provider limits cap the top end. Tokens are <strong>estimated</strong> — <code>token_count_est</code> is in the payload for a reason — so that cost accounting happens before the invoice and the chunker's size budget is validated against reality. Unchanged chunks are <strong>never re-embedded</strong>; the hash gate from §1.5 is also the cost gate. Transient failures get <strong>retries with backoff</strong>, because rate-limit responses are normal at batch scale and a retry without backoff is a denial-of-service attack on your own quota.</p>
+
+  <p>And failure atomicity is decided before it happens, not during the incident: if embedding fails for three of sixty-six chunks, does the run upsert sixty-three, or fail? A half-written collection that <em>looks</em> complete is worse than an honest failure — it degrades evals in ways that point at the retriever. M1's answer is discoverable in the code and the runbook, which is where such answers belong.</p>
+
+  <p>The fake path exists so that every piece of this machinery — batching, retry policy, hash gating — is testable without a network. Cost machinery that can only be exercised against a paid API is cost machinery you will discover is broken on the invoice.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s110"><span class="secnum">Section 1.10</span>The pipeline in the repository</h2>
+
+  <p>Theory now maps to paths. The data flow, annotated with where each concept lives:</p>
+
+  <pre><code>data/raw/sample/*.md
+        │
+        ▼
+   ┌─────────┐   Document(content, source_path, title)
+   │  LOAD   │   source_path normalized HERE — corpus-relative, POSIX
+   └────┬────┘
+        ▼
+   ┌─────────┐   Chunk(text, heading, chunk_index, token_count_est)
+   │  CHUNK  │   heading-aware split; size budget from configs/default.yaml
+   └────┬────┘
+        ▼
+   ┌─────────┐   content_sha256 → uuid5(source_path, chunk_index, hash)
+   │  HASH   │   ← idempotency lives HERE, not in the database
+   └────┬────┘
+        ▼
+   ┌─────────┐   fake (dim 32, deterministic) │ openai (dim 1536, paid)
+   │  EMBED  │   same interface → retrieval/embeddings.py
+   └────┬────┘
+        ▼
+   ┌─────────┐   ensure_collection("production_rag", vector "dense", Cosine)
+   │  UPSERT │   point = { id, vector.dense, payload }   → retrieval/store.py
+   └────┬────┘
+        ▼
+   Qdrant — collection is a DERIVED artifact; corpus + code can rebuild it</code></pre>
+
+  <table>
+    <caption>Concept → location → what to look at</caption>
+    <tr><th>Concept</th><th>Location</th><th>What to look at</th></tr>
+    <tr><td>Loaders</td><td><code>src/production_rag/ingest/</code> (loader module)</td><td>How <code>content</code>, <code>source_path</code>, <code>title</code> are constructed</td></tr>
+    <tr><td>Chunking</td><td><code>src/production_rag/ingest/</code> (chunking module)</td><td>Separator order, size budget, heading capture, <code>chunk_index</code>, <code>token_count_est</code></td></tr>
+    <tr><td>Hashing &amp; stable IDs</td><td><code>src/production_rag/ingest/</code></td><td><code>content_sha256</code> per chunk; the uuid5 composition</td></tr>
+    <tr><td>Pipeline orchestration</td><td><code>src/production_rag/ingest/</code> (pipeline module)</td><td>Stage wiring; where <code>ingest_run_id</code> is stamped</td></tr>
+    <tr><td>CLI</td><td><code>python -m production_rag.ingest</code></td><td>Embedder selection (fake default, OpenAI optional); <code>--recreate-collection</code></td></tr>
+    <tr><td>Embeddings seam</td><td><code>src/production_rag/retrieval/embeddings.py</code></td><td>One interface; Fake (dim 32) and OpenAI (dim 1536) implementations</td></tr>
+    <tr><td>Qdrant store</td><td><code>src/production_rag/retrieval/store.py</code></td><td><code>ensure_collection</code> (named vector <code>dense</code>, Cosine) and <code>upsert</code></td></tr>
+    <tr><td>Configuration</td><td><code>configs/default.yaml</code> (ingest block)</td><td>Corpus path, collection name, chunking params, embedder choice</td></tr>
+    <tr><td>Corpus</td><td><code>data/raw/sample/</code></td><td>~9 markdown docs → ~66 chunks on dry run</td></tr>
+    <tr><td>Golden set seed</td><td><code>data/eval/golden.jsonl</code></td><td>~12 questions with <code>expected_source_paths</code></td></tr>
+    <tr><td>Tests</td><td>test suite</td><td>Offline unit tests; Qdrant integration gated behind <code>RUN_QDRANT_TESTS=1</code></td></tr>
+  </table>
+
+  <h3>The discipline of source_path</h3>
+
+  <p>One field deserves its own meditation because it breaks everything while looking like hygiene. The rule is: <strong>corpus-relative, normalized paths, always.</strong></p>
+
+  <p><strong>Relative</strong>, because an absolute path ties every point to one machine's filesystem layout — the same document ingested on your laptop and in CI would receive different source paths, hence different uuid5 inputs, hence different point IDs and a collection full of duplicates. <strong>Normalized</strong>, because <code>./refund-policy.md</code>, <code>refund-policy.md</code>, and <code>data/raw/sample/refund-policy.md</code> are three different strings to a hash and three different strings to an eval's string-equality check.</p>
+
+  <p>And the eval dependency is the sharp edge: the golden set records expected source paths, and scoring compares them against payload values <em>as strings</em>. If paths drift — a renamed directory, a flipped separator, a corpus refactor — every golden question silently scores zero and you will spend a week fixing a retriever that was never broken.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Protocol fields</span>
+    <p>Treat any payload field that participates in identity (uuid5 inputs) or in eval comparisons as a <strong>protocol field</strong>: its format is a contract, changes are breaking changes, and it deserves a test that pins the format. Path normalization reads like hygiene. It is a correctness feature.</p>
+  </div>
+
+  <h2 id="s111"><span class="secnum">Section 1.11</span>A document's journey, end to end</h2>
+
+  <p>Abstraction now becomes concrete. Follow one fictional but realistic corpus member, <code>data/raw/sample/refund-policy.md</code>:</p>
+
+  <pre><code># Refund Policy
+
+Customers may request a refund within 30 days of purchase.
+Digital goods are refundable within 14 days of purchase.
+
+## Processing
+
+Refunds are issued to the original payment method only.
+Processing takes up to 5 business days after approval.</code></pre>
+
+  <p><strong>Load.</strong> The loader produces a Document: full content, <code>source_path = "refund-policy.md"</code> relative to the corpus root, <code>title = "Refund Policy"</code> from the H1.</p>
+
+  <p><strong>Chunk.</strong> Heading-aware splitting yields two coherent chunks. Chunk 0, under heading "Refund Policy": <em>"Customers may request a refund within 30 days of purchase. Digital goods are refundable within 14 days of purchase."</em> Chunk 1, under heading "Processing": <em>"Refunds are issued to the original payment method only. Processing takes up to 5 business days after approval."</em> Note what did not happen: no mid-sentence cut, no orphan paragraph, and the <code>## Processing</code> heading survived as payload rather than vanishing into a character window.</p>
+
+  <p><strong>Hash.</strong> <code>content_sha256</code> is computed over the exact chunk text — a stable fingerprint, call it <code>a1b2…f9</code> for chunk 0. Any change to any character changes the fingerprint; identical text hashes identically forever.</p>
+
+  <p><strong>Identify.</strong> <code>point_id = uuid5(namespace, "refund-policy.md" + 0 + "a1b2…f9")</code> — the same UUID on every run, on every machine, with no coordination.</p>
+
+  <p><strong>Upsert.</strong> The point that lands in Qdrant, on the fake path, looks like this:</p>
+
+  <pre><code>{
+  "id": "7c9e1d2a-…-deterministic-uuid5",
+  "vector": { "dense": [0.0213, -0.1170, 0.0842, "…"] },
+  "payload": {
+    "chunk_id": "refund-policy.md#0",
+    "text": "Customers may request a refund within 30 days of purchase. …",
+    "source_path": "refund-policy.md",
+    "title": "Refund Policy",
+    "heading": "Refund Policy",
+    "chunk_index": 0,
+    "content_sha256": "a1b2…f9",
+    "doc_id": "refund-policy.md",
+    "token_count_est": 22,
+    "ingest_run_id": "2026-08-11T00:42Z-fake",
+    "embedded_model": "fake-32"
+  }
+}</code></pre>
+
+  <p>Read the payload as a set of answers to future questions. <code>text</code>: what do I show the model? <code>source_path</code>, <code>title</code>, <code>heading</code>: what do I cite? <code>content_sha256</code>, <code>doc_id</code>: is this point current? <code>ingest_run_id</code>: which run wrote it? <code>embedded_model</code>: which model's geometry does this vector live in?</p>
+
+  <p><strong>Re-ingest.</strong> Now run the four scenarios from §1.5 against this document:</p>
+
+  <table>
+    <caption>What re-ingestion does to one document</caption>
+    <tr><th>Input change</th><th>Hash</th><th>Point ID</th><th>Result</th></tr>
+    <tr><td>Nothing changed</td><td>Same</td><td>Same</td><td>Identical overwrite; zero new embeddings under hash-gating</td></tr>
+    <tr><td>"30 days" → "45 days"</td><td>New for chunk 0</td><td>New for chunk 0</td><td>New point written; <strong>the old point lingers as an orphan</strong></td></tr>
+    <tr><td>File deleted</td><td>—</td><td>—</td><td>Both points orphaned; pure upsert never deletes</td></tr>
+    <tr><td>Chunker changed</td><td>New everywhere</td><td>New everywhere</td><td>Orphan storm; correct tool is <code>--recreate-collection</code></td></tr>
+  </table>
+
+  <p>The orphan in row two is not hypothetical: a week later retrieval can still surface "30 days," and a future generator will happily cite it. The interim discipline — recreate after corpus edits, purge pass on the roadmap — belongs in the README in plain language.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="s112"><span class="secnum">Section 1.12</span>Anti-patterns: how to read tutorial code</h2>
+
+  <p>The following table is the chapter in negative. Each row is a real pattern found in real tutorials, the portfolio-grade counterpart, the precise damage, and — most usefully — the cheap experiment that exposes it.</p>
+
+  <table>
+    <caption>Ten shortcuts, ten failures, ten five-minute experiments</caption>
+    <tr><th>#</th><th>Tutorial-grade</th><th>Portfolio-grade (M1)</th><th>What it breaks</th><th>How you detect it</th></tr>
+    <tr><td>1</td><td>One giant chunk per file</td><td>Structure-aware chunks with heading context</td><td>Embeddings average everything; precise retrieval impossible</td><td>9 docs → 9 chunks is a smell</td></tr>
+    <tr><td>2</td><td>Random UUID per point per run</td><td><code>uuid5(source_path, chunk_index, content_sha256)</code></td><td>Second run duplicates the collection</td><td>Run ingest twice; compare point counts</td></tr>
+    <tr><td>3</td><td>Embed everything on every run</td><td>Hash-gated embedding; skip unchanged</td><td>O(corpus) API cost per run; no incremental story</td><td>Count embedding calls across two identical runs</td></tr>
+    <tr><td>4</td><td>Vectors only, no payload</td><td>Full payload: text, paths, heading, hashes, run ID, model</td><td>No citations, no debugging, no GC, no evals</td><td>Ask the store "which file is this point from?"</td></tr>
+    <tr><td>5</td><td>README claims hybrid; only dense exists</td><td>Honest README: dense live, hybrid roadmap</td><td>Credibility — a reviewer opens <code>ensure_collection</code> in thirty seconds</td><td>Read the schema, not the README</td></tr>
+    <tr><td>6</td><td>Tests only against live API and DB</td><td>Fake-embedder offline suite; Qdrant behind an env flag</td><td>CI needs secrets, flakes, costs — so nobody runs it</td><td>Run the suite with no env vars and no network</td></tr>
+    <tr><td>7</td><td>Absolute or unnormalized paths</td><td>Corpus-relative, normalized <code>source_path</code></td><td>Duplicate IDs across machines; golden comparisons zero out</td><td>Ingest the same file from two working directories</td></tr>
+    <tr><td>8</td><td>Silent orphan accumulation</td><td>Named debt, purge plan, recreate flag</td><td>Stale chunks answer after the source changed</td><td>Edit one sentence, re-ingest, count points</td></tr>
+    <tr><td>9</td><td>Chunk size hardcoded in a function body</td><td>Chunk params in <code>configs/default.yaml</code></td><td>Tuning requires code edits; no experiment tracking</td><td>Grep for the number</td></tr>
+    <tr><td>10</td><td>Undefined failure behavior</td><td>Fail/partial policy documented in the runbook</td><td>Half-written collections mistaken for complete ones</td><td>Kill a run at 50%; ask what state the store is in</td></tr>
+  </table>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="summary"><span class="secnum">Summary</span>What this chapter asked of you</h2>
+
+  <p>Ingest is the stage where retrieval quality, citation ability, eval validity, and recurring cost are all decided, and it decides them through mechanisms, not intentions. Documents become chunks — the only granularity retrieval ever sees — through structure-aware splitting that respects headings and sentences. Chunks become points with deterministic, content-addressed identities, which is what makes re-ingestion a no-op rather than a duplication. Points carry payloads written for consumers that do not exist yet, because ingest is the only stage that ever sees the original structure. The store is a derived artifact, rebuildable from corpus plus code. And the debts are named: orphans from edits and deletions await the purge pass, with <code>--recreate-collection</code> as the honest interim tool. Hold those ideas and the exercises below are answerable from memory — which is exactly how they should be answered.</p>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Nine questions, answered in writing</h2>
+
+  <p>Answer in your own words, from memory. Reasoning beats terminology; a correct mechanism described plainly outranks a buzzword salad. Model answers and grading notes live in the companion answer key — open it only after your answers exist on paper.</p>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.1</span> <span class="ex-dim">— idempotency mechanics.</span> Walk through what happens, step by step, when <code>python -m production_rag.ingest</code> runs twice in a row on an unchanged corpus. Cover point IDs, which payload fields change and which do not, embedding calls on both the fake and OpenAI paths, and the final collection state.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.2</span> <span class="ex-dim">— payload forensics.</span> The payload carries both <code>content_sha256</code> and <code>ingest_run_id</code>. What distinct question does each field answer, and why is neither a substitute for the other?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.3</span> <span class="ex-dim">— schema foresight.</span> The named vector is called <code>dense</code> although no sparse vector exists. What concrete M2 event is this preparing for, and what would M2 have to do if M1 had used an unnamed single vector instead?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.4</span> <span class="ex-dim">— incremental ingest at scale.</span> The corpus grows from nine documents to forty thousand, re-ingested nightly. Design the incremental strategy: what do you hash, what do you skip, how do you detect <em>deleted</em> documents, and how do orphans get collected? Name two new failure modes your own design introduces.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.5</span> <span class="ex-dim">— chunk-size trade-off.</span> Argue ~200-token chunks versus ~800-token chunks for this specific corpus: markdown docs on RAG topics, dense-only retrieval, a citation requirement, generation coming later. Which downstream stage pays for each choice, and what evidence would settle it?</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.6</span> <span class="ex-dim">— the fake embedder under attack.</span> A teammate proposes deleting the fake embedder in favor of OpenAI with recorded-response fixtures. Give two reasons the deterministic fake is the better design, and one legitimate argument for your teammate's position.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.7</span> <span class="ex-dim">— production failure: path drift.</span> A refactor moves <code>data/raw/sample/</code> to <code>data/raw/corpus/</code>. Re-ingest runs green. Evals now report recall ≈ 0 on every golden question. Explain the full causal chain — including why no exception was ever raised — and name the two cheapest fixes.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.8</span> <span class="ex-dim">— production failure: the stale orphan.</span> Support reports the assistant cites a thirty-day refund window even though <code>refund-policy.md</code> has said forty-five days for a week and ingest runs nightly. Using only M1 mechanisms: explain how this happens, describe the one Qdrant query you would run to confirm it, and give the minimal correct fix.</p>
+  </div>
+
+  <div class="exercise">
+    <p><span class="ex-title">Exercise 1.9</span> <span class="ex-dim">— inspection, no code.</span> The path-consistency audit. Open <code>data/eval/golden.jsonl</code>, pick three questions, and verify by hand that each <code>expected_source_paths</code> entry matches, character for character, the relative <code>source_path</code> the loader would assign. Then open one of those documents and chunk it mentally: where would a heading-aware splitter cut, and which heading would each chunk carry? Finally, dry-run <code>--recreate-collection</code> in your head: what happens to existing points, what does a full re-embed cost on the OpenAI path, and when is recreate the right tool versus a symptom of avoiding the purge pass?</p>
+  </div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>Sources worth your hour</h2>
+
+  <p>Within the repository: <code>docs/data-model.md</code> (the payload contract stated by the project itself), <code>docs/architecture.md</code> (where ingest sits in the system), <code>docs/runbook.md</code> (flags, failure modes, recreate policy), and <code>docs/quality-bar.md</code> (what portfolio-grade means here). Outside it: Pinecone's <em>Chunking Strategies for LLM Applications</em> surveys the size-and-boundary trade-offs of §1.4 — read it critically and note which claims rest on measurement versus convention; and the Qdrant documentation's sections on payload and named vectors are the authoritative reference for everything M2 will build on the <code>dense</code> slot.</p>
+
+  <h2 id="next"><span class="secnum">Where we go next</span>The geometry awaits</h2>
+
+  <p>Chapter Two takes the <code>dense</code> vector seriously as a mathematical object: what cosine distance in 1536 dimensions actually measures; why two chunks can be geometric neighbors and factual opposites — the thirty-versus-forty-five-days problem revisited as geometry; how to sanity-check an embedding space with nearest-neighbor inspection; and why the fake embedder's thirty-two dimensions prove plumbing and say nothing about semantics. After that, Chapter Three opens Qdrant operations: <code>ensure_collection</code> semantics, distance metrics, payload indexing, and why filtering on <code>source_path</code> is a query-time superpower that this chapter's payload-first design already paid for. Several exercises above — 1.4, 1.7, 1.8 — are where those chapters actually begin.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="appendices"><span class="secnum">Appendices</span>Reference matter</h2>
+
+  <h3>A — Glossary</h3>
+  <ul>
+    <li><strong>Point</strong> — a Qdrant record: ID + named vector(s) + payload.</li>
+    <li><strong>Payload</strong> — metadata stored alongside a vector; filterable, retrievable, not embedded.</li>
+    <li><strong>Named vector</strong> — one of several vector slots on a single point (M1: <code>dense</code> only; M2 adds sparse).</li>
+    <li><strong>Idempotent upsert</strong> — an upsert keyed on a deterministic ID such that re-running it on unchanged input is a no-op.</li>
+    <li><strong>Orphan point</strong> — a point whose content no longer exists in the corpus but that was never deleted from the store.</li>
+    <li><strong>Content-addressing</strong> — deriving identity from content (hash) rather than from sequence or randomness.</li>
+    <li><strong>Golden set</strong> — curated questions with expected sources; the seed of all later retrieval evals.</li>
+    <li><strong>Hash-gating</strong> — skipping work (embedding, upsert) for chunks whose content hash is unchanged.</li>
+    <li><strong>Protocol field</strong> — a payload field whose format is a contract (identity inputs, eval comparisons); changes are breaking changes.</li>
+  </ul>
+
+  <h3>B — Self-check before the exercises</h3>
+  <ul>
+    <li>I can reproduce the uuid5 formula from memory and say what each input contributes.</li>
+    <li>I can name the four re-ingest scenarios and the collection state after each.</li>
+    <li>I can name every payload field and the future consumer it serves.</li>
+    <li>I can explain why <code>dense</code> is named despite sparse not existing — in one sentence.</li>
+    <li>I can explain the fake embedder's value without using the word "mock."</li>
+    <li>I know what <code>--recreate-collection</code> is <em>for</em> and what debt it papers over.</li>
+  </ul>
+
+  <h3>C — Interview drills</h3>
+  <p>Sixty-second answers, to have loaded before any interview where this project comes up. Say them out loud once.</p>
+  <ul>
+    <li><strong>"Walk me through your ingest."</strong> — Four stages: load, structure-aware chunk, content-hashed deterministic IDs, embed behind an interface, idempotent upsert. The collection is a derived artifact — corpus plus code rebuilds it.</li>
+    <li><strong>"How do you handle updates?"</strong> — Content hashing gives skip-unchanged; edited chunks mint new IDs. Deletes and orphans are named debt — purge pass is roadmap; today the discipline is recreate-after-structural-change, documented in the README.</li>
+    <li><strong>"How do you test without API costs?"</strong> — Deterministic fake embedder, dim 32, same interface as the OpenAI path. The full pipeline runs offline in CI; Qdrant integration is opt-in via env flag.</li>
+    <li><strong>"Why is your chunk size what it is?"</strong> — Defensible default in config, structure-aware splitting to protect sentence boundaries, and an eval seam — golden set plus payload paths — to tune it with data later instead of by folklore.</li>
+    <li><strong>"What changes at a hundred thousand documents?"</strong> — Batching and rate-limit policy become first-class, hash-gating goes from nice-to-have to mandatory, orphan GC ships, and every run writes a manifest — counts, hashes seen, cost — so ingest is auditable without re-running it.</li>
+    <li><strong>"How do you know ingest worked?"</strong> — Point counts against expectation, run ID for last-write audit, spot-check nearest neighbors, and a stated dry-run expectation: nine docs, roughly sixty-six chunks, no surprises.</li>
+  </ul>
+
+  <h3>D — Things students get wrong</h3>
+  <ul>
+    <li><strong>"Doesn't upserting the same ID waste an API call anyway?"</strong> — ID determinism prevents <em>duplicates</em>; hash-gating prevents <em>re-embedding</em>. Two mechanisms, two problems; conflating them is the most common wrong answer to Exercise 1.1.</li>
+    <li><strong>"Is the fake embedder just a mock?"</strong> — No. A mock verifies that a call happened; the fake is a deterministic <em>implementation</em> of the same interface whose outputs flow through the entire pipeline and can be asserted on. Mocks test interactions; fakes enable end-to-end plumbing tests.</li>
+    <li><strong>"Why not store documents instead of chunks?"</strong> — You never retrieve documents. Storing documents and slicing at query time moves chunking into the latency-critical path and out of the tested path.</li>
+    <li><strong>"Is <code>--recreate-collection</code> an admission of failure?"</strong> — No; it is the correct tool for structural changes — chunker, embedder, schema. It becomes a smell only when it papers over routine edits that an incremental pipeline with GC should absorb, which is exactly the M2+ work.</li>
+    <li><strong>"Why Cosine and not Dot or Euclid?"</strong> — Cosine normalizes away chunk length, which you want when chunks vary in size but not in importance. Chapter Two gives the full treatment; for now, it is the conventional default for text embeddings and the collection declares it explicitly.</li>
+  </ul>
+
+  <div class="colophon">
+    End of Chapter One.<br>
+    Answers to the exercises earn you corrections — and Chapter Two.
+  </div>
+
+  <div class="nav">
+    <span><a href="index.html">← Index</a></span>
+    <span><a href="class02.html">Chapter Two — Embedding Geometry →</a></span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer Key — Chapter One · Production RAG Engineering</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #211d16; --soft: #6b6257;
+    --faint: #a89e8d; --rule: #d9d0bf; --accent: #8a5a2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 620px; margin: 0 auto; padding: 15vh 26px 20vh; }
+  .chapter-no {
+    font-size: 110px; line-height: 1; text-align: center;
+    color: var(--faint); font-weight: 400; margin-bottom: 12px;
+  }
+  h1.chapter { font-size: 32px; font-weight: 500; text-align: center; margin: 0 0 14px; letter-spacing: 0.5px; line-height: 1.25; }
+  .epigraph-line { text-align: center; font-style: italic; color: var(--soft); font-size: 16px; margin-bottom: 10vh; }
+  .epigraph-line .sep { display: block; margin: 18px auto 0; width: 42px; border-bottom: 1px solid var(--rule); padding-top: 18px; }
+  h2 { font-size: 22px; font-weight: 500; text-align: center; margin: 12vh 0 6px; line-height: 1.35; }
+  h2 .secnum { display: block; font-size: 13px; color: var(--faint); font-variant: small-caps; letter-spacing: 4px; margin-bottom: 14px; font-weight: 400; }
+  .fleuron { text-align: center; color: var(--faint); font-size: 18px; margin: 9vh 0 -6vh; letter-spacing: 12px; }
+  p { margin: 0 0 26px; }
+  p:first-of-type { margin-top: 34px; }
+  .aphorism {
+    text-align: center; font-style: italic; font-size: 22px; line-height: 1.6;
+    color: var(--ink); margin: 10vh 8px; padding: 0 6px;
+  }
+  .aphorism::before, .aphorism::after { content: ""; display: block; width: 42px; margin: 0 auto; border-bottom: 1px solid var(--rule); }
+  .aphorism::before { margin-bottom: 30px; }
+  .aphorism::after { margin-top: 30px; }
+  .margin-note {
+    font-size: 16px; line-height: 1.75; color: var(--soft);
+    border-left: 1px solid var(--rule); padding: 4px 0 4px 22px;
+    margin: 6vh 0 6vh 12px; font-style: italic;
+  }
+  .margin-note .mn-tag { display: block; font-style: normal; font-variant: small-caps; letter-spacing: 3px; font-size: 12.5px; color: var(--faint); margin-bottom: 10px; }
+  .margin-note p { margin: 0 0 12px; font-size: 16px; }
+  .margin-note p:last-child { margin-bottom: 0; }
+  code { font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace; font-size: 0.82em; color: #4a3f2e; }
+  pre {
+    margin: 6vh 0; padding: 24px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: none; overflow-x: auto;
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.7; color: #4a3f2e;
+  }
+  pre code { color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 7vh 0; font-size: 15px; line-height: 1.6; }
+  caption { caption-side: top; text-align: center; font-style: italic; color: var(--soft); font-size: 15px; padding-bottom: 16px; }
+  th {
+    text-align: left; font-weight: 500; font-variant: small-caps; letter-spacing: 1.5px;
+    font-size: 12.5px; color: var(--soft);
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0;
+  }
+  td { border-bottom: 1px solid var(--rule); padding: 11px 10px 11px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--ink); }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .colophon { text-align: center; font-style: italic; color: var(--soft); font-size: 17px; margin-top: 16vh; }
+  .nav { display: flex; justify-content: space-between; margin-top: 8vh; font-size: 14px; font-variant: small-caps; letter-spacing: 2px; }
+  .nav a { color: var(--soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .nav a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">✳</div>
+  <h1 class="chapter">Answer Key — Chapter One</h1>
+  <div class="epigraph-line">
+    Model answers and grading notes for Exercises 1.1–1.8 of <em>Production Ingest</em><br>
+    Exercise 1.9 is the self-guided inspection audit and needs no key
+    <span class="sep"></span>
+  </div>
+
+  <p>Read this only after your answers exist on paper. Compare each answer against the model, then against the grading notes, and self-grade honestly: ✓ solid, ~ partial, ✗ misconception. The point of the key is calibration, not comfort — a correct mechanism described in your own plain words outranks this document's phrasing recited back.</p>
+
+  <h2 id="k1"><span class="secnum">Key 1.1</span>Double ingest on an unchanged corpus</h2>
+
+  <p><strong>Model answer.</strong> Run one: the pipeline loads each markdown file into a Document, chunks it structure-aware, computes <code>content_sha256</code> per chunk, derives <code>point_id = uuid5(source_path, chunk_index, content_sha256)</code>, embeds every chunk, and upserts all ~66 points. Run two, unchanged corpus: load and chunk are deterministic — same Documents, same chunks, same indices, same hashes. Point IDs are identical: uuid5 of identical inputs; determinism lives in the pipeline, not in the database. Hash-gating skips the embedding calls — on the OpenAI path, zero new requests; on the fake path, vectors are recomputed but bit-identical. The upsert overwrites the same point IDs with identical content; Qdrant upsert semantics replace, never duplicate. Final state: same 66 points, same IDs, same vectors, same payloads — <strong>except <code>ingest_run_id</code></strong>, which legitimately changes because it records the provenance of the last write, not the identity of the point. The second run is a no-op on collection state. That is idempotency.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>A ✓ answer separates the two mechanisms: deterministic IDs (no duplicates) versus hash-gating (no re-embedding). Conflating them — "idempotent so nothing is recomputed" or vice versa — is the classic ~. A ✗ answer claims duplicates appear, or claims nothing at all happens on run two: the pipeline still does the read, chunk, and hash work; it skips the embedding and the state change.</p>
+  </div>
+
+  <h2 id="k2"><span class="secnum">Key 1.2</span>content_sha256 versus ingest_run_id</h2>
+
+  <p><strong>Model answer.</strong> They answer different questions at different granularities. <code>content_sha256</code> is per-point and <em>timeless</em>: "does this exact chunk text currently exist in the corpus?" It is an input to identity and the gate for skip-unchanged work; a hash seen in the store but not in the latest run marks an orphan. <code>ingest_run_id</code> is per-run and <em>temporal</em>: "which execution of the pipeline last wrote this point?" It enables run-level auditing, run-diffing for a future purge pass, and incident forensics. Neither substitutes for the other: the hash says nothing about when a point was written (identical content rewritten by ten runs keeps one hash); the run ID says nothing about what the content is (two points from the same run can carry entirely different text). Identity needs the hash; audit needs the run ID.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ requires the identity-versus-audit distinction and one concrete use each. "Both are for tracking changes" is a ~. Claiming <code>ingest_run_id</code> breaks idempotency is a ✗ worth correcting immediately — payload overwrite on the same ID is still one point.</p>
+  </div>
+
+  <h2 id="k3"><span class="secnum">Key 1.3</span>Why the named vector "dense"</h2>
+
+  <p><strong>Model answer.</strong> The concrete M2 event is hybrid retrieval: a sparse vector joins the dense one, with results fused. Qdrant supports multiple named vector slots per point; by declaring the slot <code>dense</code> from day one, M2 becomes an addition — a second slot, a second embedding path, a fusion combiner — and existing points, IDs, payload, and query code survive. With an anonymous single vector, adding a second vector is a schema change, and collections do not casually mutate their vector config: M2 would create a new collection with the two-vector schema, re-ingest everything, migrate query code, and cut over. A full migration for what should have been a feature addition. Schema decisions are cheapest before data exists.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ names the hybrid event <em>and</em> the migration cost of the alternative. Hybrid without the migration story is a ~ — pattern-matching, not mechanism. ✗: "just a naming convention." (Postscript from the grown system: M2 did land exactly this way — the <code>sparse</code> slot was additive, though the re-ingest itself was still required, as Chapter Three discusses.)</p>
+  </div>
+
+  <h2 id="k4"><span class="secnum">Key 1.4</span>Incremental ingest at forty thousand documents</h2>
+
+  <p><strong>Model answer</strong> (one strong design; others defensible). Per run: load all docs, chunk, hash; keep a manifest — or query the store scrolled by <code>doc_id</code> — of the previous run's <code>(doc_id, chunk_index, content_sha256)</code> tuples. Unchanged chunks (hash present in both runs): skip embedding entirely. New or changed chunks: embed and upsert under their new uuid5 IDs. <strong>Deleted documents</strong>: a <code>doc_id</code> present in the previous manifest but absent from the corpus listing → delete all its points by filter; this is the piece everyone forgets, because upsert-only pipelines cannot see deletions — nothing about a deleted file flows through a pipeline that only reads what exists. <strong>Orphan GC</strong>: a point whose <code>doc_id</code> exists but whose hash wasn't produced this run is a stale version — diff store state against this run's hash set, or stamp points with <code>ingest_run_id</code> and delete, for touched documents, points predating this run.</p>
+
+  <p>New failure modes introduced (any two): <strong>manifest/store desync</strong> — crash after embedding but before recording hashes, and the next run's diff is wrong: re-embedding is waste, skipping never-upserted points is silent data loss, the nasty direction. <strong>GC false positives</strong> — a transient corpus-read failure makes every document look deleted, and a naive GC wipes the collection; mitigate by refusing to delete more than a fixed fraction of points without a force flag. <strong>Partial-failure skew</strong> — upserting 4,997 of 5,000 changed chunks leaves the store mixing versions, degrading recall invisibly. <strong>Concurrent runs</strong> — two overlapping ingests interleave deletes and upserts; the older run's GC can delete the newer run's fresh points. You need a run lock.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>The bar for ✓: hash-gated skip, an explicit deletion mechanism (the discriminator — most answers omit it), an orphan story, and two <em>self-inflicted</em> failure modes. "Just reindex nightly" is legitimate if costed with the token arithmetic from the chapter; uncosted, it is a ~. ✗: any design that still can't say where deletes go.</p>
+  </div>
+
+  <h2 id="k5"><span class="secnum">Key 1.5</span>Two hundred tokens versus eight hundred</h2>
+
+  <p><strong>Model answer.</strong> For ~200-token chunks: finer retrieval granularity — a question retrieves the two sentences that answer it and nothing else; the embedding is about one idea, so its nearest-neighbor match is sharp; the future generator's context window is spent on signal; citations point at a tight span. The cost is borne by <strong>recall on cross-cutting questions</strong> — an answer spanning three ideas needs three chunks inside a fixed top-k — and by per-chunk context, which must now come from the payload because the text may not carry it. For ~800 tokens: self-contained chunks; definitions and qualifications survive inside the text; fewer points, cheaper embed and storage; cross-cutting answers arrive in one retrieval. The cost is borne by <strong>precision</strong> — the embedding averages several ideas ("similar to everything, match for nothing"), retrieved chunks flood the context with irrelevance, and citations go mushy.</p>
+
+  <p>For this specific corpus — short, heading-rich markdown, factoid golden questions, a citation requirement — the balance favors the small end, <em>with heading context preserved in the payload</em> to compensate. But the portfolio-grade answer refuses to settle it by rhetoric: the evidence is the golden set. Run recall@k at both sizes — that eval seam is exactly what M1 built — and let the corpus's own query distribution decide. Chunk size is a hypothesis until an eval adjudicates.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ assigns each size's cost to a specific downstream stage and ends on measurement. Symmetric pro/con lists with no corpus-specific reasoning are ~. ✗: a universal "best" size quoted from a blog post.</p>
+  </div>
+
+  <h2 id="k6"><span class="secnum">Key 1.6</span>The fake embedder under attack</h2>
+
+  <p><strong>Model answer.</strong> Two reasons the deterministic fake is better. First, <strong>end-to-end determinism</strong>: the fake is an implementation, not a recording — <em>any</em> input text produces a stable vector, so tests can assert on upserted values, chunk-to-vector flow, and idempotency for inputs nobody prerecorded; fixtures cover only the exact texts someone remembered to capture, and the first new input either fails or silently misses what you meant to verify. Second, <strong>zero secrets, zero network, zero cost — structurally</strong>: CI runs the full pipeline with no key in the environment and no flake from rate limits; with fixtures, the API client is still in the test path, and you are testing your mocking library's fidelity to a network protocol instead of your pipeline. The fake tests <em>your</em> code; fixtures test <em>your recording of theirs</em>.</p>
+
+  <p>The legitimate counterargument: fixtures — or a contract test against the real API — verify the <em>integration</em>: request shape, response parsing, dimension handling, auth headers. A fake embedder, by construction, cannot catch the day the provider changes the API. The mature resolution is not either/or: the fake for the offline unit suite, plus a small opt-in integration layer — the same philosophy as <code>RUN_QDRANT_TESTS=1</code>.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ requires the mock-versus-fake distinction (interactions versus flowing outputs) and a genuine steelman. Two restatements of "it's free" are a ~. ✗: dogma in either direction.</p>
+  </div>
+
+  <h2 id="k7"><span class="secnum">Key 1.7</span>The directory move that zeroed evals</h2>
+
+  <p><strong>Model answer.</strong> The corpus moves; every document's <code>source_path</code> changes. The path is an input to the uuid5 — so <strong>every chunk mints a new point ID</strong> even though no byte of content changed, and the upsert writes ~66 new points carrying the new paths. The golden set still expects the old paths, and scoring is string equality. Retrieval itself may be perfect — the right chunks come back with the right text — and every single one fails the comparison. Recall ≈ 0 across the board.</p>
+
+  <p>Why no exception was raised: nothing in this chain is an error. The paths exist, the files load, the embeddings embed, the upserts upsert, the harness runs. Path drift is a <em>semantic</em> breakage — a contract violation between ingest's output format and the golden set's recorded expectations — and contracts do not throw exceptions; they silently produce wrong answers. The generalizable lesson: the most dangerous bugs in data pipelines are type-correct and value-wrong.</p>
+
+  <p>The two cheapest fixes: update the golden set's expected paths (mechanical — the paths are data, not code); and, structurally, treat <code>source_path</code> as a protocol field — pin its format with a test so a corpus move fails loudly in CI instead of silently in evals.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ requires the uuid5 connection (IDs change <em>without</em> any content change — the subtle half) and the string-equality mechanism, plus the "no error because nothing errored" insight. Stopping at "paths didn't match" is a ~. ✗: blaming the retriever, or proposing absolute paths — strictly worse, machine-dependent too.</p>
+  </div>
+
+  <h2 id="k8"><span class="secnum">Key 1.8</span>The stale thirty-days citation</h2>
+
+  <p><strong>Model answer.</strong> How it happens: a week ago the file said thirty days; ingest wrote point P_old with hash H_old. The edit to forty-five days produces H_new, a <strong>new</strong> uuid5, and a new point P_new. Nothing in M1 deletes P_old — upsert-only pipelines have no deletion path, and the orphan was named debt. The collection now holds both, and because "30 days" and "45 days" are near-identical embeddings, retrieval happily surfaces the stale one. The confirming query: scroll Qdrant with a payload filter on <code>doc_id = "refund-policy.md"</code>, returning <code>text</code>, <code>content_sha256</code>, and <code>ingest_run_id</code>; two points for the same document and chunk index with different hashes confirms the orphan (compare against the current file's hash to identify which is current). The minimal correct fix, in M1 terms: immediately, delete P_old by ID or recreate the collection and re-ingest — cheap at 66 chunks; structurally, ship the roadmap purge pass and write the interim discipline — recreate after corpus edits — into the runbook, so the failure mode is operationally closed even before the GC ships.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">Grading notes</span>
+    <p>✓ needs all three: the orphan mechanism via hash-driven ID change, a specific confirmation query (payload fields and filter named), and a fix distinguishing "stop the bleeding" from "close the class of bug." Hand-waving the confirmation ("I'd check the DB") is a ~. ✗: making chunk IDs content-independent without noting that this silently reuses IDs across chunker changes — or missing that both policy versions are retrievable <em>simultaneously</em>.</p>
+  </div>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="rubric"><span class="secnum">Mastery rubric</span>Self-grade, honestly</h2>
+
+  <table>
+    <caption>Calibration for this chapter</caption>
+    <tr><th>Score</th><th>Reading</th><th>Next step</th></tr>
+    <tr><td>7–8 ✓</td><td>Staff intuition on this topic — you reason about ingest as a system, not a script</td><td>Ready for Chapter Two</td></tr>
+    <tr><td>4–6 ✓</td><td>Practitioner — mechanics sound; gaps usually in deletions/GC and costing your own proposals</td><td>Proceed; revisit Key 1.4 in a week</td></tr>
+    <tr><td>≤3 ✓, or any ✗ on 1.1–1.3</td><td>The foundations aren't load-bearing yet</td><td>Reread §1.5 and §1.7, redo the self-check, rewrite the missed answers</td></tr>
+  </table>
+
+  <p>The two red flags, regardless of total: weakness on <strong>idempotency mechanics</strong> (1.1, 1.3) or on the <strong>payload-as-citation-contract</strong> (1.2, 1.8). Those two ideas carry everything the system has since become — hybrid retrieval, grounded generation, citation metrics. If either wobbled, the fix is ten minutes in the chapter, not a new lesson.</p>
+
+  <div class="colophon">
+    End of the key.<br>
+    Calibration earned, Chapter Two awaits.
+  </div>
+
+  <div class="nav">
+    <span><a href="class01.html">← Chapter One</a></span>
+    <span><a href="index.html">Index</a></span>
+  </div>
+
+</div>
+</body>
+</html>

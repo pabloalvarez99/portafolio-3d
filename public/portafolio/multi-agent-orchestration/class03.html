@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 — Policy as Code — Multi-Agent Orchestration — Portfolio Lectures</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d6;
+    --ink:#2b241a;
+    --ink-soft:#5c5142;
+    --ink-faint:#8a7d67;
+    --rule:#c9bda3;
+    --accent:#8a5a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;
+    line-height:1.72;
+    text-rendering:optimizeLegibility;
+    background-image:radial-gradient(rgba(139,110,60,.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .col{max-width:620px;margin:0 auto;padding:0 24px}
+  nav.top{
+    padding:34px 0 0;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  nav.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  header.chapter{padding:64px 0 26px;border-bottom:none}
+  .chapter-no{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    letter-spacing:-.01em;
+  }
+  .epigraph{
+    margin:38px 0 0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17.5px;
+    line-height:1.65;
+  }
+  .epigraph .attrib{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .ornament{
+    text-align:center;
+    color:var(--ink-faint);
+    letter-spacing:1.2em;
+    font-size:14px;
+    margin:52px 0;
+    padding-left:1.2em;
+  }
+  h2{
+    font-size:25px;
+    font-weight:500;
+    margin:64px 0 14px;
+    line-height:1.3;
+  }
+  h2 .no{
+    color:var(--accent);
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    font-size:17px;
+    margin-right:10px;
+    vertical-align:2px;
+  }
+  h3{
+    font-size:19px;
+    font-weight:500;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    margin:44px 0 8px;
+    color:var(--ink-soft);
+  }
+  p{margin:0 0 1.15em}
+  p.lede::first-letter{
+    font-size:58px;
+    line-height:.82;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--accent);
+  }
+  .aphorism{
+    margin:44px 0;
+    text-align:center;
+    font-style:italic;
+    font-size:21.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .aphorism::before,.aphorism::after{
+    content:"";
+    display:block;
+    width:52px;
+    border-top:1px solid var(--rule);
+    margin:22px auto;
+  }
+  code,kbd{
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:.82em;
+    background:var(--paper-deep);
+    padding:.08em .34em;
+    border-radius:3px;
+    border:1px solid rgba(139,110,60,.18);
+  }
+  pre{
+    background:#2e2820;
+    color:#efe6d2;
+    font-family:"SF Mono","Cascadia Code",Consolas,monospace;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:20px 22px;
+    border-radius:4px;
+    overflow-x:auto;
+    margin:26px 0;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+  ul,ol{padding-left:1.35em;margin:0 0 1.15em}
+  li{margin-bottom:.4em}
+  .margin-note{
+    float:right;
+    clear:right;
+    width:190px;
+    margin:6px -216px 18px 28px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:8px;
+  }
+  .margin-note .mn-tag{
+    display:block;
+    font-variant:small-caps;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  @media (max-width:980px){
+    .margin-note{float:none;width:auto;margin:18px 0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-deep)}
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:30px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+  }
+  th{
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  th,td{
+    border-top:1px solid var(--rule);
+    padding:9px 12px 9px 0;
+    vertical-align:top;
+  }
+  thead th{border-top:none;border-bottom:2px solid var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .exercise{
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px 14px;
+    margin:22px 0;
+    background:var(--paper-deep);
+  }
+  .exercise .ex-title{
+    font-variant:small-caps;
+    letter-spacing:.12em;
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .exercise p{font-size:16.5px;margin-bottom:.5em}
+  .exercise .ex-dim{
+    font-size:13px;
+    color:var(--ink-faint);
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    margin-top:10px;
+    padding-top:8px;
+    border-top:1px dotted var(--rule);
+  }
+  .colophon{
+    margin:80px 0 60px;
+    padding-top:26px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .colophon b{font-weight:500;color:var(--ink-soft)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<nav class="top">
+  <a href="class02.html">&larr;&nbsp;ii&ensp;Types as policy</a>&ensp;&middot;&ensp;<a href="../index.html">Series index</a>&ensp;&middot;&ensp;multi-agent-orchestration
+</nav>
+
+<header class="chapter">
+  <div class="chapter-no">Project III&ensp;&middot;&ensp;Chapter iii</div>
+  <h1>Policy as Code</h1>
+  <p class="epigraph-line" style="font-style:italic;color:var(--ink-soft);font-size:17px">Forty-nine lines that decide everything — <code>mao/orchestrator/policy.py</code></p>
+  <div class="epigraph">
+    A workflow you cannot draw on an index card is a workflow you do not have.
+    <span class="attrib">— the argument of this chapter</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">i.</span>The graph is a frozenset</h2>
+
+  <p class="lede">Chapter ii showed the type system enforcing <em>who may speak last</em>. This chapter is about the file that decides <em>who may speak to whom</em> — and it is forty-nine lines long. The whole workflow graph of the fleet, every legal conversation in the system, is this:</p>
+
+  <pre><code>ALLOWED_HANDOFFS: Final = frozenset({
+    (ORCHESTRATOR, RESEARCH),
+    (RESEARCH,    CRITIC),
+    (CRITIC,      RESEARCH),
+    (CRITIC,      WRITER),
+})</code></pre>
+
+  <p>Four edges. Read them as a drawing: the orchestrator hands work to research; research hands its findings to the critic; the critic either sends research back for more or releases the work to the writer. That is the entire choreography. Every other pair of agents — and there are twelve ordered pairs of four agents — is <em>not a conversation this system has</em>.</p>
+
+  <p>The absences are the design. There is no <code>(ORCHESTRATOR, WRITER)</code>: the orchestrator may not short-circuit the loop and commission a final answer directly — answers must survive critique. There is no <code>(RESEARCH, WRITER)</code>: findings may not escape evaluation. There is no edge <em>out</em> of <code>WRITER</code> at all: the writer is a sink, because the writer's only product is the <code>FinalAnswer</code>, which is not a handoff. And there is no edge from the orchestrator to the critic, because the critic's job is to evaluate research, not instructions.</p>
+
+  <aside class="margin-note"><span class="mn-tag">why a frozenset</span>
+  The same instinct as RepoMind's frozenset vocabularies: the graph is <em>data</em>, immutable, hashable, printable. You can log it, diff it in review, and assert on it in a test. A graph encoded as nested <code>if</code> statements inside a router can be none of those things.
+  </aside>
+
+  <p>Compare with how this is usually done. The common shape is a routing function — a growing <code>if/elif</code> that pattern-matches sender and recipient, accreting special cases until the graph exists only implicitly, distributed across forty branches. Here the graph is declared as a literal, once, at the top of the file, and the enforcement is a one-line membership test. Changing the choreography is a one-line diff that a reviewer can adjudicate by eye: <em>you added an edge from research to writer — defend it.</em></p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">ii.</span>Pure rules, no memory</h2>
+
+  <p>The module docstring is five words: <em>"Pure transition rules for the multi-agent workflow."</em> The word that matters is <strong>pure</strong>. <code>OrchestrationPolicy</code> holds no state. <code>validate_handoff</code> looks at one message and the graph. <code>next_retry_count</code> receives the current count as an argument and returns the next one — it does not remember anything. <code>validate_final</code> checks one answer against one dispatch. The policy decides; it never records.</p>
+
+  <p>This separation is worth a name, because it is the same separation P2's <code>state.py</code> makes from the other direction. P2: the state records everything and decides nothing — it enforces invariants on recording, but whether to stop is the loop's call. P3: the policy decides and records nothing — the trace and the bus hold the history. <strong>Decision and memory are different responsibilities, and systems get legible when they are held by different objects.</strong> A policy that remembered would grow caches, staleness bugs, and a second source of truth about how many retries have happened. A state that decided would grow opinions. Each project gives one object exactly one of the two jobs.</p>
+
+  <p>Purity also buys the cheapest test suite in the portfolio. A pure policy is tested by construction: build a message, call the method, assert it raises or returns. No fixtures, no setup, no teardown, no clock. The tests for this file are the shortest in the project and the most complete, because the surface under test is total — every input is a message and an integer, and every output is an exception or an integer.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iii.</span>The retry loop has its own ceiling</h2>
+
+  <p>The one edge that can repeat is <code>(CRITIC, RESEARCH)</code> — the critic sending research back for another pass. Every other edge advances the workflow; this one cycles it. And cycles are where agentic systems go to burn money: two polite agents can hand work back and forth forever, each message costing tokens, each pass looking productive in the trace.</p>
+
+  <p>The defense is <code>next_retry_count</code>, and its first line is the interesting one:</p>
+
+  <pre><code>if (message.sender, message.recipient) != (CRITIC, RESEARCH):
+    return current</code></pre>
+
+  <p>Only the cyclic edge increments the counter. Forward progress is free; only loops are metered. When the count reaches <code>budget.max_research_retries</code>, the policy raises <code>PolicyError("critic retry limit exhausted")</code> — the loop does not wind down gracefully, it is <em>cut</em>, with a named error the orchestrator can catch and convert into a degraded answer or a refusal.</p>
+
+  <p>Now notice the layering, because this is where the chapter connects to everything before it. This retry cap is <em>independent</em> of the global handoff budget from Chapter i. A run can exhaust its research retries while handoffs remain, or spend its handoffs without ever looping. Two ceilings, two failure modes, two distinct stop reasons in the trace — the same design vocabulary as P2's <code>StepBudgetExceeded</code> versus <code>ToolBudgetExceeded</code>: <strong>a global budget bounds the whole run; a local budget bounds one pathology.</strong> Systems that only have the global bound discover the pathology in the invoice.</p>
+
+  <aside class="margin-note"><span class="mn-tag">industry note</span>
+  The critic-research loop with an independent cap is the single most-copied pattern from production multi-agent systems, because the failure it prevents — politeness deadlock — is the one every team hits first. Two agents that can send each other back to work will do so until something external stops them. Be the external thing.
+  </aside>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">iv.</span>Belt and suspenders: the type, then the policy</h2>
+
+  <p>Chapter ii made much of <code>FinalAnswer.author: Literal[AgentName.WRITER]</code> — a researcher literally cannot construct a final answer. So why does <code>validate_final</code> exist?</p>
+
+  <pre><code>def validate_final(self, answer: FinalAnswer, *, dispatched: AgentName) -> None:
+    if dispatched is not AgentName.WRITER or answer.author is not AgentName.WRITER:
+        raise PolicyError("only writer may return the final answer")</code></pre>
+
+  <p>Look at the two conjuncts. The second — <code>answer.author is not WRITER</code> — is indeed unreachable given the type. It is documentation that executes: a reader sees the full rule stated in one place, and a future refactor that widens the <code>Literal</code> trips this check instead of silently shipping. Cheap, and arguably redundant.</p>
+
+  <p>The first conjunct is the one that earns the method. <code>dispatched is not AgentName.WRITER</code> asks a question the type system <em>cannot</em> ask: <strong>not "who authored this answer" but "who was asked to produce one."</strong> The type guarantees the answer's provenance; the policy guarantees the answer's <em>legitimacy in the workflow</em> — that the writer was actually dispatched, that this answer belongs to this run's choreography. A perfectly well-typed <code>FinalAnswer</code> arriving at the wrong moment, or from a writer nobody dispatched, is not a type error. It is a policy violation, and it is caught here.</p>
+
+  <table>
+    <caption>The same rule, enforced twice, at two altitudes</caption>
+    <thead><tr><th>Layer</th><th>Enforces</th><th>Moment of enforcement</th><th>Catches</th></tr></thead>
+    <tbody>
+      <tr><td><b>Type</b> (<code>Literal[WRITER]</code>)</td><td>Only the writer can <em>construct</em> a final answer</td><td>Object construction</td><td>A researcher forging an answer</td></tr>
+      <tr><td><b>Policy</b> (<code>validate_final</code>)</td><td>Only a dispatched writer can <em>return</em> one</td><td>Workflow completion</td><td>A well-formed answer arriving out of turn</td></tr>
+    </tbody>
+  </table>
+
+  <div class="aphorism">
+    The type system guards the object's birth.<br>
+    The policy guards its arrival.<br>
+    A rule that matters gets both.
+  </div>
+
+  <p>And the whole apparatus fails the same way: <code>PolicyError</code>, a named <code>RuntimeError</code> with a message that states the violated rule in one sentence — <em>"handoff research-&gt;writer is not allowed"</em>, <em>"critic retry limit exhausted"</em>, <em>"only writer may return the final answer"</em>. Three messages, each of which is also a line of documentation. When a policy fires in production, the error <em>is</em> the runbook entry.</p>
+</section>
+
+<div class="ornament">⁂</div>
+
+<section>
+  <h2><span class="no">v.</span>Exercises — policy as code</h2>
+
+  <div class="exercise">
+    <div class="ex-title">3.14 &ensp;The absent edges</div>
+    <p>Four edges are allowed; eight ordered pairs among the four agents are not. Pick the three absences the chapter names (<code>ORCHESTRATOR→WRITER</code>, <code>RESEARCH→WRITER</code>, everything out of <code>WRITER</code>) and state, for each, the specific failure it prevents — not "bad routing" but the concrete way a run would go wrong if that edge existed.</p>
+    <div class="ex-dim">comprehension &mdash; section i</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.15 &ensp;Purity</div>
+    <p>The policy holds no state; <code>next_retry_count</code> receives <code>current</code> and returns the next value. Who, then, <em>owns</em> the retry count between calls? Trace its lifecycle through the orchestrator and the trace, and explain what bug class the stateless design eliminates that a stateful policy counter would invite.</p>
+    <div class="ex-dim">comprehension &mdash; section ii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.16 &ensp;Two ceilings</div>
+    <p>Explain the difference between exhausting <code>max_research_retries</code> and exhausting the global handoff budget, in terms of what the run was doing when each fired. Why does the distinction matter for the trace reader and for the eval harness, not just for the orchestrator?</p>
+    <div class="ex-dim">comprehension &mdash; section iii</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.17 &ensp;A new edge</div>
+    <p>Product wants the writer to be able to send the draft back to research once — "the writer noticed a gap the critic missed." Design the change end-to-end: which edge(s) you add to the frozenset, what new cycle you have just legalized, what independent cap it needs (analogous to <code>max_research_retries</code>), and what the policy error messages should say. Would you accept this feature? Defend the answer.</p>
+    <div class="ex-dim">design &mdash; the cap design is the real question</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.18 &ensp;Graph as data, at scale</div>
+    <p>The frozenset literal works for four agents. A future fleet has twelve specialists and the edge set is no longer memorable. Propose how the graph-as-data approach evolves — a table? a config file? a builder with named rules? — and identify the exact property of the current design (reviewability, testability, printability) that each alternative preserves or sacrifices.</p>
+    <div class="ex-dim">design &mdash; no single right answer; properties must be named</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.19 &ensp;Redundant on purpose</div>
+    <p>The second conjunct of <code>validate_final</code> is unreachable given <code>Literal[WRITER]</code>. A linter flags it as dead code. Write the reply: under what specific future change does this "dead" check become the last line of defense, and what is the general principle about checks that duplicate type-level guarantees? When is such duplication waste instead of insurance?</p>
+    <div class="ex-dim">design &mdash; section iv; the principle must generalize</div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-title">3.20 &ensp;What breaks in production</div>
+    <p>Two scenarios. (a) A misconfigured deployment sets <code>max_research_retries = 0</code>. Walk the first run that hits a critique: what raises, where it is caught, and what the user sees. Is this a bug or a feature — and does your answer change if the config came from an environment variable nobody reviewed? (b) An orchestrator bug dispatches the writer <em>twice</em> in one run. Which of the chapter's mechanisms — types, graph, retry cap, <code>validate_final</code> — catches this, which do not, and what trace evidence would let you reconstruct what happened?</p>
+    <div class="ex-dim">production scenarios &mdash; two parts, both required</div>
+  </div>
+</section>
+
+<div class="ornament">⁂</div>
+
+<footer class="colophon">
+  <p><b>Colophon.</b> Policy as Code was set from a complete read of <code>mao/orchestrator/policy.py</code> — all forty-nine lines. The chapter's claim is that the file's size is the feature: a workflow's rules should fit in a file you can read aloud.</p>
+  <p>Declare the graph as data. Keep the rules pure. Give every cycle its own ceiling. Let the error message write the runbook.</p>
+</footer>
+
+</div>
+</body>
+</html>

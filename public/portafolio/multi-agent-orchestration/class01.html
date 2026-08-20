@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handoffs — Multi-Agent Orchestration · Production RAG Engineering</title>
+<style>
+  :root { --paper:#f6f1e7; --ink:#211d16; --soft:#6b6257; --faint:#a89e8d; --rule:#d9d0bf; --accent:#8a5a2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:19px; line-height:1.85; }
+  .page { max-width:620px; margin:0 auto; padding:15vh 26px 20vh; }
+  .chapter-no { font-size:120px; line-height:1; text-align:center; color:var(--faint); margin-bottom:12px; }
+  h1.chapter { font-size:32px; font-weight:500; text-align:center; margin:0 0 14px; line-height:1.25; }
+  .epigraph-line { text-align:center; font-style:italic; color:var(--soft); font-size:16px; margin-bottom:9vh; }
+  .epigraph-line .sep { display:block; margin:18px auto 0; width:42px; border-bottom:1px solid var(--rule); padding-top:18px; }
+  h2 { font-size:22px; font-weight:500; text-align:center; margin:12vh 0 6px; line-height:1.35; }
+  h2 .secnum { display:block; font-size:13px; color:var(--faint); font-variant:small-caps; letter-spacing:4px; margin-bottom:14px; font-weight:400; }
+  .fleuron { text-align:center; color:var(--faint); font-size:18px; margin:9vh 0 -6vh; letter-spacing:12px; }
+  p { margin:0 0 26px; } p:first-of-type { margin-top:34px; }
+  .aphorism { text-align:center; font-style:italic; font-size:22px; line-height:1.6; margin:10vh 8px; padding:0 6px; }
+  .aphorism::before,.aphorism::after { content:""; display:block; width:42px; margin:0 auto; border-bottom:1px solid var(--rule); }
+  .aphorism::before { margin-bottom:30px; } .aphorism::after { margin-top:30px; }
+  .margin-note { font-size:16px; line-height:1.75; color:var(--soft); border-left:1px solid var(--rule); padding:4px 0 4px 22px; margin:6vh 0 6vh 12px; font-style:italic; }
+  .margin-note .mn-tag { display:block; font-style:normal; font-variant:small-caps; letter-spacing:3px; font-size:12.5px; color:var(--faint); margin-bottom:10px; }
+  .margin-note p { margin:0 0 12px; font-size:16px; } .margin-note p:last-child { margin-bottom:0; }
+  code { font-family:'SF Mono',Consolas,monospace; font-size:0.82em; color:#4a3f2e; }
+  pre { margin:6vh 0; padding:24px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:none; overflow-x:auto; font-family:'SF Mono',Consolas,monospace; font-size:13px; line-height:1.7; color:#4a3f2e; }
+  pre code { color:inherit; }
+  table { width:100%; border-collapse:collapse; margin:7vh 0; font-size:14.5px; line-height:1.6; }
+  caption { caption-side:top; text-align:center; font-style:italic; color:var(--soft); font-size:15px; padding-bottom:16px; }
+  th { text-align:left; font-weight:500; font-variant:small-caps; letter-spacing:1.5px; font-size:12.5px; color:var(--soft);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 10px 10px 0; }
+  td { border-bottom:1px solid var(--rule); padding:11px 10px 11px 0; vertical-align:top; }
+  tr:last-child td { border-bottom:1px solid var(--ink); }
+  .exercise { margin:34px 0; padding-left:22px; border-left:1px solid var(--rule); }
+  .exercise p { margin:0; font-size:17.5px; }
+  .ex-title { font-variant:small-caps; letter-spacing:2px; font-size:15px; color:var(--accent); }
+  .ex-dim { font-style:italic; color:var(--soft); font-size:15.5px; }
+  ul,ol { padding-left:24px; } li { margin-bottom:10px; }
+  .colophon { text-align:center; font-style:italic; color:var(--soft); font-size:17px; margin-top:14vh; }
+  .nav { display:flex; justify-content:space-between; margin-top:8vh; font-size:14px; font-variant:small-caps; letter-spacing:2px; }
+  .nav a { color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .nav a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="chapter-no">P3</div>
+  <h1 class="chapter">Handoffs</h1>
+  <div class="epigraph-line">
+    Portfolio Series · Project 3 of 5 — <code>multi-agent-orchestration</code> · v0.1.0 LIVE on <code>main</code> (<code>78b3910</code>)<br>
+    Orchestrator and specialists with a handoff protocol, budgets, failure isolation, and timeline traces
+    <span class="sep"></span>
+  </div>
+
+  <p>Project Two gave one agent a loop and a budget. Project Three multiplies the agents — an orchestrator, a researcher, a critic, a writer — and with the multiplication comes the question that kills most multi-agent demos: <em>who is allowed to do what, and what happens when one of them fails?</em></p>
+
+  <p>The master plan names the anti-pattern bluntly: "not three prompts in a trench coat." Most multi-agent demos are a single LLM wearing three system-prompt costumes, passing prose to itself, with no protocol, no budget, and no failure story. This repository — package <code>mao</code>, live at v0.1.0 — is built the other way: roles as protocol, policy as code, failure as a named state. This chapter reads it as built.</p>
+
+  <div class="aphorism">Multi-agent is a protocol before it is a team.</div>
+
+  <h2 id="s1"><span class="secnum">Section 1</span>Agents as protocol, not as prompts</h2>
+
+  <p>Open <code>src/mao/agents/base.py</code>. An agent is a <code>Protocol</code> with two members: a <code>name</code> and a <code>handle(message: HandoffMessage) -> AgentMessage</code>. That is the whole contract — and its smallness is the point. The orchestrator does not know what an agent <em>is</em>: the fake specialists (<code>agents/fake.py</code>) are deterministic functions for the free path and CI; the optional <code>agents/http_p2.py</code> wires the researcher role to Project Two's research API over HTTP. Both satisfy the same two-member contract, so the orchestration logic is testable with zero network and zero LLM, and a hosted specialist can replace a fake one without the orchestrator noticing.</p>
+
+  <p>Errors are typed from the same file: <code>AgentError</code> carries an <code>error_type</code> slug. A specialist does not crash the run with an anonymous exception; it fails with a nameable reason, which is what makes the degraded mode of §3 possible.</p>
+
+  <h2 id="s2"><span class="secnum">Section 2</span>Policy as code</h2>
+
+  <p><code>src/mao/orchestrator/policy.py</code> is a dozen lines that encode the rules the master plan dictated, and they are worth quoting as design:</p>
+
+  <ul>
+    <li><code>validate_handoff(message)</code> — every handoff is checked against the protocol before it is honored. Messages are not trusted because they arrived; they are validated because everything is adversarial, including your own agents' output.</li>
+    <li><code>next_retry_count(...)</code> — a critic rejection routes back to research, but the retry is <em>counted</em>. Re-research is bounded (the plan says ≤ 2), and the bound lives in policy, not in a prompt that says "try not to loop."</li>
+    <li><code>validate_final(answer, dispatched=...)</code> — the rule with teeth: <strong>only the Writer may produce the final user-facing answer.</strong> A final answer dispatched by any other agent is a <code>PolicyError</code>, not a stylistic note.</li>
+  </ul>
+
+  <div class="aphorism">Grounding in the prompt is a suggestion; policy in the code is a guarantee. You met this sentence in P1's guard node. It is the series' thesis.</div>
+
+  <p>Notice what this buys at review time: the question "could the researcher ever answer the user directly?" is answered by a unit test against <code>validate_final</code>, not by reading prompts and hoping. Authority that lives in code is falsifiable; authority that lives in prompts is not.</p>
+
+  <h2 id="s3"><span class="secnum">Section 3</span>The orchestrator: budgets, isolation, degradation</h2>
+
+  <p>The <code>Orchestrator</code> in <code>orchestrator/graph.py</code> runs the handoff loop. Three mechanisms carry the chapter's title ideas:</p>
+
+  <p><strong>The handoff budget.</strong> The loop counts handoffs against <code>limits.max_handoffs</code>; when the count is reached, the run stops with a recorded reason — <code>{"action": "stop", "reason": "max_handoffs"}</code> — and the user receives an honest message: the task stopped before the Writer could finish because the handoff budget was reached. Not an empty 200; a named ending. This is P2's step budget one level up: the resource being capped is no longer tool calls but <em>coordination itself</em>.</p>
+
+  <p><strong>Failure isolation.</strong> When a specialist raises, the orchestrator does not die and does not pretend. The run degrades: the result records which agent was active when the failure occurred — "the task degraded while <code>research</code> was active" — and the status becomes <code>degraded</code> with the explanation attached. One specialist's crash is contained at the boundary the protocol already drew.</p>
+
+  <p><strong>The timeline.</strong> Every dispatch, handoff, and stop is recorded as a trace event; the UI renders the timeline and offers it for download, with per-specialist timings, and <code>metrics.py</code> exposes process-level orchestration counters. The wave-8 commits even built a <em>deterministic UI capture pipeline</em> so the README's evidence screenshots are reproducible artifacts, not one-off screenshots from someone's laptop.</p>
+
+  <div class="margin-note">
+    <span class="mn-tag">The reviewer's test</span>
+    <p>When you evaluate any multi-agent system — yours or a candidate's — ask four questions: Is there a protocol, or just prose? Is there a budget on coordination? Can one agent's crash be isolated and named? Can I see the timeline? Four yeses is orchestration. Anything less is theater.</p>
+  </div>
+
+  <h2 id="s4"><span class="secnum">Section 4</span>Messages are the model</h2>
+
+  <p>The <code>models/</code> package — <code>messages.py</code>, <code>task.py</code>, <code>trace.py</code> — separates the wire shapes from the agents: <code>HandoffMessage</code>, <code>AgentMessage</code>, <code>FinalAnswer</code>, <code>TaskBudget</code>, <code>TaskResult</code>. Because the messages are typed and versioned in one place, the in-memory bus (<code>orchestrator/bus.py</code>) can be swapped for a real queue later without touching agent logic, and the golden-task evals (<code>evals/</code>) can assert on handoff sequences, not just final strings. Evaluation question for a multi-agent system, answered here by design: <em>was the task solved by the right agents in the right order within the budget?</em> — not merely "does the answer read well."</p>
+
+  <h2 id="s5"><span class="secnum">Section 5</span>What P3 deliberately is not</h2>
+
+  <p>The restraint is the design. There is no shared memory free-for-all — state moves through validated messages. There is no emergent role negotiation — roles are fixed and named. There is no autonomy theater — the orchestrator's loop is a few dozen readable lines with a counter. The system coordinates specialists the way a good engineering org does: explicit contracts, bounded retries, one voice to the user, and a postmortem-ready record of who did what.</p>
+
+  <div class="fleuron">⁂</div>
+
+  <h2 id="exercises"><span class="secnum">Exercises</span>Six questions on orchestration</h2>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.1</span> <span class="ex-dim">— the protocol's size.</span> The agent contract is two members: <code>name</code> and <code>handle</code>. Argue why a richer interface (capabilities, cost estimates, streaming) at this stage would be premature — and name the concrete future event that would justify each addition.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.2</span> <span class="ex-dim">— writer-only finals.</span> Implement in words the attack <code>validate_final</code> defends against: a plausible sequence of handoffs in which the researcher answers the user directly. Why is a unit test against policy stronger than prompt instructions to the researcher?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.3</span> <span class="ex-dim">— degraded versus refused.</span> P3 has <code>degraded</code>; P2 has <code>budget_exhausted</code> and <code>refused</code>; P1 has <code>refused</code>. Draft the shared status taxonomy for the series: which statuses should every project share, which are role-specific, and what breaks if a client can't distinguish degraded from done?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.4</span> <span class="ex-dim">— the retry bound.</span> Critic rejections re-route to research at most twice. What failure does the bound prevent, what legitimate behavior does it sacrifice, and where should the number live so an operator can tune it without a deploy?</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.5</span> <span class="ex-dim">— the bus boundary.</span> The bus is in-memory today. List the three properties a distributed queue would have to preserve for the orchestrator's tests to keep passing unchanged, and the one property (hint: ordering) where a real queue might surprise you.</p></div>
+
+  <div class="exercise"><p><span class="ex-title">Exercise 3.6</span> <span class="ex-dim">— coordination budget.</span> P2 budgets steps; P3 budgets handoffs. A task could spend zero steps and a hundred handoffs, or the reverse. Define a composite budget for a P2-inside-P3 deployment (P3's researcher is P2 over HTTP) and state which level owns which limit.</p></div>
+
+  <h2 id="reading"><span class="secnum">Further reading</span>In the repo</h2>
+
+  <p><code>src/mao/orchestrator/policy.py</code> first — it is short and it is the thesis; then <code>orchestrator/graph.py</code> for the budget and degradation mechanics; <code>agents/base.py</code> and <code>agents/fake.py</code> for the protocol and its free path; <code>models/</code> for the wire shapes; the orchestration case study in <code>docs/</code> for the hiring narrative; and the golden-task evals for what "the right agents in the right order" looks like as an assertion.</p>
+
+  <div class="colophon">End of the P3 chapter.<br>Roles as protocol, policy as code, failure as a named state.</div>
+
+  <div class="nav">
+    <span><a href="../agentic-rag-research/class01.html">← P2 — Budgets and Traces</a></span>
+    <span><a href="../repomind/class01.html">P4 — Code Is Not Prose →</a></span>
+  </div>
+
+</div>
+</body>
+</html>
