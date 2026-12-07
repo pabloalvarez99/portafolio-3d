@@ -4,7 +4,7 @@ Un instrumento en 22 escalas. Recorre la misma cadena causal desde la red crista
 del silicio hasta una flota de agentes en producción, y en cada escala muestra —en
 three.js, animado y con números reales— qué está ocurriendo físicamente.
 
-**En vivo:** https://portafolio-3d-gamma.vercel.app
+**En vivo:** fuera de línea desde noviembre de 2026 (el proyecto de Vercel `portafolio-3d-gamma.vercel.app` está en pausa). Se puede correr en local con los pasos de abajo.
 
 La pregunta que responde es una sola: *cómo se convierte 0 y 1 en todo lo demás.*
 No por analogía. Estación por estación, con la magnitud de cada paso a la vista.
